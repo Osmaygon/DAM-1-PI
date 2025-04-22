@@ -1,0 +1,57 @@
+package controlador;
+
+import java.awt.Window;
+
+import modelo.Modelo;
+import vista.Vista;
+import vista._00_Lanzadera;
+import vista._01_PPSinSesion;
+import vista._02_Registro;
+import vista._03_InicioSesion;
+import vista._04_PreguntasSeguridad;
+import vista._05_NuevaContraseña;
+import vista._06_PPSesionUsuario;
+import vista._07_MisIncidencias;
+import vista._08_CrearIncidencia;
+import vista._09_Notificaciones;
+import vista._10_PerfilUsuario;
+import vista._11_IncidenciaIndividual;
+import vista._12_PPSesionAdmin;
+import vista._13_Estadisticas;
+import vista._14_Ayuda;
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		Modelo miModelo = new Modelo();
+		Vista[] misVistas = new Vista[15];
+		Controlador miControlador = new Controlador();
+		
+		misVistas[0] = new _00_Lanzadera();
+		misVistas[1] = new _01_PPSinSesion();
+		misVistas[2] = new _02_Registro();
+		misVistas[3] = new _03_InicioSesion();
+		misVistas[4] = new _04_PreguntasSeguridad();
+		misVistas[5] = new _05_NuevaContraseña();
+		misVistas[6] = new _06_PPSesionUsuario();
+		misVistas[7] = new _07_MisIncidencias();
+		misVistas[8] = new _08_CrearIncidencia();
+		misVistas[9] = new _09_Notificaciones();
+		misVistas[10] = new _10_PerfilUsuario();
+		misVistas[11] = new _11_IncidenciaIndividual();
+		misVistas[12] = new _12_PPSesionAdmin();
+		misVistas[13] = new _13_Estadisticas();
+		misVistas[14] = new _14_Ayuda();
+		
+		miModelo.setVistas(misVistas);
+		miControlador.setVista(misVistas);
+		miControlador.setModelo(miModelo);
+		for (Vista vista : misVistas) {
+		vista.setModelo(miModelo);
+		vista.setControlador(miControlador);
+		}
+		
+		((_00_Lanzadera) misVistas[0]).setVisible(true);
+	}
+}
