@@ -1,3 +1,4 @@
+//@Autor: Gabriel Rus
 package vista;
 
 import javax.swing.JFrame;
@@ -29,12 +30,6 @@ public class _12_PPSesionAdmin extends JFrame implements Vista{
 	private JButton btnNomUsr;
 	private JTable tableIncidencias;
 	private JScrollPane scrollPane;
-	private JComboBox comboCampus;
-	private JComboBox comboCampus_1;
-	private JComboBox comboCampus_2;
-	private JComboBox comboCampus_3;
-	private JComboBox comboCampus_4;
-	private JComboBox comboCampus_5;
 	private JButton btnAplicar;
 	private JButton btnEntrar;
 	private JLabel lblFiltros;
@@ -42,6 +37,12 @@ public class _12_PPSesionAdmin extends JFrame implements Vista{
 	private JButton btnFav;
 	private JButton btnNotificar;
 	private JButton btnEstado;
+	private JComboBox comboCampus;
+	private JComboBox comboEdificio;
+	private JComboBox comboAula;
+	private JComboBox comboEstado;
+	private JComboBox comboFecha;
+	private JComboBox comboPiso;
 
 	public static void main(String[] args) {
 		_12_PPSesionAdmin frame = new _12_PPSesionAdmin();
@@ -59,17 +60,38 @@ public class _12_PPSesionAdmin extends JFrame implements Vista{
 		contentPane.setLayout(null);
 		
 		btnLanzadera = new JButton("Lanzadera");
+		btnLanzadera.setBounds(10, 23, 120, 23);
 		btnLanzadera.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(12, 0);
 			}
 		});
-		btnLanzadera.setBounds(10, 11, 142, 23);
+		contentPane.setLayout(null);
 		contentPane.add(btnLanzadera);
-
-	scrollPane = new JScrollPane();
-	scrollPane.setBounds(44, 101, 697, 452);
-	contentPane.add(scrollPane);
+		
+		JButton btnMisIncidencias = new JButton("Mis Incidencias");
+		btnMisIncidencias.setBounds(140, 23, 120, 23);
+		contentPane.add(btnMisIncidencias);
+		
+		JButton btnReportarIncidencia = new JButton("Reportar");
+		btnReportarIncidencia.setBounds(270, 23, 120, 23);
+		contentPane.add(btnReportarIncidencia);
+		
+		JButton btnNotificaciones = new JButton("Notificaciones");
+		btnNotificaciones.setBounds(400, 23, 120, 23);
+		contentPane.add(btnNotificaciones);
+		
+		JButton btnImagen = new JButton("Imagen");
+		btnImagen.setBounds(707, 4, 69, 60);
+		contentPane.add(btnImagen);
+		
+		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
+		lblNewLabel.setBounds(599, 25, 104, 18);
+		contentPane.add(lblNewLabel);
+		
+		scrollPane = new JScrollPane();
+		scrollPane.setBounds(44, 122, 650, 441);
+		contentPane.add(scrollPane);
 	
 	tableIncidencias = new JTable();
 	tableIncidencias.setModel(new DefaultTableModel(
@@ -85,60 +107,49 @@ public class _12_PPSesionAdmin extends JFrame implements Vista{
 	));
 	scrollPane.setViewportView(tableIncidencias);
 	
-	btnEntrar = new JButton("Entrar");
-	scrollPane.setColumnHeaderView(btnEntrar);
-	
-	btnNomUsr = new JButton("Nombre de usuario");
-	btnNomUsr.addActionListener(new ActionListener() {
-		public void actionPerformed(ActionEvent e) {
-		}
-	});
-	btnNomUsr.setBounds(599, 4, 142, 36);
-	contentPane.add(btnNomUsr);
-	
 	comboCampus = new JComboBox();
 	comboCampus.setModel(new DefaultComboBoxModel(new String[] {"Campus"}));
 	comboCampus.setToolTipText("Campus");
-	comboCampus.setBounds(165, 44, 87, 21);
+	comboCampus.setBounds(165, 60, 87, 21);
 	contentPane.add(comboCampus);
 	
-	comboCampus_1 = new JComboBox();
-	comboCampus_1.setModel(new DefaultComboBoxModel(new String[] {"Edificio"}));
-	comboCampus_1.setToolTipText("Campus");
-	comboCampus_1.setBounds(165, 75, 87, 21);
-	contentPane.add(comboCampus_1);
+	comboEdificio = new JComboBox();
+	comboEdificio.setModel(new DefaultComboBoxModel(new String[] {"Edificio"}));
+	comboEdificio.setToolTipText("Campus");
+	comboEdificio.setBounds(165, 91, 87, 21);
+	contentPane.add(comboEdificio);
 	
-	comboCampus_2 = new JComboBox();
-	comboCampus_2.setModel(new DefaultComboBoxModel(new String[] {"Piso"}));
-	comboCampus_2.setToolTipText("Campus");
-	comboCampus_2.setBounds(262, 44, 87, 21);
-	contentPane.add(comboCampus_2);
+	comboPiso = new JComboBox();
+	comboPiso.setModel(new DefaultComboBoxModel(new String[] {"Piso"}));
+	comboPiso.setToolTipText("Campus");
+	comboPiso.setBounds(262, 60, 87, 21);
+	contentPane.add(comboPiso);
 	
-	comboCampus_3 = new JComboBox();
-	comboCampus_3.setModel(new DefaultComboBoxModel(new String[] {"Aula"}));
-	comboCampus_3.setToolTipText("Campus");
-	comboCampus_3.setBounds(262, 75, 87, 21);
-	contentPane.add(comboCampus_3);
+	comboAula = new JComboBox();
+	comboAula.setModel(new DefaultComboBoxModel(new String[] {"Aula"}));
+	comboAula.setToolTipText("Campus");
+	comboAula.setBounds(262, 91, 87, 21);
+	contentPane.add(comboAula);
 	
-	comboCampus_4 = new JComboBox();
-	comboCampus_4.setModel(new DefaultComboBoxModel(new String[] {"Fecha"}));
-	comboCampus_4.setToolTipText("Campus");
-	comboCampus_4.setBounds(359, 44, 87, 21);
-	contentPane.add(comboCampus_4);
+	comboFecha = new JComboBox();
+	comboFecha.setModel(new DefaultComboBoxModel(new String[] {"Fecha"}));
+	comboFecha.setToolTipText("Campus");
+	comboFecha.setBounds(359, 60, 87, 21);
+	contentPane.add(comboFecha);
 	
-	comboCampus_5 = new JComboBox();
-	comboCampus_5.setModel(new DefaultComboBoxModel(new String[] {"Estado"}));
-	comboCampus_5.setToolTipText("Campus");
-	comboCampus_5.setBounds(359, 75, 87, 21);
-	contentPane.add(comboCampus_5);
+	comboEstado = new JComboBox();
+	comboEstado.setModel(new DefaultComboBoxModel(new String[] {"Estado"}));
+	comboEstado.setToolTipText("Campus");
+	comboEstado.setBounds(359, 91, 87, 21);
+	contentPane.add(comboEstado);
 	
 	btnAplicar = new JButton("Aplicar");
-	btnAplicar.setBounds(467, 75, 85, 21);
+	btnAplicar.setBounds(456, 91, 85, 21);
 	contentPane.add(btnAplicar);
 	
 	lblFiltros = new JLabel("Filtros");
 	lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
-	lblFiltros.setBounds(46, 44, 106, 48);
+	lblFiltros.setBounds(44, 43, 106, 48);
 	contentPane.add(lblFiltros);
 	}
 

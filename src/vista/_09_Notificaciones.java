@@ -1,3 +1,4 @@
+//@Autor: Gabriel Rus
 package vista;
 
 import javax.swing.JFrame;
@@ -60,16 +61,37 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		contentPane.setLayout(null);
 
 		btnLanzadera = new JButton("Lanzadera");
+		btnLanzadera.setBounds(10, 23, 120, 23);
 		btnLanzadera.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(9, 0);
 			}
 		});
-		btnLanzadera.setBounds(10, 11, 142, 23);
+		contentPane.setLayout(null);
 		contentPane.add(btnLanzadera);
+		
+		JButton btnMisIncidencias = new JButton("Mis Incidencias");
+		btnMisIncidencias.setBounds(140, 23, 120, 23);
+		contentPane.add(btnMisIncidencias);
+		
+		JButton btnReportarIncidencia = new JButton("Reportar");
+		btnReportarIncidencia.setBounds(270, 23, 120, 23);
+		contentPane.add(btnReportarIncidencia);
+		
+		JButton btnNotificaciones = new JButton("Notificaciones");
+		btnNotificaciones.setBounds(400, 23, 120, 23);
+		contentPane.add(btnNotificaciones);
+		
+		JButton btnImagen = new JButton("Imagen");
+		btnImagen.setBounds(707, 4, 69, 60);
+		contentPane.add(btnImagen);
+		
+		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
+		lblNewLabel.setBounds(599, 25, 104, 18);
+		contentPane.add(lblNewLabel);
 	
 		scrollPane = new JScrollPane();
-		scrollPane.setBounds(44, 101, 650, 452);
+		scrollPane.setBounds(24, 122, 650, 441);
 		contentPane.add(scrollPane);
 
 		tableIncidencias = new JTable();
@@ -81,82 +103,79 @@ public class _09_Notificaciones extends JFrame implements Vista {
 				new String[] { "Descripcion", "Fecha", "Likes", "Estado" }));
 		scrollPane.setViewportView(tableIncidencias);
 
-		btnNomUsr = new JButton("Nombre de usuario");
-		btnNomUsr.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
-		btnNomUsr.setBounds(599, 4, 142, 36);
-		contentPane.add(btnNomUsr);
+		
+		
 
 		comboCampus = new JComboBox();
-		comboCampus.setModel(new DefaultComboBoxModel(new String[] { "Campus" }));
+		comboCampus.setModel(new DefaultComboBoxModel(new String[] {"Campus"}));
 		comboCampus.setToolTipText("Campus");
-		comboCampus.setBounds(165, 44, 87, 21);
+		comboCampus.setBounds(165, 60, 87, 21);
 		contentPane.add(comboCampus);
-
+		
 		comboEdificio = new JComboBox();
-		comboEdificio.setModel(new DefaultComboBoxModel(new String[] { "Edificio" }));
+		comboEdificio.setModel(new DefaultComboBoxModel(new String[] {"Edificio"}));
 		comboEdificio.setToolTipText("Campus");
-		comboEdificio.setBounds(165, 75, 87, 21);
+		comboEdificio.setBounds(165, 91, 87, 21);
 		contentPane.add(comboEdificio);
-
+		
 		comboPiso = new JComboBox();
-		comboPiso.setModel(new DefaultComboBoxModel(new String[] { "Piso" }));
+		comboPiso.setModel(new DefaultComboBoxModel(new String[] {"Piso"}));
 		comboPiso.setToolTipText("Campus");
-		comboPiso.setBounds(262, 44, 87, 21);
+		comboPiso.setBounds(262, 60, 87, 21);
 		contentPane.add(comboPiso);
-
+		
 		comboAula = new JComboBox();
-		comboAula.setModel(new DefaultComboBoxModel(new String[] { "Aula" }));
+		comboAula.setModel(new DefaultComboBoxModel(new String[] {"Aula"}));
 		comboAula.setToolTipText("Campus");
-		comboAula.setBounds(262, 75, 87, 21);
+		comboAula.setBounds(262, 91, 87, 21);
 		contentPane.add(comboAula);
-
+		
 		comboFecha = new JComboBox();
-		comboFecha.setModel(new DefaultComboBoxModel(new String[] { "Fecha" }));
+		comboFecha.setModel(new DefaultComboBoxModel(new String[] {"Fecha"}));
 		comboFecha.setToolTipText("Campus");
-		comboFecha.setBounds(359, 44, 87, 21);
+		comboFecha.setBounds(359, 60, 87, 21);
 		contentPane.add(comboFecha);
-
+		
 		comboEstado = new JComboBox();
-		comboEstado.setModel(new DefaultComboBoxModel(new String[] { "Estado" }));
+		comboEstado.setModel(new DefaultComboBoxModel(new String[] {"Estado"}));
 		comboEstado.setToolTipText("Campus");
-		comboEstado.setBounds(359, 75, 87, 21);
+		comboEstado.setBounds(359, 91, 87, 21);
 		contentPane.add(comboEstado);
-
+		
 		btnAplicar = new JButton("Aplicar");
-		btnAplicar.setBounds(467, 75, 85, 21);
+		btnAplicar.setBounds(456, 91, 85, 21);
 		contentPane.add(btnAplicar);
 
 		comboFavoritos = new JComboBox();
 		comboFavoritos.setModel(new DefaultComboBoxModel(new String[] { "Favoritos" }));
 		comboFavoritos.setToolTipText("Campus");
-		comboFavoritos.setBounds(467, 44, 87, 21);
+		comboFavoritos.setBounds(456, 60, 87, 21);
 		contentPane.add(comboFavoritos);
 
 		lblFiltros = new JLabel("Filtros");
 		lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
-		lblFiltros.setBounds(46, 44, 106, 48);
+		lblFiltros.setBounds(43, 56, 106, 48);
 		contentPane.add(lblFiltros);
+		
+		
 		btnLike = new JButton("Like");
 		btnLike.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnLike.setBounds(701, 125, 85, 21);
+		btnLike.setBounds(684, 142, 85, 21);
 		contentPane.add(btnLike);
-
+		
 		btnFav = new JButton("Favoritos");
-		btnFav.setBounds(701, 156, 85, 21);
+		btnFav.setBounds(684, 173, 85, 21);
 		contentPane.add(btnFav);
-
+		
 		btnNotificar = new JButton("Notificar");
-		btnNotificar.setBounds(701, 187, 85, 21);
+		btnNotificar.setBounds(684, 204, 85, 21);
 		contentPane.add(btnNotificar);
-
+		
 		btnEstado = new JButton("Estado");
-		btnEstado.setBounds(701, 218, 85, 21);
+		btnEstado.setBounds(684, 237, 85, 21);
 		contentPane.add(btnEstado);
 	}
 
