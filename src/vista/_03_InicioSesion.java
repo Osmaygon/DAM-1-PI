@@ -146,7 +146,7 @@ public class _03_InicioSesion extends JFrame implements Vista{
 		panel.add(btnRegistroSesion);
 		
 		lblFoto = new JLabel("");
-		lblFoto.setIcon(new ImageIcon("C:\\Users\\Óscar\\Downloads\\CampusUE.jpg"));
+		lblFoto.setIcon(new ImageIcon(_03_InicioSesion.class.getResource("/img/CampusUE.jpg")));
 		lblFoto.setBounds(0, 0, 800, 600);
 		contentPane.add(lblFoto);
 	}
