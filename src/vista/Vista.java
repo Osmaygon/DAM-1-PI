@@ -1,3 +1,4 @@
+//Author: Óscar Mayoral
 package vista;
 
 import controlador.Controlador;

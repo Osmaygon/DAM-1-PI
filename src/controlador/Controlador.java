@@ -1,3 +1,4 @@
+//Author: Óscar Mayoral
 package controlador;
 
 import javax.swing.JFrame;

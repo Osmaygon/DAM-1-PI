@@ -1,3 +1,4 @@
+// @Autor: Oscar Mayoral 
 package vista;
 
 import javax.swing.JFrame;
@@ -36,6 +37,9 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista{
 	private JLabel lblEstado;
 	private JPanel panel;
 	private JTextArea txtrEstoEsUn;
+	private JButton btnMisIncidencias;
+	private JButton btnReportarIncidencia;
+	private JButton btnNotificaciones;
 
 	public static void main(String[] args) {
 		_11_IncidenciaIndividual frame = new _11_IncidenciaIndividual();
@@ -116,6 +120,26 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista{
 		JButton btnNewButton = new JButton("Confirmar cambios");
 		btnNewButton.setBounds(558, 509, 142, 23);
 		contentPane.add(btnNewButton);
+		
+		btnMisIncidencias = new JButton("Mis Incidencias");
+		btnMisIncidencias.setBounds(162, 11, 120, 23);
+		contentPane.add(btnMisIncidencias);
+		
+		btnReportarIncidencia = new JButton("Reportar");
+		btnReportarIncidencia.setBounds(292, 11, 120, 23);
+		contentPane.add(btnReportarIncidencia);
+		
+		btnNotificaciones = new JButton("Notificaciones");
+		btnNotificaciones.setBounds(422, 11, 120, 23);
+		contentPane.add(btnNotificaciones);
+		
+		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
+		lblNewLabel.setBounds(580, 13, 120, 18);
+		contentPane.add(lblNewLabel);
+		
+		JButton btnImagen = new JButton("Imagen");
+		btnImagen.setBounds(705, 11, 69, 23);
+		contentPane.add(btnImagen);
 	}
 
 	@Override

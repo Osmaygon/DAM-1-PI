@@ -1,3 +1,4 @@
+//@Author Victor Fdez
 package vista;
 
 import javax.swing.JFrame;
@@ -63,16 +64,16 @@ public class _14_Ayuda extends JFrame implements Vista{
 		contentPane.add(btnNotificaciones);
 		
 		JButton btnImagen = new JButton("Imagen");
-		btnImagen.setBounds(707, 4, 69, 60);
+		btnImagen.setBounds(697, 4, 79, 60);
 		contentPane.add(btnImagen);
 		
 		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(599, 25, 104, 18);
+		lblNewLabel.setBounds(569, 25, 104, 18);
 		contentPane.add(lblNewLabel);
 		
 		txtBuscador = new JTextField();
 		txtBuscador.setText("Buscador");
-		txtBuscador.setBounds(140, 81, 466, 20);
+		txtBuscador.setBounds(140, 81, 495, 20);
 		contentPane.add(txtBuscador);
 		txtBuscador.setColumns(10);
 		
@@ -86,7 +87,7 @@ public class _14_Ayuda extends JFrame implements Vista{
 				return values[index];
 			}
 		});
-		list.setBounds(140, 135, 466, 257);
+		list.setBounds(140, 135, 495, 257);
 		contentPane.add(list);
 	}
 

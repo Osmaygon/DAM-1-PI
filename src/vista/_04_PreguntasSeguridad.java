@@ -1,3 +1,4 @@
+// @Autor: Oscar Fernandez 
 package vista;
 
 import javax.swing.JFrame;
@@ -13,6 +14,7 @@ import java.awt.event.ActionListener;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
+import javax.swing.ImageIcon;
 
 public class _04_PreguntasSeguridad extends JFrame implements Vista{
 
@@ -35,6 +37,7 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 	private JLabel lblPregunta_2_1;
 	private JLabel lblRespuesta1;
 	private JTextField txtRespuesta2;
+	private JLabel lblFoto;
 
 	public static void main(String[] args) {
 		_04_PreguntasSeguridad frame = new _04_PreguntasSeguridad();
@@ -144,6 +147,11 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 		txtRespuesta2.setColumns(10);
 		txtRespuesta2.setBounds(125, 188, 451, 20);
 		panel.add(txtRespuesta2);
+		
+		lblFoto = new JLabel("");
+		lblFoto.setIcon(new ImageIcon("C:\\Users\\Óscar\\Downloads\\CampusUE.jpg"));
+		lblFoto.setBounds(0, 0, 800, 600);
+		contentPane.add(lblFoto);
 	}
 
 	@Override

@@ -1,3 +1,4 @@
+//Author: Victor Fdez
 package vista;
 
 import javax.swing.JFrame;
@@ -54,7 +55,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 		contentPane.add(btnLanzadera);
 		
 		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(601, 25, 104, 18);
+		lblNewLabel.setBounds(569, 25, 104, 18);
 		contentPane.add(lblNewLabel);
 		
 		JButton btnMisIncidencias = new JButton("Mis Incidencias");
@@ -82,7 +83,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 		contentPane.add(txtCampusMatriculado);
 		
 		JButton btnNewButton = new JButton("Imagen de usuario");
-		btnNewButton.setBounds(300, 101, 185, 86);
+		btnNewButton.setBounds(300, 84, 185, 103);
 		contentPane.add(btnNewButton);
 		
 		JButton btnNewButton_1 = new JButton("Confirmar");
@@ -118,7 +119,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 		contentPane.add(comboBoxPreg2);
 		
 		JButton btnImagen = new JButton("Imagen");
-		btnImagen.setBounds(707, 4, 69, 60);
+		btnImagen.setBounds(697, 4, 79, 60);
 		contentPane.add(btnImagen);
 	}
 
