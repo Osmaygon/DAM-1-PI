@@ -13,6 +13,7 @@ import javax.swing.JLabel;
 import java.awt.Font;
 import javax.swing.JTextField;
 import java.awt.Color;
+import javax.swing.ImageIcon;
 
 public class _05_NuevaContraseña extends JFrame implements Vista{
 
@@ -28,6 +29,7 @@ public class _05_NuevaContraseña extends JFrame implements Vista{
 	private JLabel lblNuevaContraseña;
 	private JTextField txtRepetirContraseña;
 	private JLabel lblRepetirContraseña;
+	private JLabel lblFoto;
 
 	public static void main(String[] args) {
 		_05_NuevaContraseña frame = new _05_NuevaContraseña();
@@ -108,6 +110,11 @@ public class _05_NuevaContraseña extends JFrame implements Vista{
 		btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnConfirmar.setBounds(433, 111, 143, 23);
 		panel.add(btnConfirmar);
+		
+		lblFoto = new JLabel("");
+		lblFoto.setIcon(new ImageIcon("C:\\Users\\Óscar\\Downloads\\CampusUE.jpg"));
+		lblFoto.setBounds(0, 0, 800, 600);
+		contentPane.add(lblFoto);
 	}
 
 	@Override

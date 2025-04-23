@@ -18,6 +18,7 @@ import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JRadioButton;
 import javax.swing.JCheckBox;
+import javax.swing.ImageIcon;
 
 public class _02_Registro extends JFrame implements Vista{
 
@@ -49,6 +50,7 @@ public class _02_Registro extends JFrame implements Vista{
 	private JRadioButton rdbtnAdministrador;
 	private JLabel lblContraseaDeAdmin;
 	private JTextField textField_1;
+	private JLabel lblFoto;
 
 	public static void main(String[] args) {
 		_02_Registro frame = new _02_Registro();
@@ -229,6 +231,11 @@ public class _02_Registro extends JFrame implements Vista{
 		chckbxMayorDe16.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		chckbxMayorDe16.setBounds(429, 259, 147, 23);
 		panel.add(chckbxMayorDe16);
+		
+		lblFoto = new JLabel("");
+		lblFoto.setIcon(new ImageIcon("C:\\Users\\Óscar\\Downloads\\CampusUE.jpg"));
+		lblFoto.setBounds(0, 0, 800, 600);
+		contentPane.add(lblFoto);
 	}
 
 	@Override

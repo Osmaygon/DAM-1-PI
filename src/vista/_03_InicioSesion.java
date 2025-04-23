@@ -14,6 +14,7 @@ import javax.swing.border.EmptyBorder;
 
 import controlador.Controlador;
 import modelo.Modelo;
+import javax.swing.ImageIcon;
 
 public class _03_InicioSesion extends JFrame implements Vista{
 
@@ -31,6 +32,7 @@ public class _03_InicioSesion extends JFrame implements Vista{
 	private JLabel lblContraseña;
 	private JButton btnOlvidoContraseña;
 	private JButton btnRegistroSesion;
+	private JLabel lblFoto;
 
 	public static void main(String[] args) {
 		_03_InicioSesion frame = new _03_InicioSesion();
@@ -116,6 +118,11 @@ public class _03_InicioSesion extends JFrame implements Vista{
 		btnRegistroSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnRegistroSesion.setBounds(411, 301, 165, 20);
 		panel.add(btnRegistroSesion);
+		
+		lblFoto = new JLabel("");
+		lblFoto.setIcon(new ImageIcon("C:\\Users\\Óscar\\Downloads\\CampusUE.jpg"));
+		lblFoto.setBounds(0, 0, 800, 600);
+		contentPane.add(lblFoto);
 	}
 
 	@Override
