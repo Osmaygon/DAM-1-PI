@@ -26,7 +26,6 @@ public class _01_PPSinSesion extends JFrame implements Vista{
 	
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JButton btnLanzadera;
 	private JTable tableIncidencias;
 	private JScrollPane scrollPane;
 	private JComboBox comboCampus;
@@ -41,6 +40,7 @@ public class _01_PPSinSesion extends JFrame implements Vista{
 	private JComboBox comboAula;
 	private JComboBox comboFecha;
 	private JComboBox comboPiso;
+	private JButton btnInicio;
 
 	public static void main(String[] args) {
 		_01_PPSinSesion frame = new _01_PPSinSesion();
@@ -56,29 +56,49 @@ public class _01_PPSinSesion extends JFrame implements Vista{
 
 		setContentPane(contentPane);
 		
-		btnLanzadera = new JButton("Lanzadera");
-		btnLanzadera.setBounds(10, 23, 120, 23);
-		btnLanzadera.addActionListener(new ActionListener() {
+		btnInicio = new JButton("Inicio");
+		btnInicio.setBounds(10, 23, 120, 23);
+		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(1, 0);
+				miControlador.cambiarVentana(1, 3);
 			}
 		});
 		contentPane.setLayout(null);
-		contentPane.add(btnLanzadera);
+		contentPane.add(btnInicio);
 		
 		JButton btnMisIncidencias = new JButton("Mis Incidencias");
+		btnMisIncidencias.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(1, 3);
+			}
+		});
 		btnMisIncidencias.setBounds(140, 23, 120, 23);
 		contentPane.add(btnMisIncidencias);
 		
 		JButton btnReportarIncidencia = new JButton("Reportar");
+		btnReportarIncidencia.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(1, 3);
+			}
+		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
 		contentPane.add(btnReportarIncidencia);
 		
 		JButton btnNotificaciones = new JButton("Notificaciones");
+		btnNotificaciones.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(1, 3);
+			}
+		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);
 		contentPane.add(btnNotificaciones);
 		
 		JButton btnImagen = new JButton("Imagen");
+		btnImagen.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(1, 3);
+			}
+		});
 		btnImagen.setBounds(707, 4, 69, 60);
 		contentPane.add(btnImagen);
 		
@@ -153,20 +173,36 @@ public class _01_PPSinSesion extends JFrame implements Vista{
 		btnLike = new JButton("Like");
 		btnLike.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(1, 3);
 			}
 		});
 		btnLike.setBounds(684, 142, 85, 21);
 		contentPane.add(btnLike);
 		
 		btnFav = new JButton("Favoritos");
+		btnFav.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(1, 3);
+			}
+		});
 		btnFav.setBounds(684, 173, 85, 21);
 		contentPane.add(btnFav);
 		
 		btnNotificar = new JButton("Notificar");
+		btnNotificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(1, 3);
+			}
+		});
 		btnNotificar.setBounds(684, 204, 85, 21);
 		contentPane.add(btnNotificar);
 		
 		btnEstado = new JButton("Estado");
+		btnEstado.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(1, 3);
+			}
+		});
 		btnEstado.setBounds(684, 237, 85, 21);
 		contentPane.add(btnEstado);
 	}

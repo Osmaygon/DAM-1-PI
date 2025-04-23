@@ -26,7 +26,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista{
 	private Modelo miModelo;
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JButton btnLanzadera;
+	private JButton btnInicio;
 	private JButton btnNomUsr;
 	private JTable tableIncidencias;
 	private JScrollPane scrollPane;
@@ -59,29 +59,49 @@ public class _12_PPSesionAdmin extends JFrame implements Vista{
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		btnLanzadera = new JButton("Lanzadera");
-		btnLanzadera.setBounds(10, 23, 120, 23);
-		btnLanzadera.addActionListener(new ActionListener() {
+		btnInicio = new JButton("Inicio");
+		btnInicio.setBounds(10, 23, 120, 23);
+		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(12, 0);
+				miControlador.cambiarVentana(12, 6);
 			}
 		});
 		contentPane.setLayout(null);
-		contentPane.add(btnLanzadera);
+		contentPane.add(btnInicio);
 		
 		JButton btnMisIncidencias = new JButton("Mis Incidencias");
+		btnMisIncidencias.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(12, 7);
+			}
+		});
 		btnMisIncidencias.setBounds(140, 23, 120, 23);
 		contentPane.add(btnMisIncidencias);
 		
 		JButton btnReportarIncidencia = new JButton("Reportar");
+		btnReportarIncidencia.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(12, 8);
+			}
+		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
 		contentPane.add(btnReportarIncidencia);
 		
 		JButton btnNotificaciones = new JButton("Notificaciones");
+		btnNotificaciones.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(12, 9);
+			}
+		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);
 		contentPane.add(btnNotificaciones);
 		
 		JButton btnImagen = new JButton("Imagen");
+		btnImagen.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(12, 10);
+			}
+		});
 		btnImagen.setBounds(707, 4, 69, 60);
 		contentPane.add(btnImagen);
 		
