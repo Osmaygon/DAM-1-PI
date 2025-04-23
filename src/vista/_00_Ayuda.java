@@ -16,6 +16,8 @@ import javax.swing.JList;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.AbstractListModel;
+import java.awt.Color;
+import javax.swing.ImageIcon;
 
 public class _00_Ayuda extends JFrame implements Vista{
 
@@ -26,6 +28,10 @@ public class _00_Ayuda extends JFrame implements Vista{
 	private JPanel contentPane;
 	private JButton btnInicio;
 	private JTextField txtBuscador;
+	private JButton btnImagenUsuario;
+	private JButton btnNotificaciones;
+	private JButton btnReportarIncidencia;
+	private JButton btnMisIncidencias;
 
 	public static void main(String[] args) {
 		_00_Ayuda frame = new _00_Ayuda();
@@ -78,26 +84,25 @@ public class _00_Ayuda extends JFrame implements Vista{
 		btnNotificaciones.setBounds(400, 23, 120, 23);
 		contentPane.add(btnNotificaciones);
 		
-		JButton btnImagen = new JButton("Imagen");
-		btnImagen.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(0, 10);
-			}
-		});
-		btnImagen.setBounds(697, 4, 79, 60);
-		contentPane.add(btnImagen);
+		btnImagenUsuario = new JButton("");
+		btnImagenUsuario.setIcon(new ImageIcon(_00_Ayuda.class.getResource("/img/istockphoto-1223671392-612x612.png")));
+		btnImagenUsuario.setBounds(697, 4, 54, 60);
+		contentPane.add(btnImagenUsuario);
 		
 		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
 		lblNewLabel.setBounds(569, 25, 104, 18);
 		contentPane.add(lblNewLabel);
 		
-		txtBuscador = new JTextField();
-		txtBuscador.setText("Buscador");
-		txtBuscador.setBounds(140, 81, 495, 20);
-		contentPane.add(txtBuscador);
-		txtBuscador.setColumns(10);
+		JPanel panel = new JPanel();
+		panel.setLayout(null);
+		panel.setForeground(Color.RED);
+		panel.setBackground(Color.RED);
+		panel.setBounds(80, 80, 619, 424);
+		contentPane.add(panel);
 		
 		JList list = new JList();
+		list.setBounds(58, 87, 495, 292);
+		panel.add(list);
 		list.setModel(new AbstractListModel() {
 			String[] values = new String[] {"Olvido de Contraseña", "Información a dar para entender cómo funciona la ventana 'Olvido de Contraseña'", "", "Registro", "Información a dar para entender cómo funciona la ventana 'Registro'", "", "Reportar Incidencia", "Información a dar para entender cómo funciona la ventana 'Reportar'", "", "Estado de Incidencia", "Información a dar para entender cómo funcionan los estados de las 'Incidencias'", "", "Han borrado mi Incidencia, ¿por qué?", "Información a dar para entender cómo funciona la administración de 'Incidencias'"};
 			public int getSize() {
@@ -107,8 +112,12 @@ public class _00_Ayuda extends JFrame implements Vista{
 				return values[index];
 			}
 		});
-		list.setBounds(140, 135, 495, 257);
-		contentPane.add(list);
+		
+		txtBuscador = new JTextField();
+		txtBuscador.setBounds(58, 33, 495, 20);
+		panel.add(txtBuscador);
+		txtBuscador.setText("Buscador");
+		txtBuscador.setColumns(10);
 	}
 
 	@Override
