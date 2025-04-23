@@ -17,7 +17,7 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.AbstractListModel;
 
-public class _14_Ayuda extends JFrame implements Vista{
+public class _00_Ayuda extends JFrame implements Vista{
 
 	private Controlador miControlador;
 	private Modelo miModelo;
@@ -28,11 +28,11 @@ public class _14_Ayuda extends JFrame implements Vista{
 	private JTextField txtBuscador;
 
 	public static void main(String[] args) {
-		_14_Ayuda frame = new _14_Ayuda();
+		_00_Ayuda frame = new _00_Ayuda();
 		frame.setVisible(true);
 	}
 
-	public _14_Ayuda() {
+	public _00_Ayuda() {
 		setTitle("Ayuda");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 800, 600);
@@ -45,7 +45,7 @@ public class _14_Ayuda extends JFrame implements Vista{
 		btnLanzadera = new JButton("Lanzadera");
 		btnLanzadera.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(14, 0);
+				miControlador.cambiarVentana(0, 0);
 			}
 		});
 		btnLanzadera.setBounds(10, 23, 120, 23);

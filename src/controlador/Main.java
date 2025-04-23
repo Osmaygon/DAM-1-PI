@@ -1,11 +1,9 @@
 //Author: Óscar Mayoral
 package controlador;
 
-import java.awt.Window;
-
 import modelo.Modelo;
 import vista.Vista;
-import vista._00_Lanzadera;
+import vista._00_Ayuda;
 import vista._01_PPSinSesion;
 import vista._02_Registro;
 import vista._03_InicioSesion;
@@ -19,7 +17,6 @@ import vista._10_PerfilUsuario;
 import vista._11_IncidenciaIndividual;
 import vista._12_PPSesionAdmin;
 import vista._13_Estadisticas;
-import vista._14_Ayuda;
 
 public class Main {
 
@@ -29,7 +26,7 @@ public class Main {
 		Vista[] misVistas = new Vista[15];
 		Controlador miControlador = new Controlador();
 		
-		misVistas[0] = new _00_Lanzadera();
+		misVistas[0] = new _00_Ayuda();
 		misVistas[1] = new _01_PPSinSesion();
 		misVistas[2] = new _02_Registro();
 		misVistas[3] = new _03_InicioSesion();
@@ -43,7 +40,6 @@ public class Main {
 		misVistas[11] = new _11_IncidenciaIndividual();
 		misVistas[12] = new _12_PPSesionAdmin();
 		misVistas[13] = new _13_Estadisticas();
-		misVistas[14] = new _14_Ayuda();
 		
 		miModelo.setVistas(misVistas);
 		miControlador.setVista(misVistas);
@@ -53,6 +49,6 @@ public class Main {
 		vista.setControlador(miControlador);
 		}
 		
-		((_00_Lanzadera) misVistas[0]).setVisible(true);
+		((_01_PPSinSesion) misVistas[0]).setVisible(true);
 	}
 }

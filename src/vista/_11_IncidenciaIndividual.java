@@ -96,8 +96,8 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista{
 		panel.add(txtDescripcion);
 		
 		lblIMG = new JLabel("");
-		lblIMG.setIcon(new ImageIcon("C:\\Users\\Oscar\\eclipse-workspace\\UD12_Lanzadera\\img\\rotura de ninio.png"));
-		lblIMG.setBounds(93, 31, 401, 284);
+		lblIMG.setIcon(new ImageIcon(_11_IncidenciaIndividual.class.getResource("/img/rotura de ninio.png")));
+		lblIMG.setBounds(93, 31, 395, 284);
 		panel.add(lblIMG);
 		
 		panel_2 = new JPanel();
