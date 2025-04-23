@@ -159,7 +159,7 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 		panel.add(txtRespuesta2);
 		
 		lblFoto = new JLabel("");
-		lblFoto.setIcon(new ImageIcon("C:\\Users\\Óscar\\Downloads\\CampusUE.jpg"));
+		lblFoto.setIcon(new ImageIcon(_04_PreguntasSeguridad.class.getResource("/img/CampusUE.jpg")));
 		lblFoto.setBounds(0, 0, 800, 600);
 		contentPane.add(lblFoto);
 	}

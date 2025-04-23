@@ -270,7 +270,7 @@ public class _02_Registro extends JFrame implements Vista{
 		panel.add(chckbxMayorDe16);
 		
 		lblFoto = new JLabel("");
-		lblFoto.setIcon(new ImageIcon("C:\\Users\\Óscar\\Downloads\\CampusUE.jpg"));
+		lblFoto.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/CampusUE.jpg")));
 		lblFoto.setBounds(0, 0, 800, 600);
 		contentPane.add(lblFoto);
 	}
