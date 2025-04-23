@@ -26,7 +26,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista{
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JButton btnLanzadera;
+	private JButton btnInicio;
 	private JLabel lblEdificio;
 	private JLabel lblCampus;
 	private JPanel panel_1;
@@ -57,14 +57,14 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista{
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		btnLanzadera = new JButton("Lanzadera");
-		btnLanzadera.addActionListener(new ActionListener() {
+		btnInicio = new JButton("Inicio");
+		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(11, 0);
+				miControlador.cambiarVentana(11, 6);
 			}
 		});
-		btnLanzadera.setBounds(10, 11, 142, 23);
-		contentPane.add(btnLanzadera);
+		btnInicio.setBounds(10, 11, 142, 23);
+		contentPane.add(btnInicio);
 		
 		panel = new JPanel();
 		panel.setForeground(new Color(0, 0, 0));
@@ -122,14 +122,29 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista{
 		contentPane.add(btnNewButton);
 		
 		btnMisIncidencias = new JButton("Mis Incidencias");
+		btnMisIncidencias.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(11, 7);
+			}
+		});
 		btnMisIncidencias.setBounds(162, 11, 120, 23);
 		contentPane.add(btnMisIncidencias);
 		
 		btnReportarIncidencia = new JButton("Reportar");
+		btnReportarIncidencia.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(11, 8);
+			}
+		});
 		btnReportarIncidencia.setBounds(292, 11, 120, 23);
 		contentPane.add(btnReportarIncidencia);
 		
 		btnNotificaciones = new JButton("Notificaciones");
+		btnNotificaciones.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(11, 9);
+			}
+		});
 		btnNotificaciones.setBounds(422, 11, 120, 23);
 		contentPane.add(btnNotificaciones);
 		
@@ -138,6 +153,11 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista{
 		contentPane.add(lblNewLabel);
 		
 		JButton btnImagen = new JButton("Imagen");
+		btnImagen.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(11, 10);
+			}
+		});
 		btnImagen.setBounds(705, 11, 69, 23);
 		contentPane.add(btnImagen);
 	}
