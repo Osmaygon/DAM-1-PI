@@ -1,3 +1,4 @@
+//Author: Victor Fdez
 package vista;
 
 import javax.swing.JFrame;
@@ -63,11 +64,11 @@ public class _08_CrearIncidencia extends JFrame implements Vista{
 		contentPane.add(btnNotificaciones);
 		
 		JButton btnImagen = new JButton("Imagen");
-		btnImagen.setBounds(707, 4, 69, 60);
+		btnImagen.setBounds(697, 4, 79, 60);
 		contentPane.add(btnImagen);
 		
 		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(599, 25, 104, 18);
+		lblNewLabel.setBounds(569, 25, 104, 18);
 		contentPane.add(lblNewLabel);
 		
 		JPanel panel = new JPanel();

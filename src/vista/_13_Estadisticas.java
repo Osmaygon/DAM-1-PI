@@ -1,3 +1,4 @@
+//Author: Victor Fdez
 package vista;
 
 import javax.swing.JFrame;
@@ -61,11 +62,11 @@ public class _13_Estadisticas extends JFrame implements Vista{
 		contentPane.add(btnNotificaciones);
 		
 		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(601, 25, 104, 18);
+		lblNewLabel.setBounds(569, 25, 104, 18);
 		contentPane.add(lblNewLabel);
 		
 		JButton btnImagen = new JButton("Imagen");
-		btnImagen.setBounds(707, 4, 69, 60);
+		btnImagen.setBounds(697, 4, 79, 60);
 		contentPane.add(btnImagen);
 		
 		JLabel lblNewLabel_1 = new JLabel("Filtros:");

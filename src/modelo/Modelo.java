@@ -1,3 +1,4 @@
+//Author: Óscar Mayoral
 package modelo;
 
 import vista.Vista;
