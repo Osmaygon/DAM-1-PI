@@ -16,6 +16,7 @@ import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JTextArea;
 import java.awt.Color;
+import javax.swing.ImageIcon;
 
 public class _08_CrearIncidencia extends JFrame implements Vista{
 
@@ -26,6 +27,12 @@ public class _08_CrearIncidencia extends JFrame implements Vista{
 	private JPanel contentPane;
 	private JButton btnLanzadera;
 	private JTextField txtCampusobligatorio;
+	private JButton btnMisIncidencias;
+	private JButton btnReportarIncidencia;
+	private JButton btnNotificaciones;
+	private JButton btnImagenUsuario;
+	private JButton btnNewButton_2;
+	private JButton btnAyuda;
 
 	public static void main(String[] args) {
 		_08_CrearIncidencia frame = new _08_CrearIncidencia();
@@ -45,41 +52,62 @@ public class _08_CrearIncidencia extends JFrame implements Vista{
 		btnLanzadera = new JButton("Lanzadera");
 		btnLanzadera.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(8, 0);
+				miControlador.cambiarVentana(8, 6);
 			}
 		});
 		btnLanzadera.setBounds(10, 23, 120, 23);
 		contentPane.add(btnLanzadera);
 		
-		JButton btnMisIncidencias = new JButton("Mis Incidencias");
+		btnMisIncidencias = new JButton("Mis Incidencias");
+		btnMisIncidencias.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(8, 7);
+			}
+		});
 		btnMisIncidencias.setBounds(140, 23, 120, 23);
 		contentPane.add(btnMisIncidencias);
 		
-		JButton btnReportarIncidencia = new JButton("Reportar");
+		btnReportarIncidencia = new JButton("Reportar");
+		btnReportarIncidencia.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(8, 8);
+			}
+		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
 		contentPane.add(btnReportarIncidencia);
 		
-		JButton btnNotificaciones = new JButton("Notificaciones");
+		btnNotificaciones = new JButton("Notificaciones");
+		btnNotificaciones.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(8, 9);
+			}
+		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);
 		contentPane.add(btnNotificaciones);
 		
-		JButton btnImagen = new JButton("Imagen");
-		btnImagen.setBounds(697, 4, 79, 60);
-		contentPane.add(btnImagen);
+		btnImagenUsuario = new JButton("");
+		btnImagenUsuario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(8, 10);
+			}
+		});
+		btnImagenUsuario.setIcon(new ImageIcon(_08_CrearIncidencia.class.getResource("/img/istockphoto-1223671392-612x612.png")));
+		btnImagenUsuario.setBounds(697, 4, 54, 60);
+		contentPane.add(btnImagenUsuario);
 		
 		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
 		lblNewLabel.setBounds(569, 25, 104, 18);
 		contentPane.add(lblNewLabel);
 		
 		JPanel panel = new JPanel();
-		panel.setBackground(new Color(192, 192, 192));
-		panel.setBounds(100, 90, 575, 405);
+		panel.setBackground(new Color(255, 0, 0));
+		panel.setBounds(80, 80, 619, 424);
 		contentPane.add(panel);
 		panel.setLayout(null);
 		
 		txtCampusobligatorio = new JTextField();
 		txtCampusobligatorio.setText("Campus (Obligatorio)");
-		txtCampusobligatorio.setBounds(10, 25, 174, 20);
+		txtCampusobligatorio.setBounds(20, 25, 174, 20);
 		panel.add(txtCampusobligatorio);
 		txtCampusobligatorio.setColumns(10);
 		
@@ -115,12 +143,22 @@ public class _08_CrearIncidencia extends JFrame implements Vista{
 		btnNewButton_1_1.setBounds(213, 259, 122, 23);
 		panel.add(btnNewButton_1_1);
 		
-		JButton btnAyuda = new JButton("Ayuda");
+		btnAyuda = new JButton("Ayuda");
+		btnAyuda.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(8, 0);
+			}
+		});
 		btnAyuda.setBounds(20, 371, 91, 23);
 		panel.add(btnAyuda);
 		
-		JButton btnNewButton_2 = new JButton("Subir Incidencia");
-		btnNewButton_2.setBounds(421, 329, 122, 34);
+		btnNewButton_2 = new JButton("Subir Incidencia");
+		btnNewButton_2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(8, 7);
+			}
+		});
+		btnNewButton_2.setBounds(487, 365, 122, 34);
 		panel.add(btnNewButton_2);
 	}
 
