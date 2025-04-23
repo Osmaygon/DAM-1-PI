@@ -1,13 +1,17 @@
 package vista;
 
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import controlador.Controlador;
 import modelo.Modelo;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
+import java.awt.Color;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 
 public class _04_PreguntasSeguridad extends JFrame implements Vista{
@@ -18,6 +22,19 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JButton btnLanzadera;
+	private JPanel panel;
+	private JTextField txtContraseña;
+	private JLabel lblCorreoElectronico;
+	private JLabel lblPreguntasSeguridad;
+	private JTextField txtRespuesta1;
+	private JLabel lblPregunta;
+	private JButton btnAyuda;
+	private JButton btnComprobar;
+	private JLabel lblPregunta_2;
+	private JButton btnConfirmar;
+	private JLabel lblPregunta_2_1;
+	private JLabel lblRespuesta1;
+	private JTextField txtRespuesta2;
 
 	public static void main(String[] args) {
 		_04_PreguntasSeguridad frame = new _04_PreguntasSeguridad();
@@ -42,6 +59,91 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 		});
 		btnLanzadera.setBounds(10, 11, 142, 23);
 		contentPane.add(btnLanzadera);
+		lblPreguntasSeguridad = new JLabel("Preguntas de Seguridad");
+		lblPreguntasSeguridad.setBounds(238, 49, 322, 40);
+		contentPane.add(lblPreguntasSeguridad);
+		lblPreguntasSeguridad.setFont(new Font("Tahoma", Font.PLAIN, 30));
+		
+		panel = new JPanel();
+		panel.setBackground(new Color(255, 255, 255));
+		panel.setForeground(new Color(128, 128, 128));
+		panel.setBounds(100, 100, 600, 350);
+		contentPane.add(panel);
+		panel.setLayout(null);
+		
+		txtContraseña = new JTextField();
+		txtContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		txtContraseña.setText("\r\n");
+		txtContraseña.setBounds(157, 31, 419, 20);
+		panel.add(txtContraseña);
+		txtContraseña.setColumns(10);
+		
+		lblCorreoElectronico = new JLabel("Correo electrónico:");
+		lblCorreoElectronico.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCorreoElectronico.setBounds(35, 31, 120, 20);
+		panel.add(lblCorreoElectronico);
+		
+		txtRespuesta1 = new JTextField();
+		txtRespuesta1.setText("\r\n");
+		txtRespuesta1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		txtRespuesta1.setColumns(10);
+		txtRespuesta1.setBounds(125, 126, 451, 20);
+		panel.add(txtRespuesta1);
+		
+		lblPregunta = new JLabel("Pregunta 1: ¿Cual es el nombre de tu perro?");
+		lblPregunta.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPregunta.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPregunta.setBounds(35, 95, 541, 20);
+		panel.add(lblPregunta);
+		
+		btnConfirmar = new JButton("Confirmar");
+		btnConfirmar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
+		btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnConfirmar.setBounds(456, 61, 120, 23);
+		panel.add(btnConfirmar);
+		
+		btnAyuda = new JButton("Ayuda");
+		btnAyuda.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
+		btnAyuda.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnAyuda.setBounds(35, 229, 120, 20);
+		panel.add(btnAyuda);
+		
+		btnComprobar = new JButton("Comprobar");
+		btnComprobar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
+		btnComprobar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnComprobar.setBounds(456, 229, 120, 20);
+		panel.add(btnComprobar);
+		
+		lblPregunta_2 = new JLabel("Pregunta 2: ¿Cual es el nombre de tu abuela por parte de madre?");
+		lblPregunta_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPregunta_2.setBounds(35, 157, 541, 20);
+		panel.add(lblPregunta_2);
+		
+		lblRespuesta1 = new JLabel("Respuesta 1:");
+		lblRespuesta1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblRespuesta1.setBounds(35, 126, 120, 20);
+		panel.add(lblRespuesta1);
+		
+		lblPregunta_2_1 = new JLabel("Respuesta 2:");
+		lblPregunta_2_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPregunta_2_1.setBounds(35, 188, 120, 20);
+		panel.add(lblPregunta_2_1);
+		
+		txtRespuesta2 = new JTextField();
+		txtRespuesta2.setText("\r\n");
+		txtRespuesta2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		txtRespuesta2.setColumns(10);
+		txtRespuesta2.setBounds(125, 188, 451, 20);
+		panel.add(txtRespuesta2);
 	}
 
 	@Override
@@ -53,5 +155,4 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 	public void setControlador(Controlador miControlador) {
 		this.miControlador=miControlador;
 	}
-
 }
