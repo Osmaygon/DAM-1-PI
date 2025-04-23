@@ -38,6 +38,10 @@ public class _12_PPSesionAdmin extends JFrame implements Vista{
 	private JButton btnAplicar;
 	private JButton btnEntrar;
 	private JLabel lblFiltros;
+	private JButton btnLike;
+	private JButton btnFav;
+	private JButton btnNotificar;
+	private JButton btnEstado;
 
 	public static void main(String[] args) {
 		_12_PPSesionAdmin frame = new _12_PPSesionAdmin();
@@ -136,7 +140,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista{
 	lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
 	lblFiltros.setBounds(46, 44, 106, 48);
 	contentPane.add(lblFiltros);
-}
+	}
 
 	@Override
 	public void setModelo(Modelo miModelo) {
