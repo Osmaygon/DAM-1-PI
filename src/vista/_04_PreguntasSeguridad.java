@@ -23,7 +23,7 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JButton btnLanzadera;
+	private JButton btnInicio;
 	private JPanel panel;
 	private JTextField txtContraseña;
 	private JLabel lblCorreoElectronico;
@@ -54,14 +54,14 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		btnLanzadera = new JButton("Lanzadera");
-		btnLanzadera.addActionListener(new ActionListener() {
+		btnInicio = new JButton("Inicio");
+		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(4, 0);
+				miControlador.cambiarVentana(4, 1);
 			}
 		});
-		btnLanzadera.setBounds(10, 11, 142, 23);
-		contentPane.add(btnLanzadera);
+		btnInicio.setBounds(10, 11, 142, 23);
+		contentPane.add(btnInicio);
 		lblPreguntasSeguridad = new JLabel("Preguntas de Seguridad");
 		lblPreguntasSeguridad.setBounds(238, 49, 322, 40);
 		contentPane.add(lblPreguntasSeguridad);
@@ -100,6 +100,10 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 		panel.add(lblPregunta);
 		
 		btnConfirmar = new JButton("Confirmar");
+		btnConfirmar.setBackground(new Color(255, 128, 128)); 
+		btnConfirmar.setOpaque(true);
+		btnConfirmar.setBorderPainted(false);
+		btnConfirmar.setForeground(new Color(0, 0, 0));
 		btnConfirmar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
@@ -111,6 +115,7 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 		btnAyuda = new JButton("Ayuda");
 		btnAyuda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(4, 0);
 			}
 		});
 		btnAyuda.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -118,8 +123,13 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 		panel.add(btnAyuda);
 		
 		btnComprobar = new JButton("Comprobar");
+		btnComprobar.setBackground(new Color(255, 128, 128)); 
+		btnComprobar.setOpaque(true);
+		btnComprobar.setBorderPainted(false);
+		btnComprobar.setForeground(new Color(0, 0, 0));
 		btnComprobar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(4, 5);
 			}
 		});
 		btnComprobar.setFont(new Font("Tahoma", Font.PLAIN, 14));
