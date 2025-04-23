@@ -25,7 +25,7 @@ public class _08_CrearIncidencia extends JFrame implements Vista{
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JButton btnLanzadera;
+	private JButton btnInicio;
 	private JTextField txtCampusobligatorio;
 	private JButton btnMisIncidencias;
 	private JButton btnReportarIncidencia;
@@ -49,14 +49,14 @@ public class _08_CrearIncidencia extends JFrame implements Vista{
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		btnLanzadera = new JButton("Lanzadera");
-		btnLanzadera.addActionListener(new ActionListener() {
+		btnInicio = new JButton("Inicio");
+		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(8, 6);
 			}
 		});
-		btnLanzadera.setBounds(10, 23, 120, 23);
-		contentPane.add(btnLanzadera);
+		btnInicio.setBounds(10, 23, 120, 23);
+		contentPane.add(btnInicio);
 		
 		btnMisIncidencias = new JButton("Mis Incidencias");
 		btnMisIncidencias.addActionListener(new ActionListener() {
