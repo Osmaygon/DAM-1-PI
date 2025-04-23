@@ -15,6 +15,7 @@ import javax.swing.JTextField;
 import javax.swing.ImageIcon;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
+import java.awt.Color;
 
 public class _10_PerfilUsuario extends JFrame implements Vista{
 
@@ -23,12 +24,15 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JButton btnLanzadera;
+	private JButton btnInicio;
 	private JTextField txtNombreDePerfil;
 	private JTextField txtCampusMatriculado;
 	private JTextField txtContraseaPosibilidad;
 	private JTextField txtRespuestaEditable;
 	private JTextField txtRespuestaEditable_1;
+	private JButton btnMisIncidencias;
+	private JButton btnReportarIncidencia;
+	private JButton btnNotificaciones;
 
 	public static void main(String[] args) {
 		_10_PerfilUsuario frame = new _10_PerfilUsuario();
@@ -45,28 +49,39 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		btnLanzadera = new JButton("Lanzadera");
-		btnLanzadera.addActionListener(new ActionListener() {
+		btnInicio = new JButton("Inicio");
+		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(10, 0);
+				miControlador.cambiarVentana(10, 6);
 			}
 		});
-		btnLanzadera.setBounds(10, 23, 120, 23);
-		contentPane.add(btnLanzadera);
+		btnInicio.setBounds(10, 23, 120, 23);
+		contentPane.add(btnInicio);
 		
-		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(569, 25, 104, 18);
-		contentPane.add(lblNewLabel);
-		
-		JButton btnMisIncidencias = new JButton("Mis Incidencias");
+		btnMisIncidencias = new JButton("Mis Incidencias");
+		btnMisIncidencias.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(10, 7);
+			}
+		});
 		btnMisIncidencias.setBounds(140, 23, 120, 23);
 		contentPane.add(btnMisIncidencias);
 		
-		JButton btnReportarIncidencia = new JButton("Reportar");
+		btnReportarIncidencia = new JButton("Reportar");
+		btnReportarIncidencia.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(10, 8);
+			}
+		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
 		contentPane.add(btnReportarIncidencia);
 		
-		JButton btnNotificaciones = new JButton("Notificaciones");
+		btnNotificaciones = new JButton("Notificaciones");
+		btnNotificaciones.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(10, 9);
+			}
+		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);
 		contentPane.add(btnNotificaciones);
 		
@@ -82,8 +97,9 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 		txtCampusMatriculado.setBounds(221, 244, 331, 20);
 		contentPane.add(txtCampusMatriculado);
 		
-		JButton btnNewButton = new JButton("Imagen de usuario");
-		btnNewButton.setBounds(300, 84, 185, 103);
+		JButton btnNewButton = new JButton("");
+		btnNewButton.setIcon(new ImageIcon(_10_PerfilUsuario.class.getResource("/img/imgPerfilUsuGrande.png")));
+		btnNewButton.setBounds(335, 97, 105, 105);
 		contentPane.add(btnNewButton);
 		
 		JButton btnNewButton_1 = new JButton("Confirmar");
@@ -118,9 +134,12 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 		comboBoxPreg2.setBounds(221, 368, 331, 23);
 		contentPane.add(comboBoxPreg2);
 		
-		JButton btnImagen = new JButton("Imagen");
-		btnImagen.setBounds(697, 4, 79, 60);
-		contentPane.add(btnImagen);
+		JPanel panel = new JPanel();
+		panel.setBackground(new Color(255, 0, 0));
+		panel.setForeground(new Color(255, 0, 0));
+		panel.setBounds(80, 80, 619, 424);
+		contentPane.add(panel);
+		panel.setLayout(null);
 	}
 
 	@Override
