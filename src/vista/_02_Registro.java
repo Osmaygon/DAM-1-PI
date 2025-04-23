@@ -28,7 +28,7 @@ public class _02_Registro extends JFrame implements Vista{
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JButton btnLanzadera;
+	private JButton btnInicio;
 	private JPanel panel;
 	private JTextField txtContraseña;
 	private JLabel lblCorreoElectronico;
@@ -69,14 +69,14 @@ public class _02_Registro extends JFrame implements Vista{
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		btnLanzadera = new JButton("Lanzadera");
-		btnLanzadera.addActionListener(new ActionListener() {
+		btnInicio = new JButton("Inicio");
+		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(2, 0);
+				miControlador.cambiarVentana(2, 1);
 			}
 		});
-		btnLanzadera.setBounds(10, 11, 142, 23);
-		contentPane.add(btnLanzadera);
+		btnInicio.setBounds(10, 11, 142, 23);
+		contentPane.add(btnInicio);
 		
 		lblRegistroUsuario = new JLabel("Registro de Usuario\r\n");
 		lblRegistroUsuario.setBounds(274, 49, 270, 40);
@@ -97,7 +97,7 @@ public class _02_Registro extends JFrame implements Vista{
 		panel.add(txtContraseña);
 		txtContraseña.setColumns(10);
 		
-		lblCorreoElectronico = new JLabel("Correo electrónico");
+		lblCorreoElectronico = new JLabel("Correo electrónico:");
 		lblCorreoElectronico.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblCorreoElectronico.setBounds(35, 31, 120, 20);
 		panel.add(lblCorreoElectronico);
@@ -114,7 +114,13 @@ public class _02_Registro extends JFrame implements Vista{
 		lblContraseña.setBounds(35, 62, 140, 20);
 		panel.add(lblContraseña);
 		
-		JButton btnVer = new JButton("Ver");
+		JButton btnVer = new JButton("");
+		btnVer.setBackground(new Color(255, 255, 255));
+		btnVer.setForeground(new Color(255, 255, 255));
+		btnVer.setOpaque(true);
+		btnVer.setBorderPainted(false);
+		btnVer.setForeground(new Color(0, 0, 0));
+		btnVer.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/Ver3.jpg")));
 		btnVer.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
@@ -124,6 +130,16 @@ public class _02_Registro extends JFrame implements Vista{
 		panel.add(btnVer);
 		
 		btnRegistrarse = new JButton("Registrarse");
+		btnRegistrarse.setBackground(new Color(255, 128, 128)); 
+		btnRegistrarse.setOpaque(true);
+		btnRegistrarse.setBorderPainted(false);
+		btnRegistrarse.setForeground(new Color(0, 0, 0));
+		btnRegistrarse.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(2, 6);
+				
+			}
+		});
 		btnRegistrarse.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnRegistrarse.setBounds(429, 315, 147, 22);
 		panel.add(btnRegistrarse);
@@ -140,7 +156,17 @@ public class _02_Registro extends JFrame implements Vista{
 		txtRepetirContraseña_2.setBounds(174, 93, 303, 20);
 		panel.add(txtRepetirContraseña_2);
 		
-		btnVer_2 = new JButton("Ver");
+		btnVer_2 = new JButton("");
+		btnVer_2.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/Ver3.jpg")));
+		btnVer_2.setBackground(new Color(255, 255, 255));
+		btnVer_2.setForeground(new Color(255, 255, 255));
+		btnVer_2.setOpaque(true);
+		btnVer_2.setBorderPainted(false);
+		btnVer_2.setForeground(new Color(0, 0, 0));
+		btnVer_2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
 		btnVer_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnVer_2.setBounds(487, 92, 89, 23);
 		panel.add(btnVer_2);
@@ -158,11 +184,21 @@ public class _02_Registro extends JFrame implements Vista{
 		panel.add(comboBoxPregunta2);
 		
 		btnAyuda = new JButton("Ayuda");
+		btnAyuda.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(2, 0);
+			}
+		});
 		btnAyuda.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnAyuda.setBounds(487, 182, 89, 23);
 		panel.add(btnAyuda);
 		
 		btnAyuda_2 = new JButton("Ayuda");
+		btnAyuda_2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(2, 0);
+			}
+		});
 		btnAyuda_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnAyuda_2.setBounds(487, 123, 89, 23);
 		panel.add(btnAyuda_2);

@@ -24,7 +24,7 @@ public class _03_InicioSesion extends JFrame implements Vista{
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JButton btnLanzadera;
+	private JButton btnInicio;
 	private JPanel panel;
 	private JTextField txtContraseña;
 	private JLabel lblCorreoElectronico;
@@ -51,14 +51,14 @@ public class _03_InicioSesion extends JFrame implements Vista{
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		btnLanzadera = new JButton("Lanzadera");
-		btnLanzadera.addActionListener(new ActionListener() {
+		btnInicio = new JButton("Inicio");
+		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(3, 0);
+				miControlador.cambiarVentana(3, 1);
 			}
 		});
-		btnLanzadera.setBounds(10, 11, 142, 23);
-		contentPane.add(btnLanzadera);
+		btnInicio.setBounds(10, 11, 142, 23);
+		contentPane.add(btnInicio);
 		
 		lblInicioSesion = new JLabel("Inicio Sesión\r\n");
 		lblInicioSesion.setBounds(323, 49, 173, 40);
@@ -96,7 +96,13 @@ public class _03_InicioSesion extends JFrame implements Vista{
 		lblContraseña.setBounds(35, 62, 140, 20);
 		panel.add(lblContraseña);
 		
-		JButton btnVer = new JButton("Ver");
+		JButton btnVer = new JButton("");
+		btnVer.setIcon(new ImageIcon(_03_InicioSesion.class.getResource("/img/Ver3.jpg")));
+		btnVer.setBackground(new Color(255, 255, 255));
+		btnVer.setForeground(new Color(255, 255, 255));
+		btnVer.setOpaque(true);
+		btnVer.setBorderPainted(false);
+		btnVer.setForeground(new Color(0, 0, 0));
 		btnVer.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
@@ -106,16 +112,35 @@ public class _03_InicioSesion extends JFrame implements Vista{
 		panel.add(btnVer);
 		
 		JButton btnIniciarSesion = new JButton("Iniciar Sesión");
+		btnIniciarSesion.setBackground(new Color(255, 128, 128)); 
+		btnIniciarSesion.setOpaque(true);
+		btnIniciarSesion.setBorderPainted(false);
+		btnIniciarSesion.setForeground(new Color(0, 0, 0));
+		btnIniciarSesion.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(3, 6);
+			}
+		});
 		btnIniciarSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnIniciarSesion.setBounds(433, 111, 143, 23);
 		panel.add(btnIniciarSesion);
 		
 		btnOlvidoContraseña = new JButton("Olvido de Contraseña");
+		btnOlvidoContraseña.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(3, 4);
+			}
+		});
 		btnOlvidoContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnOlvidoContraseña.setBounds(35, 301, 165, 20);
 		panel.add(btnOlvidoContraseña);
 		
 		btnRegistroSesion = new JButton("Registro de sesión");
+		btnRegistroSesion.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(3, 2);
+			}
+		});
 		btnRegistroSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnRegistroSesion.setBounds(411, 301, 165, 20);
 		panel.add(btnRegistroSesion);

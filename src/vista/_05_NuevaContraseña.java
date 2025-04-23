@@ -23,7 +23,7 @@ public class _05_NuevaContraseña extends JFrame implements Vista{
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JButton btnLanzadera;
+	private JButton btnInicio;
 	private JPanel panel;
 	private JTextField txtContraseña;
 	private JLabel lblContraseña;
@@ -48,14 +48,14 @@ public class _05_NuevaContraseña extends JFrame implements Vista{
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		btnLanzadera = new JButton("Lanzadera");
-		btnLanzadera.addActionListener(new ActionListener() {
+		btnInicio = new JButton("Inicio");
+		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(5, 0);
 			}
 		});
-		btnLanzadera.setBounds(10, 11, 142, 23);
-		contentPane.add(btnLanzadera);
+		btnInicio.setBounds(10, 11, 142, 23);
+		contentPane.add(btnInicio);
 		
 		lblNuevaContraseña = new JLabel("Nueva Contraseña");
 		lblNuevaContraseña.setBounds(275, 50, 250, 40);
@@ -93,12 +93,28 @@ public class _05_NuevaContraseña extends JFrame implements Vista{
 		lblRepetirContraseña.setBounds(35, 62, 140, 20);
 		panel.add(lblRepetirContraseña);
 		
-		JButton btnVer2 = new JButton("Ver");
+		JButton btnVer2 = new JButton("");
+		btnVer2.setBackground(new Color(255, 255, 255));
+		btnVer2.setForeground(new Color(255, 255, 255));
+		btnVer2.setOpaque(true);
+		btnVer2.setBorderPainted(false);
+		btnVer2.setForeground(new Color(0, 0, 0));
+		btnVer2.setIcon(new ImageIcon(_05_NuevaContraseña.class.getResource("/img/Ver3.jpg")));
+		btnVer2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
 		btnVer2.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnVer2.setBounds(487, 30, 89, 23);
+		btnVer2.setBounds(487, 31, 89, 22);
 		panel.add(btnVer2);
 		
-		JButton btnVer = new JButton("Ver");
+		JButton btnVer = new JButton("");
+		btnVer.setIcon(new ImageIcon(_05_NuevaContraseña.class.getResource("/img/Ver3.jpg")));
+		btnVer.setBackground(new Color(255, 255, 255));
+		btnVer.setForeground(new Color(255, 255, 255));
+		btnVer.setOpaque(true);
+		btnVer.setBorderPainted(false);
+		btnVer.setForeground(new Color(0, 0, 0));
 		btnVer.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
@@ -108,13 +124,22 @@ public class _05_NuevaContraseña extends JFrame implements Vista{
 		panel.add(btnVer);
 		
 		JButton btnConfirmar = new JButton("Confirmar");
+		btnConfirmar.setBackground(new Color(255, 128, 128)); 
+		btnConfirmar.setOpaque(true);
+		btnConfirmar.setBorderPainted(false);
+		btnConfirmar.setForeground(new Color(0, 0, 0));
+		btnConfirmar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(5, 6);
+			}
+		});
 		btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnConfirmar.setBounds(433, 111, 143, 23);
 		panel.add(btnConfirmar);
 		
 		lblFoto = new JLabel("");
-		lblFoto.setIcon(new ImageIcon("C:\\Users\\Óscar\\Downloads\\CampusUE.jpg"));
-		lblFoto.setBounds(0, 0, 800, 600);
+		lblFoto.setIcon(new ImageIcon(_05_NuevaContraseña.class.getResource("/img/CampusUE.jpg")));
+		lblFoto.setBounds(0, -15, 800, 600);
 		contentPane.add(lblFoto);
 	}
 
