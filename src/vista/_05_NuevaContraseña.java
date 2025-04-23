@@ -1,3 +1,4 @@
+// @Autor: Oscar Fernandez 
 package vista;
 
 import javax.swing.JFrame;

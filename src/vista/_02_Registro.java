@@ -1,3 +1,4 @@
+// @Autor: Oscar Fernandez 
 package vista;
 
 import java.awt.Color;
@@ -71,7 +72,7 @@ public class _02_Registro extends JFrame implements Vista{
 		btnLanzadera = new JButton("Lanzadera");
 		btnLanzadera.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(3, 0);
+				miControlador.cambiarVentana(2, 0);
 			}
 		});
 		btnLanzadera.setBounds(10, 11, 142, 23);
