@@ -1,13 +1,17 @@
 package vista;
 
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import controlador.Controlador;
 import modelo.Modelo;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
+import java.awt.Color;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 
 public class _04_PreguntasSeguridad extends JFrame implements Vista{
@@ -18,6 +22,14 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JButton btnLanzadera;
+	private JPanel panel;
+	private JTextField txtContraseña;
+	private JLabel lblCorreoElectronico;
+	private JLabel lblInicioSesion;
+	private JTextField txtRepetirContraseña;
+	private JLabel lblContraseña;
+	private JButton btnOlvidoContraseña;
+	private JButton btnRegistroSesion;
 
 	public static void main(String[] args) {
 		_04_PreguntasSeguridad frame = new _04_PreguntasSeguridad();
@@ -42,6 +54,65 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista{
 		});
 		btnLanzadera.setBounds(10, 11, 142, 23);
 		contentPane.add(btnLanzadera);
+		lblInicioSesion = new JLabel("Inicio Sesión\r\n");
+		lblInicioSesion.setBounds(323, 49, 173, 40);
+		contentPane.add(lblInicioSesion);
+		lblInicioSesion.setFont(new Font("Tahoma", Font.PLAIN, 30));
+		
+		panel = new JPanel();
+		panel.setBackground(new Color(255, 255, 255));
+		panel.setForeground(new Color(128, 128, 128));
+		panel.setBounds(100, 100, 600, 350);
+		contentPane.add(panel);
+		panel.setLayout(null);
+		
+		txtContraseña = new JTextField();
+		txtContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		txtContraseña.setText("\r\n");
+		txtContraseña.setBounds(174, 31, 402, 20);
+		panel.add(txtContraseña);
+		txtContraseña.setColumns(10);
+		
+		lblCorreoElectronico = new JLabel("Correo electrónico");
+		lblCorreoElectronico.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCorreoElectronico.setBounds(35, 31, 120, 20);
+		panel.add(lblCorreoElectronico);
+		
+		txtRepetirContraseña = new JTextField();
+		txtRepetirContraseña.setText("\r\n");
+		txtRepetirContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		txtRepetirContraseña.setColumns(10);
+		txtRepetirContraseña.setBounds(174, 62, 303, 20);
+		panel.add(txtRepetirContraseña);
+		
+		lblContraseña = new JLabel("Contraseña:");
+		lblContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblContraseña.setBounds(35, 62, 140, 20);
+		panel.add(lblContraseña);
+		
+		JButton btnVer = new JButton("Ver");
+		btnVer.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
+		btnVer.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnVer.setBounds(487, 61, 89, 23);
+		panel.add(btnVer);
+		
+		JButton btnIniciarSesion = new JButton("Iniciar Sesión");
+		btnIniciarSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnIniciarSesion.setBounds(433, 111, 143, 23);
+		panel.add(btnIniciarSesion);
+		
+		btnOlvidoContraseña = new JButton("Olvido de Contraseña");
+		btnOlvidoContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnOlvidoContraseña.setBounds(35, 301, 165, 20);
+		panel.add(btnOlvidoContraseña);
+		
+		btnRegistroSesion = new JButton("Registro de sesión");
+		btnRegistroSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnRegistroSesion.setBounds(411, 301, 165, 20);
+		panel.add(btnRegistroSesion);
 	}
 
 	@Override
