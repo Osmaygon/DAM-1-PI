@@ -23,7 +23,7 @@ public class Main {
 	public static void main(String[] args) {
 		
 		Modelo miModelo = new Modelo();
-		Vista[] misVistas = new Vista[15];
+		Vista[] misVistas = new Vista[14];
 		Controlador miControlador = new Controlador();
 		
 		misVistas[0] = new _00_Ayuda();
@@ -49,6 +49,6 @@ public class Main {
 		vista.setControlador(miControlador);
 		}
 		
-		((_01_PPSinSesion) misVistas[0]).setVisible(true);
+		((_01_PPSinSesion) misVistas[1]).setVisible(true);
 	}
 }
