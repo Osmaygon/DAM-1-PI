@@ -5,25 +5,26 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
+import javax.swing.ButtonGroup;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JRadioButton;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import controlador.Controlador;
 import modelo.Modelo;
-import javax.swing.JComboBox;
-import javax.swing.DefaultComboBoxModel;
-import javax.swing.JRadioButton;
-import javax.swing.JCheckBox;
-import javax.swing.ImageIcon;
-import javax.swing.JPasswordField;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
-import javax.swing.ButtonGroup;
 
 public class _02_Registro extends JFrame implements Vista {
 
@@ -59,19 +60,30 @@ public class _02_Registro extends JFrame implements Vista {
 	private JCheckBox chckbxMayorDe16;
 	private JCheckBox chckBxCAPTCHA;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
+	private JLabel lblError;
 
-//	private void updateRegistrarse() {
-//		if (txtCorreo.getText().length() == 0 || pwd_1.getPassword().length == 0 || pwd_2.getPassword().length == 0
-////				|| txtRespuesta_1.getText().length() == 0 || txtRespuesta_2.getText().length() == 0
-////				|| !chckbxMayorDe16.isSelected() || !chckBxCAPTCHA.isSelected()
-////				|| (!rdbtnAdministrador.isSelected() && !rdbtnUsuario.isSelected())
-//				) {
-//			btnRegistrarse.setEnabled(false);
-//		} else {
-//			btnRegistrarse.setEnabled(true);
-//		}
-//
-//	}
+	private void updateRegistrarse() {
+		if (txtCorreo.getText().length() == 0 || pwd_1.getPassword().length == 0 || pwd_2.getPassword().length == 0
+				|| txtRespuesta_1.getText().length() == 0 || txtRespuesta_2.getText().length() == 0
+				|| !chckbxMayorDe16.isSelected() || !chckBxCAPTCHA.isSelected() || (!rdbtnUsuario.isSelected()
+						&& (!rdbtnAdministrador.isSelected() || pwdAdmin.getPassword().length == 0))) {
+			btnRegistrarse.setEnabled(false);
+		} else {
+			btnRegistrarse.setEnabled(true);
+
+		}
+
+	}
+
+	private void updatePwdAdmin() {
+		if (rdbtnAdministrador.isSelected()) {
+			lblContraseaDeAdmin.setVisible(true);
+			pwdAdmin.setVisible(true);
+		} else {
+			lblContraseaDeAdmin.setVisible(false);
+			pwdAdmin.setVisible(false);
+		}
+	}
 
 	public static void main(String[] args) {
 		_02_Registro frame = new _02_Registro();
@@ -154,9 +166,30 @@ public class _02_Registro extends JFrame implements Vista {
 		btnRegistrarse.setForeground(new Color(0, 0, 0));
 		btnRegistrarse.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(2, 6);
+				lblError.setText("");
+				if (!comprobarPwd()) {
+					lblError.setText("* Contraseñas incorrectas");
+				} else if (!comprobarUsr()) {
+					lblError.setText("* Usuario existente");
+
+				} else {
+					lblError.setForeground(new Color(0, 0, 255));
+					lblError.setText("¡Registro exitoso!");
+//					miControlador.cambiarVentana(2, 6);
+
+				}
 
 			}
+
+			private boolean comprobarPwd() {
+				return String.valueOf(pwd_1.getPassword()).equals(String.valueOf(pwd_2.getPassword()));
+			}
+
+			private boolean comprobarUsr() {
+
+				return true;
+			}
+
 		});
 		btnRegistrarse.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnRegistrarse.setBounds(429, 315, 147, 22);
@@ -262,6 +295,7 @@ public class _02_Registro extends JFrame implements Vista {
 		rdbtnUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				updateRegistrarse();
+				updatePwdAdmin();
 			}
 		});
 		buttonGroup.add(rdbtnUsuario);
@@ -273,7 +307,9 @@ public class _02_Registro extends JFrame implements Vista {
 		rdbtnAdministrador.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				updateRegistrarse();
+				updatePwdAdmin();
 			}
+
 		});
 		buttonGroup.add(rdbtnAdministrador);
 		rdbtnAdministrador.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -281,6 +317,7 @@ public class _02_Registro extends JFrame implements Vista {
 		panel.add(rdbtnAdministrador);
 
 		lblContraseaDeAdmin = new JLabel("Contraseña de Admin:");
+		lblContraseaDeAdmin.setVisible(false);
 		lblContraseaDeAdmin.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblContraseaDeAdmin.setBounds(35, 315, 140, 20);
 		panel.add(lblContraseaDeAdmin);
@@ -312,7 +349,7 @@ public class _02_Registro extends JFrame implements Vista {
 				updateRegistrarse();
 			}
 		});
-		pwd_1.setToolTipText("");
+		pwd_1.setToolTipText("Incluye números y letras");
 		pwd_1.setBounds(174, 62, 303, 20);
 		panel.add(pwd_1);
 
@@ -328,15 +365,22 @@ public class _02_Registro extends JFrame implements Vista {
 		panel.add(pwd_2);
 
 		pwdAdmin = new JPasswordField();
+		pwdAdmin.setVisible(false);
 		pwdAdmin.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyReleased(KeyEvent e) {
 				updateRegistrarse();
 			}
 		});
-		pwdAdmin.setToolTipText("");
+		pwdAdmin.setToolTipText("Código de entrada: 1234");
 		pwdAdmin.setBounds(174, 315, 245, 20);
 		panel.add(pwdAdmin);
+
+		lblError = new JLabel("");
+		lblError.setForeground(new Color(255, 0, 0));
+		lblError.setBounds(174, 259, 245, 23);
+		lblError.setHorizontalAlignment(SwingConstants.CENTER);
+		panel.add(lblError);
 
 		lblFoto = new JLabel("");
 		lblFoto.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/CampusUE.jpg")));
