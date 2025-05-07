@@ -60,17 +60,18 @@ public class _02_Registro extends JFrame implements Vista {
 	private JCheckBox chckBxCAPTCHA;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
 
-	private void updateRegistrarse() {
-		if (txtCorreo.getText().length() == 0 || pwd_1.getPassword().length == 0 || pwd_2.getPassword().length == 0
-				|| txtRespuesta_1.getText().length() == 0 || txtRespuesta_2.getText().length() == 0
-				|| !chckbxMayorDe16.isSelected() || !chckBxCAPTCHA.isSelected()
-				|| (!rdbtnAdministrador.isSelected() && !rdbtnUsuario.isSelected())) {
-			btnRegistrarse.setEnabled(false);
-		} else {
-			btnRegistrarse.setEnabled(true);
-		}
-
-	}
+//	private void updateRegistrarse() {
+//		if (txtCorreo.getText().length() == 0 || pwd_1.getPassword().length == 0 || pwd_2.getPassword().length == 0
+////				|| txtRespuesta_1.getText().length() == 0 || txtRespuesta_2.getText().length() == 0
+////				|| !chckbxMayorDe16.isSelected() || !chckBxCAPTCHA.isSelected()
+////				|| (!rdbtnAdministrador.isSelected() && !rdbtnUsuario.isSelected())
+//				) {
+//			btnRegistrarse.setEnabled(false);
+//		} else {
+//			btnRegistrarse.setEnabled(true);
+//		}
+//
+//	}
 
 	public static void main(String[] args) {
 		_02_Registro frame = new _02_Registro();
@@ -78,7 +79,7 @@ public class _02_Registro extends JFrame implements Vista {
 	}
 
 	public _02_Registro() {
-		setTitle("InicioSesion");
+		setTitle("RegistroSesion");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 800, 600);
 		contentPane = new JPanel();
@@ -147,9 +148,8 @@ public class _02_Registro extends JFrame implements Vista {
 		panel.add(btnVer);
 
 		btnRegistrarse = new JButton("Registrarse");
-		btnRegistrarse.setBackground(new Color(255, 128, 128));
-		btnRegistrarse.setOpaque(true);
 		btnRegistrarse.setEnabled(false);
+		btnRegistrarse.setBackground(new Color(255, 128, 128));
 		btnRegistrarse.setBorderPainted(false);
 		btnRegistrarse.setForeground(new Color(0, 0, 0));
 		btnRegistrarse.addActionListener(new ActionListener() {
