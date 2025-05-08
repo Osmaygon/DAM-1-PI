@@ -29,13 +29,54 @@ public class Modelo {
 			System.out.println("Error al conectarse a la BD");
 			e.printStackTrace();
 		} catch (Exception e) {
-			System.out.println("Error general de Conexi�n");
+			System.out.println("Error general de Conexión");
 			e.printStackTrace();
 		}
 	}
 	
 	public void setVistas(Vista[] misVistas) {
 		this.misVistas = misVistas;
+	}
+	
+	public boolean comprobarLogin(String USR, String PWD) {
+	    String sql = "SELECT * FROM USERS WHERE USR = ? AND PWD = ?";
+	    try (var stmt = conexion.prepareStatement(sql)) {
+	        stmt.setString(1, USR);
+	        stmt.setString(2, PWD);
+	        var rs = stmt.executeQuery();
+	        return rs.next(); // true si existe un usuario con esas credenciales
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+	
+	public boolean registrarUsuario(String USR, String PWD, String ROL) {
+	    // Primero comprobamos si el usuario ya existe
+	    String checkSql = "SELECT * FROM USERS WHERE USR = ?";
+	    try (var checkStmt = conexion.prepareStatement(checkSql)) {
+	        checkStmt.setString(1, USR);
+	        var rs = checkStmt.executeQuery();
+	        if (rs.next()) {
+	            return false; // ya existe ese usuario
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+
+	    // Insertamos nuevo usuario, incluye el rol
+	    String insertSql = "INSERT INTO USERS (USR, PWD, ROL) VALUES (?, ?, ?)";
+	    try (var insertStmt = conexion.prepareStatement(insertSql)) {
+	        insertStmt.setString(1, USR);
+	        insertStmt.setString(2, PWD);
+	        insertStmt.setString(3, ROL);
+	        insertStmt.executeUpdate();
+	        return true;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
 	}
 	
 }
