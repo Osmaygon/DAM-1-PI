@@ -52,19 +52,6 @@ public class Modelo {
 	}
 	
 	public boolean registrarUsuario(String USR, String PWD, String ROL) {
-	    // Primero comprobamos si el usuario ya existe
-	    String checkSql = "SELECT * FROM USERS WHERE USR = ?";
-	    try (var checkStmt = conexion.prepareStatement(checkSql)) {
-	        checkStmt.setString(1, USR);
-	        var rs = checkStmt.executeQuery();
-	        if (rs.next()) {
-	            return false; // ya existe ese usuario
-	        }
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	        return false;
-	    }
-
 	    // Insertamos nuevo usuario, incluye el rol
 	    String insertSql = "INSERT INTO USERS (USR, PWD, ROL) VALUES (?, ?, ?)";
 	    try (var insertStmt = conexion.prepareStatement(insertSql)) {
@@ -77,6 +64,21 @@ public class Modelo {
 	        e.printStackTrace();
 	        return false;
 	    }
+	}
+	
+	public boolean comprobarUsr(String USR, String PWD) {
+	    String checkSql = "SELECT USR FROM USERS WHERE USR = ?";
+	    try (var checkStmt = conexion.prepareStatement(checkSql)) {
+	        checkStmt.setString(1, USR);
+	        var rs = checkStmt.executeQuery();
+	        if (rs.next()) {
+	            return false; // ya existe ese usuario
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	    return true;
 	}
 	
 }
