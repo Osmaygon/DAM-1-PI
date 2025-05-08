@@ -16,6 +16,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JRadioButton;
@@ -168,15 +169,14 @@ public class _02_Registro extends JFrame implements Vista {
 			public void actionPerformed(ActionEvent e) {
 				lblError.setText("");
 				if (!comprobarPwd()) {
-					lblError.setText("* Contraseñas incorrectas");
+					lblError.setText("* Las contraseñas no coinciden");
 				} else if (!comprobarUsr()) {
 					lblError.setText("* Usuario existente");
-
+				} else if (rdbtnAdministrador.isSelected() && !String.valueOf(pwdAdmin.getPassword()).equals("1234")) {
+					lblError.setText("* Contraseña de admin incorrecta");
 				} else {
-					lblError.setForeground(new Color(0, 0, 255));
-					lblError.setText("¡Registro exitoso!");
-//					miControlador.cambiarVentana(2, 6);
-
+					JOptionPane.showMessageDialog(null, "Registro exitoso", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					miControlador.cambiarVentana(2, 3);
 				}
 
 			}
