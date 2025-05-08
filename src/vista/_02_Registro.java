@@ -5,23 +5,29 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
+import javax.swing.ButtonGroup;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JRadioButton;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import controlador.Controlador;
 import modelo.Modelo;
-import javax.swing.JComboBox;
-import javax.swing.DefaultComboBoxModel;
-import javax.swing.JRadioButton;
-import javax.swing.JCheckBox;
-import javax.swing.ImageIcon;
 
-public class _02_Registro extends JFrame implements Vista{
+public class _02_Registro extends JFrame implements Vista {
 
 	private Controlador miControlador;
 	private Modelo miModelo;
@@ -30,28 +36,55 @@ public class _02_Registro extends JFrame implements Vista{
 	private JPanel contentPane;
 	private JButton btnInicio;
 	private JPanel panel;
-	private JTextField txtContraseña;
+	private JTextField txtCorreo;
 	private JLabel lblCorreoElectronico;
 	private JLabel lblRegistroUsuario;
-	private JTextField txtRepetirContraseña;
 	private JLabel lblContraseña;
 	private JButton btnRegistrarse;
 	private JLabel lblRepetirContrasea;
-	private JTextField txtRepetirContraseña_2;
 	private JButton btnVer_2;
 	private JButton btnAyuda;
 	private JButton btnAyuda_2;
 	private JLabel lblPreguntaSeguridad;
 	private JLabel lblPreguntaSeguridad_1;
-	private JTextField textField;
+	private JTextField txtRespuesta_1;
 	private JLabel lblRespuesta;
 	private JLabel lblRespuesta_1;
-	private JTextField textField_2;
+	private JTextField txtRespuesta_2;
 	private JRadioButton rdbtnUsuario;
 	private JRadioButton rdbtnAdministrador;
 	private JLabel lblContraseaDeAdmin;
-	private JTextField textField_1;
 	private JLabel lblFoto;
+	private JPasswordField pwd_1;
+	private JPasswordField pwd_2;
+	private JPasswordField pwdAdmin;
+	private JCheckBox chckbxMayorDe16;
+	private JCheckBox chckBxCAPTCHA;
+	private final ButtonGroup buttonGroup = new ButtonGroup();
+	private JLabel lblError;
+
+	private void updateRegistrarse() {
+		if (txtCorreo.getText().length() == 0 || pwd_1.getPassword().length == 0 || pwd_2.getPassword().length == 0
+				|| txtRespuesta_1.getText().length() == 0 || txtRespuesta_2.getText().length() == 0
+				|| !chckbxMayorDe16.isSelected() || !chckBxCAPTCHA.isSelected() || (!rdbtnUsuario.isSelected()
+						&& (!rdbtnAdministrador.isSelected() || pwdAdmin.getPassword().length == 0))) {
+			btnRegistrarse.setEnabled(false);
+		} else {
+			btnRegistrarse.setEnabled(true);
+
+		}
+
+	}
+
+	private void updatePwdAdmin() {
+		if (rdbtnAdministrador.isSelected()) {
+			lblContraseaDeAdmin.setVisible(true);
+			pwdAdmin.setVisible(true);
+		} else {
+			lblContraseaDeAdmin.setVisible(false);
+			pwdAdmin.setVisible(false);
+		}
+	}
 
 	public static void main(String[] args) {
 		_02_Registro frame = new _02_Registro();
@@ -59,7 +92,7 @@ public class _02_Registro extends JFrame implements Vista{
 	}
 
 	public _02_Registro() {
-		setTitle("InicioSesion");
+		setTitle("RegistroSesion");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 800, 600);
 		contentPane = new JPanel();
@@ -68,7 +101,7 @@ public class _02_Registro extends JFrame implements Vista{
 
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
-		
+
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -77,43 +110,41 @@ public class _02_Registro extends JFrame implements Vista{
 		});
 		btnInicio.setBounds(10, 11, 142, 23);
 		contentPane.add(btnInicio);
-		
+
 		lblRegistroUsuario = new JLabel("Registro de Usuario\r\n");
 		lblRegistroUsuario.setBounds(274, 49, 270, 40);
 		contentPane.add(lblRegistroUsuario);
 		lblRegistroUsuario.setFont(new Font("Tahoma", Font.PLAIN, 30));
-		
+
 		panel = new JPanel();
 		panel.setBackground(new Color(255, 255, 255));
 		panel.setForeground(new Color(128, 128, 128));
-		panel.setBounds(100, 100, 600, 350);
+		panel.setBounds(100, 95, 600, 401);
 		contentPane.add(panel);
 		panel.setLayout(null);
-		
-		txtContraseña = new JTextField();
-		txtContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		txtContraseña.setText("\r\n");
-		txtContraseña.setBounds(174, 31, 402, 20);
-		panel.add(txtContraseña);
-		txtContraseña.setColumns(10);
-		
+
+		txtCorreo = new JTextField();
+		txtCorreo.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyReleased(KeyEvent e) {
+				updateRegistrarse();
+			}
+		});
+		txtCorreo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		txtCorreo.setBounds(174, 31, 402, 20);
+		panel.add(txtCorreo);
+		txtCorreo.setColumns(10);
+
 		lblCorreoElectronico = new JLabel("Correo electrónico:");
 		lblCorreoElectronico.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblCorreoElectronico.setBounds(35, 31, 120, 20);
+		lblCorreoElectronico.setBounds(35, 31, 129, 20);
 		panel.add(lblCorreoElectronico);
-		
-		txtRepetirContraseña = new JTextField();
-		txtRepetirContraseña.setText("\r\n");
-		txtRepetirContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		txtRepetirContraseña.setColumns(10);
-		txtRepetirContraseña.setBounds(174, 62, 303, 20);
-		panel.add(txtRepetirContraseña);
-		
+
 		lblContraseña = new JLabel("Contraseña:");
 		lblContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblContraseña.setBounds(35, 62, 140, 20);
+		lblContraseña.setBounds(35, 62, 129, 20);
 		panel.add(lblContraseña);
-		
+
 		JButton btnVer = new JButton("");
 		btnVer.setBackground(new Color(255, 255, 255));
 		btnVer.setForeground(new Color(255, 255, 255));
@@ -128,34 +159,47 @@ public class _02_Registro extends JFrame implements Vista{
 		btnVer.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnVer.setBounds(487, 61, 89, 23);
 		panel.add(btnVer);
-		
+
 		btnRegistrarse = new JButton("Registrarse");
-		btnRegistrarse.setBackground(new Color(255, 128, 128)); 
-		btnRegistrarse.setOpaque(true);
+		btnRegistrarse.setEnabled(false);
+		btnRegistrarse.setBackground(new Color(255, 128, 128));
 		btnRegistrarse.setBorderPainted(false);
 		btnRegistrarse.setForeground(new Color(0, 0, 0));
 		btnRegistrarse.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(2, 6);
-				
+				lblError.setText("");
+				if (!comprobarPwd()) {
+					lblError.setText("* Las contraseñas no coinciden");
+				} else if (!comprobarUsr()) {
+					lblError.setText("* Usuario existente");
+				} else if (rdbtnAdministrador.isSelected() && !String.valueOf(pwdAdmin.getPassword()).equals("1234")) {
+					lblError.setText("* Contraseña de admin incorrecta");
+				} else {
+					JOptionPane.showMessageDialog(null, "Registro exitoso", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					miControlador.cambiarVentana(2, 3);
+				}
+
 			}
+
+			private boolean comprobarPwd() {
+				return String.valueOf(pwd_1.getPassword()).equals(String.valueOf(pwd_2.getPassword()));
+			}
+
+			private boolean comprobarUsr() {
+
+				return true;
+			}
+
 		});
 		btnRegistrarse.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnRegistrarse.setBounds(429, 315, 147, 22);
 		panel.add(btnRegistrarse);
-		
+
 		lblRepetirContrasea = new JLabel("Repetir Contraseña:");
 		lblRepetirContrasea.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblRepetirContrasea.setBounds(35, 93, 140, 20);
+		lblRepetirContrasea.setBounds(35, 93, 129, 20);
 		panel.add(lblRepetirContrasea);
-		
-		txtRepetirContraseña_2 = new JTextField();
-		txtRepetirContraseña_2.setText("\r\n");
-		txtRepetirContraseña_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		txtRepetirContraseña_2.setColumns(10);
-		txtRepetirContraseña_2.setBounds(174, 93, 303, 20);
-		panel.add(txtRepetirContraseña_2);
-		
+
 		btnVer_2 = new JButton("");
 		btnVer_2.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/Ver3.jpg")));
 		btnVer_2.setBackground(new Color(255, 255, 255));
@@ -170,19 +214,19 @@ public class _02_Registro extends JFrame implements Vista{
 		btnVer_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnVer_2.setBounds(487, 92, 89, 23);
 		panel.add(btnVer_2);
-		
+
 		JComboBox comboBoxPregunta1Pregunta1 = new JComboBox();
 		comboBoxPregunta1Pregunta1.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		comboBoxPregunta1Pregunta1.setModel(new DefaultComboBoxModel(new String[] {"Pregunta1", "Pregunta2"}));
+		comboBoxPregunta1Pregunta1.setModel(new DefaultComboBoxModel(new String[] { "Pregunta1", "Pregunta2" }));
 		comboBoxPregunta1Pregunta1.setBounds(193, 183, 284, 20);
 		panel.add(comboBoxPregunta1Pregunta1);
-		
+
 		JComboBox comboBoxPregunta2 = new JComboBox();
 		comboBoxPregunta2.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		comboBoxPregunta2.setModel(new DefaultComboBoxModel(new String[] {"Pregunta1", "Pregunta2"}));
+		comboBoxPregunta2.setModel(new DefaultComboBoxModel(new String[] { "Pregunta1", "Pregunta2" }));
 		comboBoxPregunta2.setBounds(193, 124, 284, 20);
 		panel.add(comboBoxPregunta2);
-		
+
 		btnAyuda = new JButton("Ayuda");
 		btnAyuda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -192,7 +236,7 @@ public class _02_Registro extends JFrame implements Vista{
 		btnAyuda.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnAyuda.setBounds(487, 182, 89, 23);
 		panel.add(btnAyuda);
-		
+
 		btnAyuda_2 = new JButton("Ayuda");
 		btnAyuda_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -202,73 +246,142 @@ public class _02_Registro extends JFrame implements Vista{
 		btnAyuda_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnAyuda_2.setBounds(487, 123, 89, 23);
 		panel.add(btnAyuda_2);
-		
+
 		lblPreguntaSeguridad = new JLabel("1ª Pregunta Seguridad:");
 		lblPreguntaSeguridad.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblPreguntaSeguridad.setBounds(35, 124, 148, 20);
 		panel.add(lblPreguntaSeguridad);
-		
+
 		lblPreguntaSeguridad_1 = new JLabel("2ª Pregunta Seguridad:");
 		lblPreguntaSeguridad_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblPreguntaSeguridad_1.setBounds(35, 183, 148, 20);
 		panel.add(lblPreguntaSeguridad_1);
-		
-		textField = new JTextField();
-		textField.setText("\r\n");
-		textField.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		textField.setColumns(10);
-		textField.setBounds(174, 155, 402, 20);
-		panel.add(textField);
-		
+
+		txtRespuesta_1 = new JTextField();
+		txtRespuesta_1.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyReleased(KeyEvent e) {
+				updateRegistrarse();
+			}
+		});
+		txtRespuesta_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		txtRespuesta_1.setColumns(10);
+		txtRespuesta_1.setBounds(174, 155, 402, 20);
+		panel.add(txtRespuesta_1);
+
 		lblRespuesta = new JLabel("1ª Respuesta:");
 		lblRespuesta.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblRespuesta.setBounds(35, 155, 148, 20);
+		lblRespuesta.setBounds(35, 155, 129, 20);
 		panel.add(lblRespuesta);
-		
+
 		lblRespuesta_1 = new JLabel("2ª Respuesta:");
 		lblRespuesta_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblRespuesta_1.setBounds(35, 214, 148, 20);
+		lblRespuesta_1.setBounds(35, 214, 129, 20);
 		panel.add(lblRespuesta_1);
-		
-		textField_2 = new JTextField();
-		textField_2.setText("\r\n");
-		textField_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		textField_2.setColumns(10);
-		textField_2.setBounds(174, 214, 402, 20);
-		panel.add(textField_2);
-		
+
+		txtRespuesta_2 = new JTextField();
+		txtRespuesta_2.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyReleased(KeyEvent e) {
+				updateRegistrarse();
+			}
+		});
+		txtRespuesta_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		txtRespuesta_2.setColumns(10);
+		txtRespuesta_2.setBounds(174, 214, 402, 20);
+		panel.add(txtRespuesta_2);
+
 		rdbtnUsuario = new JRadioButton("Usuario");
+		rdbtnUsuario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				updateRegistrarse();
+				updatePwdAdmin();
+			}
+		});
+		buttonGroup.add(rdbtnUsuario);
 		rdbtnUsuario.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		rdbtnUsuario.setBounds(35, 259, 120, 23);
 		panel.add(rdbtnUsuario);
-		
+
 		rdbtnAdministrador = new JRadioButton("Administrador");
+		rdbtnAdministrador.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				updateRegistrarse();
+				updatePwdAdmin();
+			}
+
+		});
+		buttonGroup.add(rdbtnAdministrador);
 		rdbtnAdministrador.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		rdbtnAdministrador.setBounds(35, 285, 120, 23);
 		panel.add(rdbtnAdministrador);
-		
+
 		lblContraseaDeAdmin = new JLabel("Contraseña de Admin:");
+		lblContraseaDeAdmin.setVisible(false);
 		lblContraseaDeAdmin.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblContraseaDeAdmin.setBounds(35, 315, 140, 20);
 		panel.add(lblContraseaDeAdmin);
-		
-		textField_1 = new JTextField();
-		textField_1.setText("\r\n");
-		textField_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		textField_1.setColumns(10);
-		textField_1.setBounds(174, 317, 245, 20);
-		panel.add(textField_1);
-		
-		JCheckBox checkBoxCAPTCHA = new JCheckBox("CAPTCHA");
-		checkBoxCAPTCHA.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		checkBoxCAPTCHA.setBounds(429, 285, 147, 23);
-		panel.add(checkBoxCAPTCHA);
-		
-		JCheckBox chckbxMayorDe16 = new JCheckBox("Mayor de 16");
+
+		chckBxCAPTCHA = new JCheckBox("CAPTCHA");
+		chckBxCAPTCHA.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				updateRegistrarse();
+			}
+		});
+		chckBxCAPTCHA.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		chckBxCAPTCHA.setBounds(429, 285, 147, 23);
+		panel.add(chckBxCAPTCHA);
+
+		chckbxMayorDe16 = new JCheckBox("Mayor de 16");
+		chckbxMayorDe16.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				updateRegistrarse();
+			}
+		});
 		chckbxMayorDe16.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		chckbxMayorDe16.setBounds(429, 259, 147, 23);
 		panel.add(chckbxMayorDe16);
-		
+
+		pwd_1 = new JPasswordField();
+		pwd_1.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyReleased(KeyEvent e) {
+				updateRegistrarse();
+			}
+		});
+		pwd_1.setToolTipText("Incluye números y letras");
+		pwd_1.setBounds(174, 62, 303, 20);
+		panel.add(pwd_1);
+
+		pwd_2 = new JPasswordField();
+		pwd_2.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyReleased(KeyEvent e) {
+				updateRegistrarse();
+			}
+		});
+		pwd_2.setToolTipText("");
+		pwd_2.setBounds(174, 93, 303, 20);
+		panel.add(pwd_2);
+
+		pwdAdmin = new JPasswordField();
+		pwdAdmin.setVisible(false);
+		pwdAdmin.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyReleased(KeyEvent e) {
+				updateRegistrarse();
+			}
+		});
+		pwdAdmin.setToolTipText("Código de entrada: 1234");
+		pwdAdmin.setBounds(174, 315, 245, 20);
+		panel.add(pwdAdmin);
+
+		lblError = new JLabel("");
+		lblError.setForeground(new Color(255, 0, 0));
+		lblError.setBounds(174, 259, 245, 23);
+		lblError.setHorizontalAlignment(SwingConstants.CENTER);
+		panel.add(lblError);
+
 		lblFoto = new JLabel("");
 		lblFoto.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/CampusUE.jpg")));
 		lblFoto.setBounds(0, 0, 800, 600);
@@ -277,11 +390,11 @@ public class _02_Registro extends JFrame implements Vista{
 
 	@Override
 	public void setModelo(Modelo miModelo) {
-		this.miModelo=miModelo;
+		this.miModelo = miModelo;
 	}
 
 	@Override
 	public void setControlador(Controlador miControlador) {
-		this.miControlador=miControlador;
+		this.miControlador = miControlador;
 	}
 }
