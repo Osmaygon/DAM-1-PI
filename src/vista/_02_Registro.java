@@ -170,12 +170,14 @@ public class _02_Registro extends JFrame implements Vista {
 				lblError.setText("");
 				if (!comprobarPwd()) {
 					lblError.setText("* Las contraseñas no coinciden");
-				} else if (!comprobarUsr()) {
+				} else if (!miModelo.comprobarUsr(txtCorreo.getText())) {
 					lblError.setText("* Usuario existente");
 				} else if (rdbtnAdministrador.isSelected() && !String.valueOf(pwdAdmin.getPassword()).equals("1234")) {
 					lblError.setText("* Contraseña de admin incorrecta");
 				} else {
 					JOptionPane.showMessageDialog(null, "Registro exitoso", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					miModelo.registrarUsuario(txtCorreo.getText(), String.valueOf(pwd_1.getPassword()),
+							rdbtnUsuario.isSelected() ? "U" : "A");
 					miControlador.cambiarVentana(2, 3);
 				}
 
@@ -185,10 +187,6 @@ public class _02_Registro extends JFrame implements Vista {
 				return String.valueOf(pwd_1.getPassword()).equals(String.valueOf(pwd_2.getPassword()));
 			}
 
-			private boolean comprobarUsr() {
-
-				return true;
-			}
 
 		});
 		btnRegistrarse.setFont(new Font("Tahoma", Font.PLAIN, 14));

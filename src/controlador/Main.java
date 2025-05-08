@@ -46,7 +46,6 @@ public class Main {
 		miModelo.setVistas(misVistas);
 		miControlador.setVista(misVistas);
 		miControlador.setModelo(miModelo);
-		miControlador.setVista((_03_InicioSesion) misVistas[3]);
 		for (Vista vista : misVistas) {
 			vista.setModelo(miModelo);
 			vista.setControlador(miControlador);
