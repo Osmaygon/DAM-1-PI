@@ -6,6 +6,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 import vista.Vista;
+import vista._03_InicioSesion;
 
 public class Modelo {
 	private Vista[] misVistas;
@@ -17,7 +18,13 @@ public class Modelo {
 	private String url = "jdbc:mysql://" + hostname + ":" + port + "/" + database + "?useSSL=false";
 	private Connection conexion;
 
+	private String resultado;
+	private int fallos;
+	private _03_InicioSesion miVista;
+
 	public Modelo() {
+		this.fallos = 0;
+
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			conexion = DriverManager.getConnection(url, user, pwd);
@@ -38,7 +45,22 @@ public class Modelo {
 		this.misVistas = misVistas;
 	}
 
-	public boolean comprobarLogin(String USR, String PWD) {
+	public boolean comprobarLogin(String USR, String PWD, String ROL) {
+
+		/*if (this.usr.equals(USR) && this.pwdd.equals(PWD)) {
+			resultado = "Correcto";
+			fallos = 0;
+			((_03_InicioSesion) misVistas[3]).actualizar(ROL);
+		} else {
+			fallos++;
+			if (fallos == 3) {
+				resultado = "Cerrar";
+				System.exit(0);
+			} else {
+				resultado = "Incorrecto";
+			}
+		}*/
+
 		String sql = "SELECT * FROM USERS WHERE USR = ? AND PWD = ?";
 		try (var stmt = conexion.prepareStatement(sql)) {
 			stmt.setString(1, USR);
@@ -80,6 +102,10 @@ public class Modelo {
 			return false;
 		}
 		return true;
+	}
+
+	public String getResultado() {
+		return this.resultado;
 	}
 
 }

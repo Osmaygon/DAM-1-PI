@@ -187,7 +187,6 @@ public class _02_Registro extends JFrame implements Vista {
 				return String.valueOf(pwd_1.getPassword()).equals(String.valueOf(pwd_2.getPassword()));
 			}
 
-
 		});
 		btnRegistrarse.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnRegistrarse.setBounds(429, 315, 147, 22);
