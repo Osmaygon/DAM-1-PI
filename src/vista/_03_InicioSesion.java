@@ -47,6 +47,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
     private String textoInicialContraseña = "Contraseña";
     private Color colorTextoNormal = Color.BLACK;
     private JButton btnIniciarSesion;
+    private JLabel lblRespuesta;
 
     public static void main(String[] args) {
         _03_InicioSesion frame = new _03_InicioSesion();
@@ -163,7 +164,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
         btnIniciarSesion.setEnabled(false);
         btnIniciarSesion.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                miControlador.cambiarVentana(3, 6);
+            	miControlador.login();
             }
         });
         btnIniciarSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -231,6 +232,10 @@ public class _03_InicioSesion extends JFrame implements Vista {
         passwordField.setForeground(colorApagado);
         passwordField.setBounds(103, 138, 305, 35);
         panel.add(passwordField);
+        
+        lblRespuesta = new JLabel("");
+        lblRespuesta.setBounds(133, 194, 233, 30);
+        panel.add(lblRespuesta);
 
         passwordField.addFocusListener(new FocusAdapter() {
             @Override
@@ -264,6 +269,23 @@ public class _03_InicioSesion extends JFrame implements Vista {
 			btnIniciarSesion.setEnabled(true);
 		}
     }
+	public String getUsr() {
+
+		return txtCorreo.getText();
+	}
+
+	public String getPwd() {
+		// TODO Auto-generated method stub
+		return String.valueOf(passwordField.getPassword());
+	}
+//	public void actualizar() {
+//		String resultado = miModelo.getResultado();
+//		if (resultado.equals("Correcto")) {
+//			miControlador.cambiarVentana(3, 4);
+//		} else if (resultado.equals("Incorrecto")) {
+//			lblRespuesta.setText("Usuario o contraseña incorrectos");
+//		}
+//	}Este tambien hay que modificarlo con el modelo de victor para usar su metodo
     @Override
     public void setModelo(Modelo miModelo) {
         this.miModelo = miModelo;
