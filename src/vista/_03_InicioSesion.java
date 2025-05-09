@@ -48,10 +48,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	private Color colorTextoNormal = Color.BLACK;
 	private JButton btnIniciarSesion;
 	private JLabel lblRespuesta;
-	
-	
 	private int intentosFallidos = 0;
-	private static final int MAX_INTENTOS = 3;
 
 	public static void main(String[] args) {
 		_03_InicioSesion frame = new _03_InicioSesion();
@@ -267,7 +264,9 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	}
 
 	private void updateInicioSesion() {
-		if (txtCorreo.getText().length() == 0 || pwdLogin.getPassword().length == 0 || txtCorreo.getText().equals("Correo Electronico") || String.valueOf(pwdLogin.getPassword()).equals("Contraseña")) {
+		if (txtCorreo.getText().length() == 0 || pwdLogin.getPassword().length == 0
+				|| txtCorreo.getText().equals("Correo Electronico")
+				|| String.valueOf(pwdLogin.getPassword()).equals("Contraseña")) {
 			btnIniciarSesion.setEnabled(false);
 
 		} else {
@@ -281,7 +280,6 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	}
 
 	public String getPwd() {
-		// TODO Auto-generated method stub
 		return String.valueOf(pwdLogin.getPassword());
 	}
 
@@ -297,12 +295,13 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		} else {
 			intentosFallidos++;
 			lblRespuesta.setText("Usuario o contraseña incorrectos");
-			
-		}if(intentosFallidos == 3) {
+
+		}
+		if (intentosFallidos == 3) {
 			System.exit(0);
 		}
 
-	}// Este tambien hay que modificarlo con el modelo de victor para usar su metodo
+	}
 
 	@Override
 	public void setModelo(Modelo miModelo) {
@@ -313,5 +312,4 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
-
 }

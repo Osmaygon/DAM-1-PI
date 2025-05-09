@@ -45,26 +45,28 @@ public class Modelo {
 		this.misVistas = misVistas;
 	}
 
-	public String comprobarLogin(String USR, String PWD) {
-		
+	public void comprobarLogin(String USR, String PWD) {
 
+		String rol = "";
 		String sql = "SELECT * FROM USERS WHERE USR = ? AND PWD = ?";
 		try (var stmt = conexion.prepareStatement(sql)) {
 			stmt.setString(1, USR);
 			stmt.setString(2, PWD);
 			var rs = stmt.executeQuery();
-			
-			if(rs.next()) {
-				String rol = rs.getString("ROL");
-				return rol;
-			}else {
-				return "Incorrecto";
+
+			// si existe un usuario con esas credenciales entra en el if
+			if (rs.next()) {
+				rol = rs.getString("ROL");
+
+				resultado = "Correcto";
+			} else {
+				resultado = "Incorrecto";
 			}
-			 // true si existe un usuario con esas credenciales
 		} catch (SQLException e) {
 			e.printStackTrace();
-			return "Error";
+			resultado = "Error";
 		}
+		((_03_InicioSesion) misVistas[3]).actualizar(rol);
 	}
 
 	public boolean registrarUsuario(String USR, String PWD, String ROL, int pregunta, String respuesta, int pregunta2,
