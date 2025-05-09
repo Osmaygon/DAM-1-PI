@@ -1,6 +1,8 @@
 //Author: Víctor Fernández
 package modelo;
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -57,10 +59,11 @@ public class Modelo {
 	public void comprobarLogin(String USR, String PWD) {
 
 		String rol = "";
+		String pwdHash = hashearPwd(PWD);
 		String sql = "SELECT * FROM USERS WHERE USR = ? AND PWD = ?";
 		try (var stmt = conexion.prepareStatement(sql)) {
 			stmt.setString(1, USR);
-			stmt.setString(2, PWD);
+			stmt.setString(2, pwdHash);
 			var rs = stmt.executeQuery();
 
 			// si existe un usuario con esas credenciales entra en el if
@@ -79,7 +82,9 @@ public class Modelo {
 	}
 
 	/**
-	 * metodo que se cejecuta al apretar el boton de registrarse y despues de haberse comprobado anteriormente si el usuario no existe
+	 * metodo que se cejecuta al apretar el boton de registrarse y despues de
+	 * haberse comprobado anteriormente si el usuario no existe
+	 * 
 	 * @param USR
 	 * @param PWD
 	 * @param ROL
@@ -95,12 +100,13 @@ public class Modelo {
 		String insertSql = "INSERT INTO USERS (USR, PWD, ROL, nickname) VALUES (?, ?, ?, ?)";
 		String insertPreguntasSql = "INSERT INTO rellenar (usuario_correo, preguntas_seguridad_id_pregunta, respuesta) VALUES (?, ?, ?)";
 		String insertPreguntas2Sql = "INSERT INTO rellenar (usuario_correo, preguntas_seguridad_id_pregunta, respuesta) VALUES (?, ?, ?)";
+		String pwdHash = hashearPwd(PWD);
 		try (var insertStmt = conexion.prepareStatement(insertSql);
 				var insertPreguntasStmt = conexion.prepareStatement(insertPreguntasSql);
 				var insertPreguntas2Stmt = conexion.prepareStatement(insertPreguntas2Sql)) {
 			// primer insert
 			insertStmt.setString(1, USR);
-			insertStmt.setString(2, PWD);
+			insertStmt.setString(2, pwdHash);
 			insertStmt.setString(3, ROL);
 			insertStmt.setString(4, USR);
 			insertStmt.executeUpdate();
@@ -141,6 +147,27 @@ public class Modelo {
 			return false;
 		}
 		return true;
+	}
+
+	/**
+	 * Metodo para hashear la contraseña
+	 * 
+	 * @param texto
+	 * @return
+	 */
+	public static String hashearPwd(String texto) {
+		try {
+			MessageDigest md = MessageDigest.getInstance("SHA-256");
+			byte[] hashBytes = md.digest(texto.getBytes());
+
+			StringBuilder sb = new StringBuilder();
+			for (byte b : hashBytes) {
+				sb.append(String.format("%02x", b)); // convierte a hexadecimal
+			}
+			return sb.toString();
+		} catch (NoSuchAlgorithmException e) {
+			throw new RuntimeException(e);
+		}
 	}
 
 	public String getResultado() {
