@@ -185,7 +185,7 @@ public class _02_Registro extends JFrame implements Vista {
 					lblError.setText("* Usuario existente");
 					// comprueba si la contraseña del admin es correcta
 				} else if (comboBoxPregunta1.getSelectedIndex() == comboBoxPregunta2.getSelectedIndex()) {
-					lblError.setText("* Perguntas repetidas");
+					lblError.setText("* Preguntas repetidas");
 				} else if (rdbtnAdministrador.isSelected() && !String.valueOf(pwdAdmin.getPassword()).equals("1234")) {
 					lblError.setText("* Contraseña de admin incorrecta");
 					// si todo es correcto sale un popUp, registra al usuario y cambia de ventana
