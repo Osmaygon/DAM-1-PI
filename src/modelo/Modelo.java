@@ -101,6 +101,11 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * Metodo que compueba en el registro  si el usuario ya existe o no al registrarte
+	 * @param USR correo nuevo
+	 * @return devuelve una confirmacion
+	 */
 	public boolean comprobarUsr(String USR) {
 		String checkSql = "SELECT USR FROM USERS WHERE USR = ?";
 		try (var checkStmt = conexion.prepareStatement(checkSql)) {
