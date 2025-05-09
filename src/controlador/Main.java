@@ -50,7 +50,7 @@ public class Main {
 			vista.setModelo(miModelo);
 			vista.setControlador(miControlador);
 		}
-
+// parseo mi vista para que no produzca un error
 		((_03_InicioSesion) misVistas[3]).setVisible(true);
 	}
 }

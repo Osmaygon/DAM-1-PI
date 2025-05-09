@@ -25,10 +25,15 @@ public class Controlador {
 		this.miVista = miVista;
 	}
 
+	/**
+	 * metodo para cambiar de ventanas
+	 * 
+	 * @param desde la ventana en la que estoy se cierra
+	 * @param hasta la ventana a la que voy a abrir
+	 */
 	public void cambiarVentana(int desde, int hasta) {
 		((JFrame) misVistas[desde]).setVisible(false);
 		((JFrame) misVistas[hasta]).setVisible(true);
 	}
-
 
 }

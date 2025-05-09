@@ -1,4 +1,4 @@
-// @Autor: Oscar Fernandez 
+// @Autor: Oscar Mayoral
 package vista;
 
 import java.awt.Color;
@@ -65,6 +65,9 @@ public class _02_Registro extends JFrame implements Vista {
 	private JComboBox comboBoxPregunta1;
 	private JComboBox comboBoxPregunta2;
 
+	/**
+	 * metodo para actualizar el boton de registrarse para que salga en enabled
+	 */
 	private void updateRegistrarse() {
 		if (txtCorreo.getText().length() == 0 || pwd_1.getPassword().length == 0 || pwd_2.getPassword().length == 0
 				|| txtRespuesta_1.getText().length() == 0 || txtRespuesta_2.getText().length() == 0
@@ -73,11 +76,13 @@ public class _02_Registro extends JFrame implements Vista {
 			btnRegistrarse.setEnabled(false);
 		} else {
 			btnRegistrarse.setEnabled(true);
-
 		}
-
 	}
 
+	/**
+	 * metodo que actualiza la visibilidad del label y el txt de la contraseña del
+	 * admin
+	 */
 	private void updatePwdAdmin() {
 		if (rdbtnAdministrador.isSelected()) {
 			lblContraseaDeAdmin.setVisible(true);
@@ -170,12 +175,20 @@ public class _02_Registro extends JFrame implements Vista {
 		btnRegistrarse.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				lblError.setText("");
+				// llama al metodo de comprobarPwd si es false cambiara el lblError y le dare un
+				// texto nuevo
 				if (!comprobarPwd()) {
 					lblError.setText("* Las contraseñas no coinciden");
+					// llama al metodo de comprobarUsr si es false cambiara el lblError y le dare un
+					// texto nuevo
 				} else if (!miModelo.comprobarUsr(txtCorreo.getText().toLowerCase())) {
 					lblError.setText("* Usuario existente");
+					// comprueba si la contraseña del admin es correcta
+				} else if (comboBoxPregunta1.getSelectedIndex() == comboBoxPregunta2.getSelectedIndex()) {
+					lblError.setText("* Perguntas repetidas");
 				} else if (rdbtnAdministrador.isSelected() && !String.valueOf(pwdAdmin.getPassword()).equals("1234")) {
 					lblError.setText("* Contraseña de admin incorrecta");
+					// si todo es correcto sale un popUp, registra al usuario y cambia de ventana
 				} else {
 					JOptionPane.showMessageDialog(null, "Registro exitoso", "Éxito", JOptionPane.INFORMATION_MESSAGE);
 					miModelo.registrarUsuario(txtCorreo.getText().toLowerCase(), String.valueOf(pwd_1.getPassword()),
@@ -187,6 +200,11 @@ public class _02_Registro extends JFrame implements Vista {
 
 			}
 
+			/**
+			 * metodo para comprobar si las dos contraseñas son iguales o no
+			 * 
+			 * @return
+			 */
 			private boolean comprobarPwd() {
 				return String.valueOf(pwd_1.getPassword()).equals(String.valueOf(pwd_2.getPassword()));
 			}

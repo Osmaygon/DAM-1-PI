@@ -17,7 +17,7 @@ import javax.swing.border.EmptyBorder;
 import controlador.Controlador;
 import modelo.Modelo;
 
-public class _10_PerfilUsuario extends JFrame implements Vista{
+public class _10_PerfilUsuario extends JFrame implements Vista {
 
 	private Controlador miControlador;
 	private Modelo miModelo;
@@ -48,7 +48,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
-		
+
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -57,7 +57,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 		});
 		btnInicio.setBounds(10, 23, 120, 23);
 		contentPane.add(btnInicio);
-		
+
 		btnMisIncidencias = new JButton("Mis Incidencias");
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -66,7 +66,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 		});
 		btnMisIncidencias.setBounds(140, 23, 120, 23);
 		contentPane.add(btnMisIncidencias);
-		
+
 		btnReportarIncidencia = new JButton("Reportar");
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -75,7 +75,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
 		contentPane.add(btnReportarIncidencia);
-		
+
 		btnNotificaciones = new JButton("Notificaciones");
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -84,56 +84,56 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);
 		contentPane.add(btnNotificaciones);
-		
+
 		txtNombreDePerfil = new JTextField();
 		txtNombreDePerfil.setText("Nombre de Perfil - Predefinido (Correo electrónico)");
 		txtNombreDePerfil.setBounds(221, 213, 331, 20);
 		contentPane.add(txtNombreDePerfil);
 		txtNombreDePerfil.setColumns(10);
-		
+
 		txtCampusMatriculado = new JTextField();
 		txtCampusMatriculado.setText("Campus en el que esté matriculado");
 		txtCampusMatriculado.setColumns(10);
 		txtCampusMatriculado.setBounds(221, 244, 331, 20);
 		contentPane.add(txtCampusMatriculado);
-		
+
 		JButton btnNewButton = new JButton("");
 		btnNewButton.setIcon(new ImageIcon(_10_PerfilUsuario.class.getResource("/img/imgPerfilUsuGrande.png")));
 		btnNewButton.setBounds(335, 97, 105, 105);
 		contentPane.add(btnNewButton);
-		
+
 		JButton btnNewButton_1 = new JButton("Confirmar");
 		btnNewButton_1.setBounds(463, 442, 89, 23);
 		contentPane.add(btnNewButton_1);
-		
+
 		txtContraseaPosibilidad = new JTextField();
 		txtContraseaPosibilidad.setText("Contraseña - Posibilidad de ser editada");
 		txtContraseaPosibilidad.setColumns(10);
 		txtContraseaPosibilidad.setBounds(221, 275, 331, 20);
 		contentPane.add(txtContraseaPosibilidad);
-		
+
 		txtRespuestaEditable = new JTextField();
 		txtRespuestaEditable.setText("Respuesta (1) Editable");
 		txtRespuestaEditable.setColumns(10);
 		txtRespuestaEditable.setBounds(221, 337, 331, 20);
 		contentPane.add(txtRespuestaEditable);
-		
+
 		txtRespuestaEditable_1 = new JTextField();
 		txtRespuestaEditable_1.setText("Respuesta (2) Editable");
 		txtRespuestaEditable_1.setColumns(10);
 		txtRespuestaEditable_1.setBounds(221, 402, 331, 20);
 		contentPane.add(txtRespuestaEditable_1);
-		
+
 		JComboBox comboBoxPreg1 = new JComboBox();
-		comboBoxPreg1.setModel(new DefaultComboBoxModel(new String[] {"Pregunta de seguridad (1) Editable"}));
+		comboBoxPreg1.setModel(new DefaultComboBoxModel(new String[] { "Pregunta de seguridad (1) Editable" }));
 		comboBoxPreg1.setBounds(221, 306, 331, 23);
 		contentPane.add(comboBoxPreg1);
-		
+
 		JComboBox comboBoxPreg2 = new JComboBox();
-		comboBoxPreg2.setModel(new DefaultComboBoxModel(new String[] {"Pregunta de seguridad (2) Editable"}));
+		comboBoxPreg2.setModel(new DefaultComboBoxModel(new String[] { "Pregunta de seguridad (2) Editable" }));
 		comboBoxPreg2.setBounds(221, 368, 331, 23);
 		contentPane.add(comboBoxPreg2);
-		
+
 		JPanel panel = new JPanel();
 		panel.setBackground(new Color(255, 0, 0));
 		panel.setForeground(new Color(255, 0, 0));
@@ -144,11 +144,11 @@ public class _10_PerfilUsuario extends JFrame implements Vista{
 
 	@Override
 	public void setModelo(Modelo miModelo) {
-		this.miModelo=miModelo;
+		this.miModelo = miModelo;
 	}
 
 	@Override
 	public void setControlador(Controlador miControlador) {
-		this.miControlador=miControlador;
+		this.miControlador = miControlador;
 	}
 }
