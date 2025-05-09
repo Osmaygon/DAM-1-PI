@@ -22,6 +22,7 @@ public class Modelo {
 	private int fallos;
 	private _03_InicioSesion miVista;
 
+	// intento la conexion con la base de datos
 	public Modelo() {
 		this.fallos = 0;
 
@@ -45,6 +46,14 @@ public class Modelo {
 		this.misVistas = misVistas;
 	}
 
+	/**
+	 * metodo para comprobar si es posible hacer el login, recoge y compara con la
+	 * DB si son existentes y cual es su rol es ese caso si no existe mandara al
+	 * metodo actualiar sin enviar nungun rol seleccionado
+	 * 
+	 * @param USR
+	 * @param PWD
+	 */
 	public void comprobarLogin(String USR, String PWD) {
 
 		String rol = "";
@@ -69,6 +78,17 @@ public class Modelo {
 		((_03_InicioSesion) misVistas[3]).actualizar(rol);
 	}
 
+	/**
+	 * metodo que se cejecuta al apretar el boton de registrarse y despues de haberse comprobado anteriormente si el usuario no existe
+	 * @param USR
+	 * @param PWD
+	 * @param ROL
+	 * @param pregunta
+	 * @param respuesta
+	 * @param pregunta2
+	 * @param respuesta2
+	 * @return
+	 */
 	public boolean registrarUsuario(String USR, String PWD, String ROL, int pregunta, String respuesta, int pregunta2,
 			String respuesta2) {
 		// Insertamos nuevo usuario, incluye el rol
@@ -102,7 +122,9 @@ public class Modelo {
 	}
 
 	/**
-	 * Metodo que compueba en el registro  si el usuario ya existe o no al registrarte
+	 * Metodo que compueba en el registro si el usuario ya existe o no al
+	 * registrarte
+	 * 
 	 * @param USR correo nuevo
 	 * @return devuelve una confirmacion
 	 */

@@ -18,7 +18,7 @@ import javax.swing.border.EmptyBorder;
 import controlador.Controlador;
 import modelo.Modelo;
 
-public class _00_Ayuda extends JFrame implements Vista{
+public class _00_Ayuda extends JFrame implements Vista {
 
 	private Controlador miControlador;
 	private Modelo miModelo;
@@ -46,7 +46,7 @@ public class _00_Ayuda extends JFrame implements Vista{
 
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
-		
+
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -55,7 +55,7 @@ public class _00_Ayuda extends JFrame implements Vista{
 		});
 		btnInicio.setBounds(10, 23, 120, 23);
 		contentPane.add(btnInicio);
-		
+
 		JButton btnMisIncidencias = new JButton("Mis Incidencias");
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -64,7 +64,7 @@ public class _00_Ayuda extends JFrame implements Vista{
 		});
 		btnMisIncidencias.setBounds(140, 23, 120, 23);
 		contentPane.add(btnMisIncidencias);
-		
+
 		JButton btnReportarIncidencia = new JButton("Reportar");
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -73,7 +73,7 @@ public class _00_Ayuda extends JFrame implements Vista{
 		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
 		contentPane.add(btnReportarIncidencia);
-		
+
 		JButton btnNotificaciones = new JButton("Notificaciones");
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -82,36 +82,44 @@ public class _00_Ayuda extends JFrame implements Vista{
 		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);
 		contentPane.add(btnNotificaciones);
-		
+
 		btnImagenUsuario = new JButton("");
 		btnImagenUsuario.setIcon(new ImageIcon(_00_Ayuda.class.getResource("/img/istockphoto-1223671392-612x612.png")));
 		btnImagenUsuario.setBounds(697, 4, 54, 60);
 		contentPane.add(btnImagenUsuario);
-		
+
 		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
 		lblNewLabel.setBounds(569, 25, 104, 18);
 		contentPane.add(lblNewLabel);
-		
+
 		JPanel panel = new JPanel();
 		panel.setLayout(null);
 		panel.setForeground(Color.RED);
 		panel.setBackground(Color.RED);
 		panel.setBounds(80, 80, 619, 424);
 		contentPane.add(panel);
-		
+
 		JList list = new JList();
 		list.setBounds(58, 87, 495, 292);
 		panel.add(list);
 		list.setModel(new AbstractListModel() {
-			String[] values = new String[] {"Olvido de Contraseña", "Información a dar para entender cómo funciona la ventana 'Olvido de Contraseña'", "", "Registro", "Información a dar para entender cómo funciona la ventana 'Registro'", "", "Reportar Incidencia", "Información a dar para entender cómo funciona la ventana 'Reportar'", "", "Estado de Incidencia", "Información a dar para entender cómo funcionan los estados de las 'Incidencias'", "", "Han borrado mi Incidencia, ¿por qué?", "Información a dar para entender cómo funciona la administración de 'Incidencias'"};
+			String[] values = new String[] { "Olvido de Contraseña",
+					"Información a dar para entender cómo funciona la ventana 'Olvido de Contraseña'", "", "Registro",
+					"Información a dar para entender cómo funciona la ventana 'Registro'", "", "Reportar Incidencia",
+					"Información a dar para entender cómo funciona la ventana 'Reportar'", "", "Estado de Incidencia",
+					"Información a dar para entender cómo funcionan los estados de las 'Incidencias'", "",
+					"Han borrado mi Incidencia, ¿por qué?",
+					"Información a dar para entender cómo funciona la administración de 'Incidencias'" };
+
 			public int getSize() {
 				return values.length;
 			}
+
 			public Object getElementAt(int index) {
 				return values[index];
 			}
 		});
-		
+
 		txtBuscador = new JTextField();
 		txtBuscador.setBounds(58, 33, 495, 20);
 		panel.add(txtBuscador);
@@ -121,11 +129,11 @@ public class _00_Ayuda extends JFrame implements Vista{
 
 	@Override
 	public void setModelo(Modelo miModelo) {
-		this.miModelo=miModelo;
+		this.miModelo = miModelo;
 	}
 
 	@Override
 	public void setControlador(Controlador miControlador) {
-		this.miControlador=miControlador;
+		this.miControlador = miControlador;
 	}
 }
