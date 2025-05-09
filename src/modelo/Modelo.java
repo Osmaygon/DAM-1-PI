@@ -51,15 +51,31 @@ public class Modelo {
 		}
 	}
 
-	public boolean registrarUsuario(String USR, String PWD, String ROL) {
+	public boolean registrarUsuario(String USR, String PWD, String ROL, int pregunta, String respuesta, int pregunta2,
+			String respuesta2) {
 		// Insertamos nuevo usuario, incluye el rol
 		String insertSql = "INSERT INTO USERS (USR, PWD, ROL, nickname) VALUES (?, ?, ?, ?)";
-		try (var insertStmt = conexion.prepareStatement(insertSql)) {
+		String insertPreguntasSql = "INSERT INTO rellenar (usuario_correo, preguntas_seguridad_id_pregunta, respuesta) VALUES (?, ?, ?)";
+		String insertPreguntas2Sql = "INSERT INTO rellenar (usuario_correo, preguntas_seguridad_id_pregunta, respuesta) VALUES (?, ?, ?)";
+		try (var insertStmt = conexion.prepareStatement(insertSql);
+				var insertPreguntasStmt = conexion.prepareStatement(insertPreguntasSql);
+				var insertPreguntas2Stmt = conexion.prepareStatement(insertPreguntas2Sql)) {
+			// primer insert
 			insertStmt.setString(1, USR);
 			insertStmt.setString(2, PWD);
 			insertStmt.setString(3, ROL);
 			insertStmt.setString(4, USR);
 			insertStmt.executeUpdate();
+			// segundo insert primera pregunta
+			insertPreguntasStmt.setString(1, USR);
+			insertPreguntasStmt.setInt(2, pregunta);
+			insertPreguntasStmt.setString(3, respuesta);
+			insertPreguntasStmt.executeUpdate();
+			// tercer insert segunda pregunta
+			insertPreguntas2Stmt.setString(1, USR);
+			insertPreguntas2Stmt.setInt(2, pregunta2);
+			insertPreguntas2Stmt.setString(3, respuesta2);
+			insertPreguntas2Stmt.executeUpdate();
 			return true;
 		} catch (SQLException e) {
 			e.printStackTrace();

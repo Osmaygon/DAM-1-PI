@@ -62,6 +62,8 @@ public class _02_Registro extends JFrame implements Vista {
 	private JCheckBox chckBxCAPTCHA;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
 	private JLabel lblError;
+	private JComboBox comboBoxPregunta1;
+	private JComboBox comboBoxPregunta2;
 
 	private void updateRegistrarse() {
 		if (txtCorreo.getText().length() == 0 || pwd_1.getPassword().length == 0 || pwd_2.getPassword().length == 0
@@ -170,14 +172,16 @@ public class _02_Registro extends JFrame implements Vista {
 				lblError.setText("");
 				if (!comprobarPwd()) {
 					lblError.setText("* Las contraseñas no coinciden");
-				} else if (!miModelo.comprobarUsr(txtCorreo.getText())) {
+				} else if (!miModelo.comprobarUsr(txtCorreo.getText().toLowerCase())) {
 					lblError.setText("* Usuario existente");
 				} else if (rdbtnAdministrador.isSelected() && !String.valueOf(pwdAdmin.getPassword()).equals("1234")) {
 					lblError.setText("* Contraseña de admin incorrecta");
 				} else {
 					JOptionPane.showMessageDialog(null, "Registro exitoso", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-					miModelo.registrarUsuario(txtCorreo.getText(), String.valueOf(pwd_1.getPassword()),
-							rdbtnUsuario.isSelected() ? "U" : "A");
+					miModelo.registrarUsuario(txtCorreo.getText().toLowerCase(), String.valueOf(pwd_1.getPassword()),
+							rdbtnUsuario.isSelected() ? "U" : "A", comboBoxPregunta1.getSelectedIndex() + 1,
+							txtRespuesta_1.getText(), comboBoxPregunta2.getSelectedIndex() + 1,
+							txtRespuesta_2.getText());
 					miControlador.cambiarVentana(2, 3);
 				}
 
@@ -186,7 +190,6 @@ public class _02_Registro extends JFrame implements Vista {
 			private boolean comprobarPwd() {
 				return String.valueOf(pwd_1.getPassword()).equals(String.valueOf(pwd_2.getPassword()));
 			}
-
 
 		});
 		btnRegistrarse.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -213,17 +216,21 @@ public class _02_Registro extends JFrame implements Vista {
 		btnVer_2.setBounds(487, 92, 89, 23);
 		panel.add(btnVer_2);
 
-		JComboBox comboBoxPregunta1Pregunta1 = new JComboBox();
-		comboBoxPregunta1Pregunta1.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		comboBoxPregunta1Pregunta1.setModel(new DefaultComboBoxModel(new String[] { "Pregunta1", "Pregunta2" }));
-		comboBoxPregunta1Pregunta1.setBounds(193, 183, 284, 20);
-		panel.add(comboBoxPregunta1Pregunta1);
-
-		JComboBox comboBoxPregunta2 = new JComboBox();
+		comboBoxPregunta2 = new JComboBox();
 		comboBoxPregunta2.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		comboBoxPregunta2.setModel(new DefaultComboBoxModel(new String[] { "Pregunta1", "Pregunta2" }));
-		comboBoxPregunta2.setBounds(193, 124, 284, 20);
+		comboBoxPregunta2.setModel(new DefaultComboBoxModel(new String[] { "¿Cuál es el nombre de tu primera mascota?",
+				"¿Cuál es el nombre de tu escuela primaria?", "¿En qué ciudad naciste?", "¿Cuál es tu color favorito?",
+				"¿Cuál es el nombre de tu mejor amigo de la infancia?" }));
+		comboBoxPregunta2.setBounds(193, 183, 284, 20);
 		panel.add(comboBoxPregunta2);
+
+		comboBoxPregunta1 = new JComboBox();
+		comboBoxPregunta1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		comboBoxPregunta1.setModel(new DefaultComboBoxModel(new String[] { "¿Cuál es el nombre de tu primera mascota?",
+				"¿Cuál es el nombre de tu escuela primaria?", "¿En qué ciudad naciste?", "¿Cuál es tu color favorito?",
+				"¿Cuál es el nombre de tu mejor amigo de la infancia?" }));
+		comboBoxPregunta1.setBounds(193, 124, 284, 20);
+		panel.add(comboBoxPregunta1);
 
 		btnAyuda = new JButton("Ayuda");
 		btnAyuda.addActionListener(new ActionListener() {
