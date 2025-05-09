@@ -141,6 +141,9 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		txtCorreo.setColumns(10);
 
 		txtCorreo.addFocusListener(new FocusAdapter() {
+			// Esta parte es para que aparezca un texto inicial en el recuadro del
+			// correo y cuando el usuario ponga el foco en el recuadro este texto
+			// desaparezca y no haya texto para que se pueda escribir
 			@Override
 			public void focusGained(FocusEvent e) {
 				if (txtCorreo.getText().equals(textoInicialCorreo)) {
@@ -174,6 +177,9 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		panel.add(btnIniciarSesion);
 
 		lblOlvidoPwd = new JLabel("¿Has olvidado tu contraseña?");
+
+		// Esta parte es para que si el usuario pasa el raton por encima del texto
+		// cambie de color o si hace click que le dirija a otra ventana
 		lblOlvidoPwd.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
@@ -197,6 +203,8 @@ public class _03_InicioSesion extends JFrame implements Vista {
 
 		lblRegistro = new JLabel("¿Todavia no tienes cuenta?");
 		lblRegistro.addMouseListener(new MouseAdapter() {
+			// Esta parte es para que si el usuario pasa el raton por encima del texto
+			// cambie de color o si hace click que le dirija a otra ventana
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				miControlador.cambiarVentana(3, 2);
@@ -240,6 +248,9 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		panel.add(lblRespuesta);
 
 		pwdLogin.addFocusListener(new FocusAdapter() {
+			// Esta parte es para que aparezca un texto inicial en el recuadro de la
+			// sontraseña y cuando el usuario ponga el foco en el recuadro este texto
+			// desaparezca y no haya texto para que se peuda escribir
 			@Override
 			public void focusGained(FocusEvent e) {
 				if (String.valueOf(pwdLogin.getPassword()).equals(textoInicialContraseña)) {
@@ -264,9 +275,11 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	}
 
 	private void updateInicioSesion() {
+		// Este metodo sirve para que el boton de iniciar sesion no este activo hasta
+		// que el usuario haya rellenado todos los campos
 		if (txtCorreo.getText().length() == 0 || pwdLogin.getPassword().length == 0
-				|| txtCorreo.getText().equals("Correo Electronico")
-				|| String.valueOf(pwdLogin.getPassword()).equals("Contraseña")) {
+				|| txtCorreo.getText().equals(textoInicialCorreo)
+				|| String.valueOf(pwdLogin.getPassword()).equals(textoInicialContraseña)) {
 			btnIniciarSesion.setEnabled(false);
 
 		} else {
@@ -283,6 +296,8 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		return String.valueOf(pwdLogin.getPassword());
 	}
 
+	// Segun los resultados de la base de datos este metodo decide a que ventana
+	// dirigir al usuario y que si se alcanzan los 3 fallos se cierre la aplicacion
 	public void actualizar(String ROL) {
 		String resultado = miModelo.getResultado();
 		if (resultado.equals("Correcto")) {

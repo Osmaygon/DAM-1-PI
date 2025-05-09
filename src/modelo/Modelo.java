@@ -1,6 +1,7 @@
 //Author: Víctor Fernández
 package modelo;
 
+import java.security.MessageDigest;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -47,7 +48,7 @@ public class Modelo {
 
 	public void comprobarLogin(String USR, String PWD) {
 
-		String rol = "";
+		String rol="";
 		String sql = "SELECT * FROM USERS WHERE USR = ? AND PWD = ?";
 		try (var stmt = conexion.prepareStatement(sql)) {
 			stmt.setString(1, USR);
@@ -71,6 +72,8 @@ public class Modelo {
 
 	public boolean registrarUsuario(String USR, String PWD, String ROL, int pregunta, String respuesta, int pregunta2,
 			String respuesta2) {
+		
+           
 		// Insertamos nuevo usuario, incluye el rol
 		String insertSql = "INSERT INTO USERS (USR, PWD, ROL, nickname) VALUES (?, ?, ?, ?)";
 		String insertPreguntasSql = "INSERT INTO rellenar (usuario_correo, preguntas_seguridad_id_pregunta, respuesta) VALUES (?, ?, ?)";
@@ -101,11 +104,6 @@ public class Modelo {
 		}
 	}
 
-	/**
-	 * Metodo que compueba en el registro  si el usuario ya existe o no al registrarte
-	 * @param USR correo nuevo
-	 * @return devuelve una confirmacion
-	 */
 	public boolean comprobarUsr(String USR) {
 		String checkSql = "SELECT USR FROM USERS WHERE USR = ?";
 		try (var checkStmt = conexion.prepareStatement(checkSql)) {
