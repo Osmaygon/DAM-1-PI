@@ -51,6 +51,6 @@ public class Main {
 			vista.setControlador(miControlador);
 		}
 
-		( (_03_InicioSesion) misVistas[3]).setVisible(true);
+		((_03_InicioSesion) misVistas[3]).setVisible(true);
 	}
 }
