@@ -42,12 +42,16 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	private JButton btnVer;
 	private JButton btnVer_1;
 	private JTextField txtCorreo;
-	private JPasswordField passwordField;
+	private JPasswordField pwdLogin;
 	private String textoInicialCorreo = "Correo Electronico";
 	private String textoInicialContraseña = "Contraseña";
 	private Color colorTextoNormal = Color.BLACK;
 	private JButton btnIniciarSesion;
 	private JLabel lblRespuesta;
+	
+	
+	private int intentosFallidos = 0;
+	private static final int MAX_INTENTOS = 3;
 
 	public static void main(String[] args) {
 		_03_InicioSesion frame = new _03_InicioSesion();
@@ -109,7 +113,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 
 		btnVer.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				passwordField.setEchoChar((char) 0);
+				pwdLogin.setEchoChar((char) 0);
 				btnVer.setVisible(false);
 				btnVer_1.setVisible(true);
 			}
@@ -118,7 +122,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 
 		btnVer_1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				passwordField.setEchoChar('●');
+				pwdLogin.setEchoChar('●');
 				btnVer_1.setVisible(false);
 				btnVer.setVisible(true);
 			}
@@ -165,7 +169,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		btnIniciarSesion.setEnabled(false);
 		btnIniciarSesion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.login();
+				miModelo.comprobarLogin(txtCorreo.getText(), String.valueOf(pwdLogin.getPassword()));
 			}
 		});
 		btnIniciarSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -221,37 +225,37 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		panel.add(lblInicioSesion);
 		lblInicioSesion.setFont(new Font("Verdana", Font.PLAIN, 30));
 
-		passwordField = new JPasswordField();
-		passwordField.addKeyListener(new KeyAdapter() {
+		pwdLogin = new JPasswordField();
+		pwdLogin.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyReleased(KeyEvent e) {
 				updateInicioSesion();
 			}
 		});
 
-		passwordField.setText(textoInicialContraseña);
-		passwordField.setForeground(colorApagado);
-		passwordField.setBounds(103, 138, 305, 35);
-		panel.add(passwordField);
+		pwdLogin.setText(textoInicialContraseña);
+		pwdLogin.setForeground(colorApagado);
+		pwdLogin.setBounds(103, 138, 305, 35);
+		panel.add(pwdLogin);
 
 		lblRespuesta = new JLabel("");
 		lblRespuesta.setBounds(133, 194, 233, 30);
 		panel.add(lblRespuesta);
 
-		passwordField.addFocusListener(new FocusAdapter() {
+		pwdLogin.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
-				if (String.valueOf(passwordField.getPassword()).equals(textoInicialContraseña)) {
-					passwordField.setText("");
-					passwordField.setForeground(colorTextoNormal);
+				if (String.valueOf(pwdLogin.getPassword()).equals(textoInicialContraseña)) {
+					pwdLogin.setText("");
+					pwdLogin.setForeground(colorTextoNormal);
 				}
 			}
 
 			@Override
 			public void focusLost(FocusEvent e) {
-				if (passwordField.getPassword().length == 0) {
-					passwordField.setText(textoInicialContraseña);
-					passwordField.setForeground(colorApagado);
+				if (pwdLogin.getPassword().length == 0) {
+					pwdLogin.setText(textoInicialContraseña);
+					pwdLogin.setForeground(colorApagado);
 				}
 			}
 		});
@@ -263,7 +267,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	}
 
 	private void updateInicioSesion() {
-		if (txtCorreo.getText().length() == 0 || passwordField.getPassword().length == 0) {
+		if (txtCorreo.getText().length() == 0 || pwdLogin.getPassword().length == 0 || txtCorreo.getText().equals("Correo Electronico") || String.valueOf(pwdLogin.getPassword()).equals("Contraseña")) {
 			btnIniciarSesion.setEnabled(false);
 
 		} else {
@@ -278,19 +282,24 @@ public class _03_InicioSesion extends JFrame implements Vista {
 
 	public String getPwd() {
 		// TODO Auto-generated method stub
-		return String.valueOf(passwordField.getPassword());
+		return String.valueOf(pwdLogin.getPassword());
 	}
 
 	public void actualizar(String ROL) {
 		String resultado = miModelo.getResultado();
 		if (resultado.equals("Correcto")) {
-			if (ROL.equals("User")) {
+			intentosFallidos = 0;
+			if (ROL.equals("U")) {
 				miControlador.cambiarVentana(3, 6);
 			} else {
 				miControlador.cambiarVentana(3, 12);
 			}
 		} else {
+			intentosFallidos++;
 			lblRespuesta.setText("Usuario o contraseña incorrectos");
+			
+		}if(intentosFallidos == 3) {
+			System.exit(0);
 		}
 
 	}// Este tambien hay que modificarlo con el modelo de victor para usar su metodo

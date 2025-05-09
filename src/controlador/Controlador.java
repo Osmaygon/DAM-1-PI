@@ -30,10 +30,5 @@ public class Controlador {
 		((JFrame) misVistas[hasta]).setVisible(true);
 	}
 
-	public void login() {
-		String usr = "oscar";
-		String pwd = "1234";
-		String rol = "User";
-		miModelo.comprobarLogin(usr, pwd, rol); // esta hay que juntarlo con el modelo de victor para la base de datos
-	}
+
 }
