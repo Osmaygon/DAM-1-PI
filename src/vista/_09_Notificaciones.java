@@ -44,10 +44,6 @@ public class _09_Notificaciones extends JFrame implements Vista {
 	private JButton btnNotificar;
 	private JButton btnEstado;
 
-	public static void main(String[] args) {
-		_09_Notificaciones frame = new _09_Notificaciones();
-		frame.setVisible(true);
-	}
 
 	public _09_Notificaciones() {
 		setTitle("Notificaciones");

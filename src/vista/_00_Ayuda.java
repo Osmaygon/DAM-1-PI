@@ -32,10 +32,6 @@ public class _00_Ayuda extends JFrame implements Vista {
 	private JButton btnReportarIncidencia;
 	private JButton btnMisIncidencias;
 
-	public static void main(String[] args) {
-		_00_Ayuda frame = new _00_Ayuda();
-		frame.setVisible(true);
-	}
 
 	public _00_Ayuda() {
 		setTitle("Ayuda");

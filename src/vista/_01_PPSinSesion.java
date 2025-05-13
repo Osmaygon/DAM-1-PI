@@ -42,10 +42,6 @@ public class _01_PPSinSesion extends JFrame implements Vista {
 	private JComboBox comboPiso;
 	private JButton btnInicio;
 
-	public static void main(String[] args) {
-		_01_PPSinSesion frame = new _01_PPSinSesion();
-		frame.setVisible(true);
-	}
 
 	public _01_PPSinSesion() {
 		setTitle("_01_PaginaPrincipalSinSesion");

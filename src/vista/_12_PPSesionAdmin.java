@@ -43,10 +43,6 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 	private JComboBox comboFecha;
 	private JComboBox comboPiso;
 
-	public static void main(String[] args) {
-		_12_PPSesionAdmin frame = new _12_PPSesionAdmin();
-		frame.setVisible(true);
-	}
 
 	public _12_PPSesionAdmin() {
 		setTitle("PaginaPrincipalSesionAdmin");

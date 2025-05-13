@@ -50,10 +50,6 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	private JLabel lblRespuesta;
 	private int intentosFallidos = 0;
 
-	public static void main(String[] args) {
-		_03_InicioSesion frame = new _03_InicioSesion();
-		frame.setVisible(true);
-	}
 
 	public _03_InicioSesion() {
 		setTitle("InicioSesion");

@@ -93,11 +93,6 @@ public class _02_Registro extends JFrame implements Vista {
 		}
 	}
 
-	public static void main(String[] args) {
-		_02_Registro frame = new _02_Registro();
-		frame.setVisible(true);
-	}
-
 	public _02_Registro() {
 		setTitle("RegistroSesion");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

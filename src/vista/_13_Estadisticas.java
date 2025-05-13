@@ -31,10 +31,6 @@ public class _13_Estadisticas extends JFrame implements Vista {
 	private JButton btnNotificaciones;
 	private JButton btnImagenUsuario;
 
-	public static void main(String[] args) {
-		_13_Estadisticas frame = new _13_Estadisticas();
-		frame.setVisible(true);
-	}
 
 	public _13_Estadisticas() {
 		setTitle("Estadisticas");

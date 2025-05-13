@@ -43,10 +43,6 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 	private JButton btnNotificar;
 	private JButton btnEstado;
 
-	public static void main(String[] args) {
-		_07_MisIncidencias frame = new _07_MisIncidencias();
-		frame.setVisible(true);
-	}
 
 	public _07_MisIncidencias() {
 		setTitle("MisIncidencias");
