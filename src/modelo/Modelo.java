@@ -7,6 +7,8 @@ import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import vista.Vista;
 import vista._03_InicioSesion;
@@ -174,9 +176,68 @@ public class Modelo {
 			throw new RuntimeException(e);
 		}
 	}
-
+	
 	public String getResultado() {
 		return this.resultado;
 	}
+	
+	public List<String[]> obtenerUsuarios() {
+	    List<String[]> usuarios = new ArrayList<>();
+	    String sql = "SELECT USR, PWD FROM USERS";
+	    try (var stmt = conexion.prepareStatement(sql);
+	         var rs = stmt.executeQuery()) {
 
+	        while (rs.next()) {
+	            String[] fila = new String[2];
+	            fila[0] = rs.getString("USR");
+	            fila[1] = rs.getString("PWD");
+	            usuarios.add(fila);
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    return usuarios;
+	}
+	
+	public boolean agregarUsuarios(String usr, String pwd) {
+	    if (!comprobarUsr(usr)) return false;
+
+	    String sql = "INSERT INTO USERS (USR, PWD, nickname, ROL) VALUES (?, ?, ?, ?)";
+	    String pwdHash = hashearPwd(pwd);
+	    try (var ps = conexion.prepareStatement(sql)) {
+	        ps.setString(1, usr);
+	        ps.setString(2, pwdHash);
+	        ps.setString(3, usr);
+	        ps.setString(4, "U");
+	        return ps.executeUpdate() > 0;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+
+	public boolean eliminarUsuario(String usr) {
+	    String sql = "DELETE FROM USERS WHERE USR = ?";
+	    try (var ps = conexion.prepareStatement(sql)) {
+	        ps.setString(1, usr);
+	        return ps.executeUpdate() > 0;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+	
+	public boolean modificarUsuario(String usr, String nuevaPwd) {
+	    String sql = "UPDATE USERS SET PWD = ? WHERE USR = ?";
+	    String pwdHash = hashearPwd(nuevaPwd);
+	    try (var ps = conexion.prepareStatement(sql)) {
+	        ps.setString(1, pwdHash);
+	        ps.setString(2, usr);
+	        return ps.executeUpdate() > 0;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+	
 }
