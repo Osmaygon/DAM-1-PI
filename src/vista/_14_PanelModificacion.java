@@ -73,6 +73,7 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		
 		modeloTabla = new DefaultTableModel(new String[]{"Usuario", "Contraseña"}, 0);
 		table = new JTable(modeloTabla);
+		scrollPane.setViewportView(table);
 		
 		table.addMouseListener(new MouseAdapter() {
 			@Override
@@ -93,6 +94,7 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 				String pwd = txtPwd.getText();
 				miModelo.agregarUsuarios(usr, pwd);
 				limpiarCampos();
+				recargarTablaUsuarios();
 			}
 		});
 		btnAlta.setBounds(171, 327, 89, 23);
@@ -102,9 +104,12 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		btnBaja.setEnabled(false);
 		btnBaja.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				String usr = String.valueOf(table.getSelectedRow());
+				int fila = table.getSelectedRow();
+				String usr = (String) modeloTabla.getValueAt(fila, 0);
 				miModelo.eliminarUsuario(usr);
 				limpiarCampos();
+				modeloTabla.setRowCount(0);
+				recargarTablaUsuarios();
 			}
 		});
 		btnBaja.setBounds(342, 327, 89, 23);
@@ -114,10 +119,14 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		btnModificar.setEnabled(false);
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				String usr = String.valueOf(table.getSelectedRow());
-				String pwd = String.valueOf(table.getSelectedRow());
-				miModelo.modificarUsuario(usr, pwd);
+				int fila = table.getSelectedRow();
+				String usr = (String) modeloTabla.getValueAt(fila, 0);
+				String pwd = txtPwd.getText();
+				String nuevoUsr = txtUsr.getText();
+				miModelo.modificarUsuario(usr, nuevoUsr, pwd);
 				limpiarCampos();
+				modeloTabla.setRowCount(0);
+				recargarTablaUsuarios();
 			}
 		});
 		btnModificar.setBounds(501, 327, 89, 23);
@@ -196,12 +205,20 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 	    for (String[] fila : miModelo.obtenerUsuarios()) {
 	        modeloTabla.addRow(fila);
 	    }
+	    System.out.println("Usuarios cargados");
+	}
+	
+	private void recargarTablaUsuarios() {
+	    modeloTabla.setRowCount(0); // Limpiar tabla
+	    cargarUsuariosDesdeBD();    // Volver a cargar desde la BD
 	}
 			
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		cargarUsuariosDesdeBD();
+		if(this.miModelo != null) {
+			cargarUsuariosDesdeBD();
+		}
 	}
 
 	@Override

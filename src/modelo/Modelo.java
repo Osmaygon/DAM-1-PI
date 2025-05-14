@@ -227,12 +227,13 @@ public class Modelo {
 	    }
 	}
 	
-	public boolean modificarUsuario(String usr, String nuevaPwd) {
-	    String sql = "UPDATE USERS SET PWD = ? WHERE USR = ?";
+	public boolean modificarUsuario(String usr, String nuevoUsr, String nuevaPwd) {
+	    String sql = "UPDATE USERS SET USR = ?, PWD = ? WHERE USR = ?";
 	    String pwdHash = hashearPwd(nuevaPwd);
 	    try (var ps = conexion.prepareStatement(sql)) {
-	        ps.setString(1, pwdHash);
-	        ps.setString(2, usr);
+	    	ps.setString(1, nuevoUsr);
+	        ps.setString(2, pwdHash);
+	        ps.setString(3, usr);
 	        return ps.executeUpdate() > 0;
 	    } catch (SQLException e) {
 	        e.printStackTrace();
