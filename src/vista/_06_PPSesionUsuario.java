@@ -44,7 +44,6 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	private JComboBox comboEdificio;
 	private JButton btnInicio;
 
-
 	public _06_PPSesionUsuario() {
 		setTitle("PaginaPrincipalSesionUsuario");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -67,7 +66,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		JButton btnMisIncidencias = new JButton("Mis Incidencias");
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(6, 7);
+				miControlador.cambiarVentana(6, 7, -1);
 			}
 		});
 		btnMisIncidencias.setBounds(140, 23, 120, 23);
@@ -76,7 +75,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		JButton btnReportarIncidencia = new JButton("Reportar");
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(6, 8);
+				miControlador.cambiarVentana(6, 8, -1);
 			}
 		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
@@ -85,7 +84,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		JButton btnNotificaciones = new JButton("Notificaciones");
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(6, 9);
+				miControlador.cambiarVentana(6, 9, -1);
 			}
 		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);
@@ -94,7 +93,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		JButton btnImagen = new JButton("Imagen");
 		btnImagen.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(6, 10);
+				miControlador.cambiarVentana(6, 10, -1);
 			}
 		});
 		btnImagen.setBounds(707, 4, 69, 60);

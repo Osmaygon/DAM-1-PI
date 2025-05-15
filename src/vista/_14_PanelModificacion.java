@@ -23,11 +23,11 @@ import controlador.Controlador;
 import modelo.Modelo;
 import javax.swing.JLabel;
 
-public class _14_PanelModificacion extends JFrame implements Vista{
-	
+public class _14_PanelModificacion extends JFrame implements Vista {
+
 	private Controlador miControlador;
 	private Modelo miModelo;
-	
+
 	private static final long serialVersionUID = 1L;
 	private JTable table;
 	private JPanel contentPane;
@@ -41,17 +41,17 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 	private JLabel lblTitulo;
 	private JScrollPane scrollPane;
 
-	public static void main(String[]args) {
-		Modelo modelo = new Modelo();                  // Instanciar el modelo
-	    Controlador controlador = new Controlador();   // Instanciar el controlador
-	    _14_PanelModificacion frame = new _14_PanelModificacion();
+	public static void main(String[] args) {
+		Modelo modelo = new Modelo(); // Instanciar el modelo
+		Controlador controlador = new Controlador(); // Instanciar el controlador
+		_14_PanelModificacion frame = new _14_PanelModificacion();
 
-	    frame.setModelo(modelo);                       // Inyectar modelo en la vista
-	    frame.setControlador(controlador);             // Inyectar controlador en la vista
+		frame.setModelo(modelo); // Inyectar modelo en la vista
+		frame.setControlador(controlador); // Inyectar controlador en la vista
 
-	    frame.setVisible(true);   
+		frame.setVisible(true);
 	}
-	
+
 	public _14_PanelModificacion() {
 		setTitle("Panel de modificación de usuarios");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -67,15 +67,15 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
-		
+
 		scrollPane = new JScrollPane();
 		scrollPane.setBounds(234, 67, 303, 155);
 		contentPane.add(scrollPane);
-		
-		modeloTabla = new DefaultTableModel(new String[]{"Usuario", "Contraseña"}, 0);
+
+		modeloTabla = new DefaultTableModel(new String[] { "Usuario", "Contraseña" }, 0);
 		table = new JTable(modeloTabla);
 		scrollPane.setViewportView(table);
-		
+
 		table.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
@@ -86,7 +86,7 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 				updateModificar();
 			}
 		});
-        
+
 		btnAlta = new JButton("Alta");
 		btnAlta.setEnabled(false);
 		btnAlta.addActionListener(new ActionListener() {
@@ -100,7 +100,7 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		});
 		btnAlta.setBounds(171, 327, 89, 23);
 		contentPane.add(btnAlta);
-		
+
 		btnBaja = new JButton("Baja");
 		btnBaja.setEnabled(false);
 		btnBaja.addActionListener(new ActionListener() {
@@ -115,7 +115,7 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		});
 		btnBaja.setBounds(342, 327, 89, 23);
 		contentPane.add(btnBaja);
-		
+
 		btnModificar = new JButton("Modificar");
 		btnModificar.setEnabled(false);
 		btnModificar.addActionListener(new ActionListener() {
@@ -132,16 +132,16 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		});
 		btnModificar.setBounds(501, 327, 89, 23);
 		contentPane.add(btnModificar);
-		
+
 		btnFin = new JButton("Volver");
 		btnFin.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(14, 13);
+				miControlador.cambiarVentana(14, 12, -1);
 			}
 		});
-		btnFin.setBounds(687, 529, 89, 23);
+		btnFin.setBounds(10, 11, 89, 23);
 		contentPane.add(btnFin);
-		
+
 		txtUsr = new JTextField();
 		txtUsr.addKeyListener(new KeyAdapter() {
 			@Override
@@ -154,7 +154,7 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		txtUsr.setBounds(234, 247, 114, 20);
 		contentPane.add(txtUsr);
 		txtUsr.setColumns(10);
-		
+
 		txtPwd = new JTextField();
 		txtPwd.addKeyListener(new KeyAdapter() {
 			@Override
@@ -166,34 +166,37 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		txtPwd.setColumns(10);
 		txtPwd.setBounds(423, 247, 114, 20);
 		contentPane.add(txtPwd);
-		
+
 		lblTitulo = new JLabel("Panel de Usuarios");
 		lblTitulo.setBounds(320, 42, 131, 14);
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
 		contentPane.add(lblTitulo);
 	}
-	
+
 	private void updateAlta() {
-		if(txtUsr.getText().length()==0 || txtPwd.getText().length()==0) {
+		if (txtUsr.getText().length() == 0 || txtPwd.getText().length() == 0) {
 			btnAlta.setEnabled(false);
-		}else {
+		} else {
 			btnAlta.setEnabled(true);
 		}
 	}
+
 	private void updateBaja() {
-		if(table.getSelectedRow() == -1) {
+		if (table.getSelectedRow() == -1) {
 			btnBaja.setEnabled(false);
-		}else {
+		} else {
 			btnBaja.setEnabled(true);
 		}
 	}
+
 	private void updateModificar() {
-		if(txtUsr.getText().length()==0 || txtPwd.getText().length()==0 || table.getSelectedRow() == -1 ) {
+		if (txtUsr.getText().length() == 0 || txtPwd.getText().length() == 0 || table.getSelectedRow() == -1) {
 			btnModificar.setEnabled(false);
-		}else {
+		} else {
 			btnModificar.setEnabled(true);
 		}
 	}
+
 	private void limpiarCampos() {
 		txtUsr.setText(null);
 		txtPwd.setText(null);
@@ -201,23 +204,23 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		updateBaja();
 		updateModificar();
 	}
-	
+
 	private void cargarUsuariosDesdeBD() {
-	    for (String[] fila : miModelo.obtenerUsuarios()) {
-	        modeloTabla.addRow(fila);
-	    }
-	    System.out.println("Usuarios cargados");
+		for (String[] fila : miModelo.obtenerUsuarios()) {
+			modeloTabla.addRow(fila);
+		}
+		System.out.println("Usuarios cargados");
 	}
-	
+
 	private void recargarTablaUsuarios() {
-	    modeloTabla.setRowCount(0); // Limpiar tabla
-	    cargarUsuariosDesdeBD();    // Volver a cargar desde la BD (base de datos)
+		modeloTabla.setRowCount(0); // Limpiar tabla
+		cargarUsuariosDesdeBD(); // Volver a cargar desde la BD (base de datos)
 	}
-			
+
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		if(this.miModelo != null) {
+		if (this.miModelo != null) {
 			cargarUsuariosDesdeBD();
 		}
 	}

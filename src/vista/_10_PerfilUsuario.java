@@ -34,7 +34,6 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 	private JButton btnReportarIncidencia;
 	private JButton btnNotificaciones;
 
-
 	public _10_PerfilUsuario() {
 		setTitle("PerfilUsuario");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -48,7 +47,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(10, 6);
+				miControlador.cambiarVentana(10, 6, 12);
 			}
 		});
 		btnInicio.setBounds(10, 23, 120, 23);
@@ -57,7 +56,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		btnMisIncidencias = new JButton("Mis Incidencias");
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(10, 7);
+				miControlador.cambiarVentana(10, 7, -1);
 			}
 		});
 		btnMisIncidencias.setBounds(140, 23, 120, 23);
@@ -66,7 +65,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		btnReportarIncidencia = new JButton("Reportar");
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(10, 8);
+				miControlador.cambiarVentana(10, 8, -1);
 			}
 		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
@@ -75,7 +74,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		btnNotificaciones = new JButton("Notificaciones");
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(10, 9);
+				miControlador.cambiarVentana(10, 9, -1);
 			}
 		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);

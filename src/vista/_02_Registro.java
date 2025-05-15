@@ -107,7 +107,7 @@ public class _02_Registro extends JFrame implements Vista {
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(2, 1);
+				miControlador.cambiarVentana(2, 1, -1);
 			}
 		});
 		btnInicio.setBounds(10, 11, 142, 23);
@@ -190,7 +190,7 @@ public class _02_Registro extends JFrame implements Vista {
 							rdbtnUsuario.isSelected() ? "U" : "A", comboBoxPregunta1.getSelectedIndex() + 1,
 							txtRespuesta_1.getText(), comboBoxPregunta2.getSelectedIndex() + 1,
 							txtRespuesta_2.getText());
-					miControlador.cambiarVentana(2, 3);
+					miControlador.cambiarVentana(2, 3, -1);
 				}
 
 			}
@@ -248,7 +248,7 @@ public class _02_Registro extends JFrame implements Vista {
 		btnAyuda = new JButton("Ayuda");
 		btnAyuda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(2, 0);
+				miControlador.cambiarVentana(2, 0, -1);
 			}
 		});
 		btnAyuda.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -258,7 +258,7 @@ public class _02_Registro extends JFrame implements Vista {
 		btnAyuda_2 = new JButton("Ayuda");
 		btnAyuda_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(2, 0);
+				miControlador.cambiarVentana(2, 0, -1);
 			}
 		});
 		btnAyuda_2.setFont(new Font("Tahoma", Font.PLAIN, 14));

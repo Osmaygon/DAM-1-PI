@@ -54,7 +54,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(11, 6);
+				miControlador.cambiarVentana(11, 6, 12);
 			}
 		});
 		btnInicio.setBounds(10, 11, 142, 23);
@@ -119,7 +119,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		btnMisIncidencias = new JButton("Mis Incidencias");
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(11, 7);
+				miControlador.cambiarVentana(11, 7, -1);
 			}
 		});
 		btnMisIncidencias.setBounds(162, 11, 120, 23);
@@ -128,7 +128,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		btnReportarIncidencia = new JButton("Reportar");
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(11, 8);
+				miControlador.cambiarVentana(11, 8, -1);
 			}
 		});
 		btnReportarIncidencia.setBounds(292, 11, 120, 23);
@@ -137,7 +137,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		btnNotificaciones = new JButton("Notificaciones");
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(11, 9);
+				miControlador.cambiarVentana(11, 9, -1);
 			}
 		});
 		btnNotificaciones.setBounds(422, 11, 120, 23);
@@ -150,7 +150,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		JButton btnImagen = new JButton("Imagen");
 		btnImagen.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(11, 10);
+				miControlador.cambiarVentana(11, 10, -1);
 			}
 		});
 		btnImagen.setBounds(705, 11, 69, 23);

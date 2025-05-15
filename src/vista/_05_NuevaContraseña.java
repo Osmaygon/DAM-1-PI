@@ -33,7 +33,6 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 	private JLabel lblRepetirContraseña;
 	private JLabel lblFoto;
 
-
 	public _05_NuevaContraseña() {
 		setTitle("NuevaContraseña");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -48,7 +47,7 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(5, 0);
+				miControlador.cambiarVentana(5, 1, -1);
 			}
 		});
 		btnInicio.setBounds(10, 11, 142, 23);
@@ -127,7 +126,7 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 		btnConfirmar.setForeground(new Color(0, 0, 0));
 		btnConfirmar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(5, 6);
+				miControlador.cambiarVentana(5, 6, 12);
 			}
 		});
 		btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 14));
