@@ -95,13 +95,13 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		btnVer_1.setBorderPainted(false);
 		btnVer_1.setBackground(Color.WHITE);
 		btnVer_1.setBounds(408, 143, 49, 30);
-		btnVer_1.setVisible(false); 
+		btnVer_1.setVisible(false);
 
 		btnVer = new JButton("");
 		btnVer.setVisible(true);
 		btnVer.setIcon(new ImageIcon(_03_InicioSesion.class.getResource("/img/Ver3.jpg")));
 		btnVer.setBackground(new Color(255, 255, 255));
-		btnVer.setForeground(new Color(0, 0, 0)); 
+		btnVer.setForeground(new Color(0, 0, 0));
 		btnVer.setOpaque(true);
 		btnVer.setBorderPainted(false);
 		btnVer.setFont(new Font("Tahoma", Font.PLAIN, 14));

@@ -110,13 +110,9 @@ public class _01_PPSinSesion extends JFrame implements Vista {
 		scrollPane.setBounds(24, 122, 650, 441);
 		contentPane.add(scrollPane);
 
-		tableIncidencias = new JTable();
-		tableIncidencias.setModel(new DefaultTableModel(
-				new Object[][] { { "Lorem Ipsum", "32/13/1915", "1800", "Reportado", "" },
-						{ "Lorem Ipsum", "54/26/2004", "200", "En Proceso" },
-						{ "Lorem Ipsum", "58/16/2027", "200000", "Solucionada" },
-						{ "Lorem Ipsum", "12/25/2002", "24", "Sin Solución" }, },
-				new String[] { "Descripcion", "Fecha", "Likes", "Estado" }));
+		DefaultTableModel modeloTabla = new DefaultTableModel(
+				new String[] { "Descripcion", "Fecha", "Likes", "Estado" }, 0);
+		tableIncidencias = new JTable(modeloTabla);
 		scrollPane.setViewportView(tableIncidencias);
 
 		comboCampus = new JComboBox();
@@ -201,9 +197,17 @@ public class _01_PPSinSesion extends JFrame implements Vista {
 		contentPane.add(btnEstado);
 	}
 
+	private void cargarIncidenciasDesdeBD() {
+		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+		for (String[] fila : miModelo.obtenerIncidenciasSinSesion()) {
+			modelo.addRow(fila);
+		}
+	}
+
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
+		cargarIncidenciasDesdeBD();
 	}
 
 	@Override

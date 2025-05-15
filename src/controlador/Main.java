@@ -27,8 +27,8 @@ public class Main {
 		Modelo miModelo = new Modelo();
 		Vista[] misVistas = new Vista[14];
 		Controlador miControlador = new Controlador();
-System.out.println("Quiero llorar");
-		
+		System.out.println("Quiero llorar");
+
 		misVistas[0] = new _00_Ayuda();
 		misVistas[1] = new _01_PPSinSesion();
 		misVistas[2] = new _02_Registro();
@@ -52,6 +52,6 @@ System.out.println("Quiero llorar");
 			vista.setControlador(miControlador);
 		}
 // parseo mi vista para que no produzca un error
-		((_03_InicioSesion) misVistas[3]).setVisible(true);
+		((_01_PPSinSesion) misVistas[1]).setVisible(true);
 	}
 }

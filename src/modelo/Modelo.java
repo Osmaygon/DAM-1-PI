@@ -2,11 +2,14 @@
 package modelo;
 
 import java.security.MessageDigest;
-
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 
 import vista.Vista;
 import vista._03_InicioSesion;
@@ -59,7 +62,6 @@ public class Modelo {
 	 */
 	public void comprobarLogin(String USR, String PWD) {
 
-
 		String rol = "";
 		String pwdHash = hashearPwd(PWD);
 		String sql = "SELECT * FROM USERS WHERE USR = ? AND PWD = ?";
@@ -98,8 +100,7 @@ public class Modelo {
 	 */
 	public boolean registrarUsuario(String USR, String PWD, String ROL, int pregunta, String respuesta, int pregunta2,
 			String respuesta2) {
-		
-           
+
 		// Insertamos nuevo usuario, incluye el rol
 		String insertSql = "INSERT INTO USERS (USR, PWD, ROL, nickname) VALUES (?, ?, ?, ?)";
 		String insertPreguntasSql = "INSERT INTO rellenar (usuario_correo, preguntas_seguridad_id_pregunta, respuesta) VALUES (?, ?, ?)";
@@ -130,7 +131,6 @@ public class Modelo {
 			return false;
 		}
 	}
-
 
 	/**
 	 * Metodo que compueba en el registro si el usuario ya existe o no al
@@ -177,6 +177,50 @@ public class Modelo {
 
 	public String getResultado() {
 		return this.resultado;
+	}
+
+	public List<String[]> obtenerIncidenciasSesionUsuario() {
+		List<String[]> IncidenciasSinSesion = new ArrayList<>();
+		String sql = "SELECT descripcion, fecha, me_gusta, estado FROM incidencias";
+
+		try (var stmt = conexion.prepareStatement(sql); var rs = stmt.executeQuery()) {
+
+			while (rs.next()) {
+				String[] fila = new String[4];
+				fila[0] = rs.getString("descripcion");
+				fila[1] = rs.getString("fecha");
+				fila[2] = rs.getString("me_gusta");
+				fila[3] = rs.getString("estado");
+				IncidenciasSinSesion.add(fila);
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return IncidenciasSinSesion;
+	}
+	
+	public List<String[]> obtenerIncidenciasSinSesion() {
+		List<String[]> IncidenciasSinSesion = new ArrayList<>();
+		String sql = "SELECT descripcion, fecha, me_gusta, estado FROM incidencias LIMIT 10";
+
+		try (var stmt = conexion.prepareStatement(sql); var rs = stmt.executeQuery()) {
+
+			while (rs.next()) {
+				String[] fila = new String[4];
+				fila[0] = rs.getString("descripcion");
+				fila[1] = rs.getString("fecha");
+				fila[2] = rs.getString("me_gusta");
+				fila[3] = rs.getString("estado");
+				IncidenciasSinSesion.add(fila);
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return IncidenciasSinSesion;
 	}
 
 }
