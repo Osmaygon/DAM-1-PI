@@ -7,6 +7,7 @@ import modelo.Modelo;
 import vista.Vista;
 import vista._03_InicioSesion;
 import vista._07_MisIncidencias;
+import vista._09_Notificaciones;
 
 public class Controlador {
 
@@ -63,6 +64,7 @@ public class Controlador {
 
 	public void actualizarMisIncidencias() {
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
+		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 
 	}
 

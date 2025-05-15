@@ -355,4 +355,30 @@ public class Modelo {
 
 		return MisIncidencias;
 	}
+	
+	public List<String[]> obtenerIncidenciasNotificaciones() {
+		List<String[]> Notificaciones = new ArrayList<>();
+		String sql = "SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA	 FROM NOTIFICAR WHERE USUARIO_CORREO = ?)";
+
+		try (var stmt = conexion.prepareStatement(sql)) {
+
+			stmt.setString(1, usrActual); 
+			try (var rs = stmt.executeQuery()) {
+
+				while (rs.next()) {
+					String[] fila = new String[4];
+					fila[0] = rs.getString("DESCRIPCION");
+					fila[1] = rs.getString("FECHA");
+					fila[2] = rs.getString("ME_GUSTA");
+					fila[3] = rs.getString("ESTADO");
+					Notificaciones.add(fila);
+				}
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return Notificaciones;
+	}
 }

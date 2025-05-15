@@ -143,7 +143,11 @@ INSERT INTO notificar (incidencias_id_incidencia, usuario_correo) VALUES
 (2, 'user2@email.com'),
 (3, 'user3@email.com'),
 (4, 'user4@email.com'),
-(5, 'user5@email.com');
+(5, 'user5@email.com'),
+(5, 'gabi'),
+(4, 'gabi'),
+(6, 'gabi'),
+(9, 'gabi');
 
 -- Insertar datos en la tabla Ayuda
 INSERT INTO ayuda (pregunta, respuesta) VALUES
