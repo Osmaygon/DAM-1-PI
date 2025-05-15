@@ -39,6 +39,7 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 	private JTextField txtUsr;
 	private JTextField txtPwd;
 	private JLabel lblTitulo;
+	private JScrollPane scrollPane;
 
 	public static void main(String[]args) {
 		Modelo modelo = new Modelo();                  // Instanciar el modelo
@@ -67,7 +68,7 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		JScrollPane scrollPane = new JScrollPane();
+		scrollPane = new JScrollPane();
 		scrollPane.setBounds(234, 67, 303, 155);
 		contentPane.add(scrollPane);
 		
@@ -166,7 +167,7 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 		txtPwd.setBounds(423, 247, 114, 20);
 		contentPane.add(txtPwd);
 		
-		lblTitulo = new JLabel("Listado de Usuarios");
+		lblTitulo = new JLabel("Panel de Usuarios");
 		lblTitulo.setBounds(320, 42, 131, 14);
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
 		contentPane.add(lblTitulo);

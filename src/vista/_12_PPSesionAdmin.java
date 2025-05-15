@@ -42,6 +42,8 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 	private JComboBox comboEstado;
 	private JComboBox comboFecha;
 	private JComboBox comboPiso;
+	private JButton btnEstadisticas;
+	private JButton btnPanelUsr;
 
 
 	public _12_PPSesionAdmin() {
@@ -161,6 +163,24 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
 		lblFiltros.setBounds(44, 43, 106, 48);
 		contentPane.add(lblFiltros);
+		
+		btnEstadisticas = new JButton("Estadisticas");
+		btnEstadisticas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(12, 13);
+			}
+		});
+		btnEstadisticas.setBounds(574, 90, 120, 21);
+		contentPane.add(btnEstadisticas);
+		
+		btnPanelUsr = new JButton("Panel de usuarios");
+		btnPanelUsr.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(12, 14);
+			}
+		});
+		btnPanelUsr.setBounds(574, 59, 120, 21);
+		contentPane.add(btnPanelUsr);
 	}
 
 	@Override
@@ -172,5 +192,4 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
-
 }
