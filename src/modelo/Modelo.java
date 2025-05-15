@@ -240,4 +240,25 @@ public class Modelo {
 	    }
 	}
 	
+	public List<String[]> obtenerIncidenciasAdmin() {
+	    List<String[]> IncidenciasAdmin = new ArrayList<>();
+	    String sql = "SELECT USR, DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS";
+	    try (var stmt = conexion.prepareStatement(sql);
+	         var rs = stmt.executeQuery()) {
+
+	        while (rs.next()) {
+	            String[] fila = new String[5];
+	            fila[0] = rs.getString("USR");
+	            fila[1] = rs.getString("DESCRIPCION");
+	            fila[2] = rs.getString("FECHA");
+	            fila[3] = rs.getString("ME_GUSTA");
+	            fila[4] = rs.getString("ESTADO");
+	            IncidenciasAdmin.add(fila);
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    return IncidenciasAdmin;
+	}
+	
 }

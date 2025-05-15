@@ -112,14 +112,10 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		scrollPane.setBounds(44, 122, 650, 441);
 		contentPane.add(scrollPane);
 
-		tableIncidencias = new JTable();
-		tableIncidencias.setModel(new DefaultTableModel(
-				new Object[][] { { "Victor", "Lorem Ipsum", "32/13/1915", "1800", "Reportado" },
-						{ "Gabriel", "Lorem Ipsum", "54/26/2004", "200", "En Proceso" },
-						{ "Paco Gerte", "Lorem Ipsum", "58/16/2027", "200000", "Solucionada" },
-						{ "Benito", "Lorem Ipsum", "12/25/2002", "24", "Sin Solución" }, },
-				new String[] { "Usuario", "Descripcion", "Fecha", "Likes", "Estado", }));
-		scrollPane.setViewportView(tableIncidencias);
+		DefaultTableModel modeloTabla = new DefaultTableModel(
+			    new String[] { "Usuario", "Descripcion", "Fecha", "Likes", "Estado" }, 0);
+			tableIncidencias = new JTable(modeloTabla); // ✅ Usamos el campo de clase
+			scrollPane.setViewportView(tableIncidencias);
 
 		comboCampus = new JComboBox();
 		comboCampus.setModel(new DefaultComboBoxModel(new String[] { "Campus" }));
@@ -166,12 +162,18 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		lblFiltros.setBounds(44, 43, 106, 48);
 		contentPane.add(lblFiltros);
 	}
+	private void cargarIncidenciasDesdeBD() {
+	    DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+	    for (String[] fila : miModelo.obtenerIncidenciasAdmin()) {
+	        modelo.addRow(fila);
+	    }
+	}
+	
 
-	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
+		cargarIncidenciasDesdeBD(); 
 	}
-
 	@Override
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
