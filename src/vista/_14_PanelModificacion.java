@@ -210,7 +210,7 @@ public class _14_PanelModificacion extends JFrame implements Vista{
 	
 	private void recargarTablaUsuarios() {
 	    modeloTabla.setRowCount(0); // Limpiar tabla
-	    cargarUsuariosDesdeBD();    // Volver a cargar desde la BD
+	    cargarUsuariosDesdeBD();    // Volver a cargar desde la BD (base de datos)
 	}
 			
 	@Override
