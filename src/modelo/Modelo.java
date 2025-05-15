@@ -23,13 +23,13 @@ public class Modelo {
 	private String url = "jdbc:mysql://" + hostname + ":" + port + "/" + database + "?useSSL=false";
 	private Connection conexion;
 
+	
 	private String resultado;
-	private int fallos;
 	private _03_InicioSesion miVista;
 
 	// intento la conexion con la base de datos
 	public Modelo() {
-		this.fallos = 0;
+		
 
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
@@ -50,6 +50,9 @@ public class Modelo {
 	public void setVistas(Vista[] misVistas) {
 		this.misVistas = misVistas;
 	}
+	 public void setVistaInicioSesion(_03_InicioSesion vistaInicioSesion) {
+	        this.miVista = vistaInicioSesion;
+	    }
 
 	/**
 	 * metodo para comprobar si es posible hacer el login, recoge y compara con la
@@ -59,9 +62,7 @@ public class Modelo {
 	 * @param USR
 	 * @param PWD
 	 */
-	public void comprobarLogin(String USR, String PWD) {
-
-
+	public String comprobarLogin(String USR, String PWD) {
 		String rol = "";
 		String pwdHash = hashearPwd(PWD);
 		String sql = "SELECT * FROM USERS WHERE USR = ? AND PWD = ?";
@@ -73,16 +74,13 @@ public class Modelo {
 			// si existe un usuario con esas credenciales entra en el if
 			if (rs.next()) {
 				rol = rs.getString("ROL");
-
-				resultado = "Correcto";
-			} else {
-				resultado = "Incorrecto";
-			}
+				miVista.actualizar(rol);
+			} 
 		} catch (SQLException e) {
 			e.printStackTrace();
-			resultado = "Error";
+			return null;
 		}
-		((_03_InicioSesion) misVistas[3]).actualizar(rol);
+		return rol;
 	}
 
 	/**

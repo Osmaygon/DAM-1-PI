@@ -1,8 +1,6 @@
 //Author: Óscar Mayoral
 package controlador;
 
-import java.awt.Window;
-
 import modelo.Modelo;
 import vista.Vista;
 import vista._00_Ayuda;
@@ -28,8 +26,7 @@ public class Main {
 		Modelo miModelo = new Modelo();
 		Vista[] misVistas = new Vista[15];
 		Controlador miControlador = new Controlador();
-System.out.println("Quiero llorar");
-		
+
 		misVistas[0] = new _00_Ayuda();
 		misVistas[1] = new _01_PPSinSesion();
 		misVistas[2] = new _02_Registro();
@@ -49,6 +46,8 @@ System.out.println("Quiero llorar");
 		miModelo.setVistas(misVistas);
 		miControlador.setVista(misVistas);
 		miControlador.setModelo(miModelo);
+		miControlador.setVista((_03_InicioSesion) misVistas[3]);
+		miModelo.setVistaInicioSesion((_03_InicioSesion) misVistas[3]);
 		for (Vista vista : misVistas) {
 			vista.setModelo(miModelo);
 			vista.setControlador(miControlador);
