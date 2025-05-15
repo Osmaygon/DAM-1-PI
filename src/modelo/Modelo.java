@@ -375,4 +375,23 @@ public class Modelo {
 
 		return Notificaciones;
 	}
+	
+	public List<String[]> obtenerAyuda() {
+		List<String[]> ObtenerAyuda = new ArrayList<>();
+		String sql = "SELECT pregunta, respuesta FROM ayuda";
+
+		try (var stmt = conexion.prepareStatement(sql); var rs = stmt.executeQuery()) {
+
+			while (rs.next()) {
+				String[] fila = new String[2];
+				fila[0] = rs.getString("pregunta");
+				fila[1] = rs.getString("respuesta");
+				ObtenerAyuda.add(fila);
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return ObtenerAyuda;
+	}
 }

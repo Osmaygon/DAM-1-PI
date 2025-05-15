@@ -2,18 +2,21 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import javax.swing.AbstractListModel;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
 
 import controlador.Controlador;
 import modelo.Modelo;
@@ -32,6 +35,7 @@ public class _00_Ayuda extends JFrame implements Vista {
 	private JButton btnReportarIncidencia;
 	private JButton btnMisIncidencias;
 
+	private JTable tableAyuda;
 
 	public _00_Ayuda() {
 		setTitle("Ayuda");
@@ -95,37 +99,71 @@ public class _00_Ayuda extends JFrame implements Vista {
 		panel.setBounds(80, 80, 619, 424);
 		contentPane.add(panel);
 
-		JList list = new JList();
-		list.setBounds(58, 87, 495, 292);
-		panel.add(list);
-		list.setModel(new AbstractListModel() {
-			String[] values = new String[] { "Olvido de Contraseña",
-					"Información a dar para entender cómo funciona la ventana 'Olvido de Contraseña'", "", "Registro",
-					"Información a dar para entender cómo funciona la ventana 'Registro'", "", "Reportar Incidencia",
-					"Información a dar para entender cómo funciona la ventana 'Reportar'", "", "Estado de Incidencia",
-					"Información a dar para entender cómo funcionan los estados de las 'Incidencias'", "",
-					"Han borrado mi Incidencia, ¿por qué?",
-					"Información a dar para entender cómo funciona la administración de 'Incidencias'" };
+		DefaultTableModel modeloTabla = new DefaultTableModel(new String[] { "Ayuda" }, 0);
+		tableAyuda = new JTable(modeloTabla) {
+			public javax.swing.table.TableCellRenderer getCellRenderer(int row, int column) {
+				return new javax.swing.table.DefaultTableCellRenderer() {
+					private final JTextArea textArea = new JTextArea();
 
-			public int getSize() {
-				return values.length;
-			}
+					{
+						textArea.setLineWrap(true);
+						textArea.setWrapStyleWord(true);
+						textArea.setOpaque(true);
+					}
 
-			public Object getElementAt(int index) {
-				return values[index];
+					public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
+							boolean hasFocus, int row, int column) {
+
+						textArea.setText(value == null ? "" : value.toString());
+						textArea.setSize(table.getColumnModel().getColumn(column).getWidth(), Short.MAX_VALUE);
+						int preferredHeight = textArea.getPreferredSize().height;
+
+						if (table.getRowHeight(row) != preferredHeight) {
+							table.setRowHeight(row, preferredHeight);
+						}
+
+						if (isSelected) {
+							textArea.setBackground(table.getSelectionBackground());
+							textArea.setForeground(table.getSelectionForeground());
+						} else {
+							textArea.setBackground(table.getBackground());
+							textArea.setForeground(table.getForeground());
+						}
+
+						return textArea;
+					}
+				};
 			}
-		});
+		};
 
 		txtBuscador = new JTextField();
 		txtBuscador.setBounds(58, 33, 495, 20);
 		panel.add(txtBuscador);
 		txtBuscador.setText("Buscador");
 		txtBuscador.setColumns(10);
+
+		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBounds(58, 122, 495, 255);
+		panel.add(scrollPane);
+		scrollPane.setViewportView(tableAyuda);
+
+	}
+
+	private void cargarAyuda() {
+		DefaultTableModel modelo = (DefaultTableModel) tableAyuda.getModel();
+		modelo.setRowCount(0); // Limpia la tabla
+
+		for (String[] fila : miModelo.obtenerAyuda()) {
+			modelo.addRow(new Object[] { "Pregunta: " + fila[0] });
+			modelo.addRow(new Object[] { "Respuesta: " + fila[1] });
+			modelo.addRow(new Object[] { "" }); // Espaciado visual
+		}
 	}
 
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
+		cargarAyuda();
 	}
 
 	@Override
