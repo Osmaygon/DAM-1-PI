@@ -26,6 +26,7 @@ public class Modelo {
 	private Connection conexion;
 
 	
+	private String usrActual;
 	private String resultado;
 	private _03_InicioSesion miVista;
 
@@ -49,12 +50,22 @@ public class Modelo {
 		}
 	}
 
+	public String getUsrActual() {
+		return usrActual;
+	}
+
+	public void setUsrActual(String USRActual) {
+		usrActual = USRActual;
+	}
+
 	public void setVistas(Vista[] misVistas) {
 		this.misVistas = misVistas;
 	}
 	 public void setVistaInicioSesion(_03_InicioSesion vistaInicioSesion) {
 	        this.miVista = vistaInicioSesion;
 	    }
+
+
 
 	/**
 	 * metodo para comprobar si es posible hacer el login, recoge y compara con la
@@ -77,8 +88,10 @@ public class Modelo {
 			// si existe un usuario con esas credenciales entra en el if
 			if (rs.next()) {
 				rol = rs.getString("ROL");
-				miVista.actualizar(rol);
-			} 
+
+				usrActual = USR;
+//				miVista.actualizar(rol);
+			}
 		} catch (SQLException e) {
 			e.printStackTrace();
 			return null;
@@ -180,23 +193,7 @@ public class Modelo {
 		return this.resultado;
 	}
 	
-	public List<String[]> obtenerUsuarios() {
-	    List<String[]> usuarios = new ArrayList<>();
-	    String sql = "SELECT USR, PWD FROM USERS";
-	    try (var stmt = conexion.prepareStatement(sql);
-	         var rs = stmt.executeQuery()) {
-	    	while (rs.next()) {
-	            String[] fila = new String[2];
-	            fila[0] = rs.getString("USR");
-	            fila[1] = rs.getString("PWD");
-	            usuarios.add(fila);
-	        }
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
-	    return usuarios;
-	}
-	    
+ 
 
 
 	public List<String[]> obtenerIncidenciasSesionUsuario() {
@@ -243,46 +240,113 @@ public class Modelo {
 		return IncidenciasSinSesion;
 	}
 
-	public boolean agregarUsuarios(String usr, String pwd) {
-	    if (!comprobarUsr(usr)) return false;
 
-	    String sql = "INSERT INTO USERS (USR, PWD, nickname, ROL) VALUES (?, ?, ?, ?)";
-	    String pwdHash = hashearPwd(pwd);
-	    try (var ps = conexion.prepareStatement(sql)) {
-	        ps.setString(1, usr);
-	        ps.setString(2, pwdHash);
-	        ps.setString(3, usr);
-	        ps.setString(4, "U");
-	        return ps.executeUpdate() > 0;
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	        return false;
-	    }
+
+
+	
+	public List<String[]> obtenerUsuarios() {
+		List<String[]> usuarios = new ArrayList<>();
+		String sql = "SELECT USR, PWD FROM USERS";
+		try (var stmt = conexion.prepareStatement(sql); var rs = stmt.executeQuery()) {
+
+			while (rs.next()) {
+				String[] fila = new String[2];
+				fila[0] = rs.getString("USR");
+				fila[1] = rs.getString("PWD");
+				usuarios.add(fila);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return usuarios;
+	}
+
+	public boolean agregarUsuarios(String usr, String pwd) {
+		if (!comprobarUsr(usr))
+			return false;
+
+		String sql = "INSERT INTO USERS (USR, PWD, nickname, ROL) VALUES (?, ?, ?, ?)";
+		String pwdHash = hashearPwd(pwd);
+		try (var ps = conexion.prepareStatement(sql)) {
+			ps.setString(1, usr);
+			ps.setString(2, pwdHash);
+			ps.setString(3, usr);
+			ps.setString(4, "U");
+			return ps.executeUpdate() > 0;
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
 	}
 
 	public boolean eliminarUsuario(String usr) {
-	    String sql = "DELETE FROM USERS WHERE USR = ?";
-	    try (var ps = conexion.prepareStatement(sql)) {
-	        ps.setString(1, usr);
-	        return ps.executeUpdate() > 0;
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	        return false;
-	    }
+		String sql = "DELETE FROM USERS WHERE USR = ?";
+		try (var ps = conexion.prepareStatement(sql)) {
+			ps.setString(1, usr);
+			return ps.executeUpdate() > 0;
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
 	}
-	
+
 	public boolean modificarUsuario(String usr, String nuevoUsr, String nuevaPwd) {
-	    String sql = "UPDATE USERS SET USR = ?, PWD = ? WHERE USR = ?";
-	    String pwdHash = hashearPwd(nuevaPwd);
-	    try (var ps = conexion.prepareStatement(sql)) {
-	    	ps.setString(1, nuevoUsr);
-	        ps.setString(2, pwdHash);
-	        ps.setString(3, usr);
-	        return ps.executeUpdate() > 0;
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	        return false;
-	    }
+		String sql = "UPDATE USERS SET USR = ?, PWD = ? WHERE USR = ?";
+		String pwdHash = hashearPwd(nuevaPwd);
+		try (var ps = conexion.prepareStatement(sql)) {
+			ps.setString(1, nuevoUsr);
+			ps.setString(2, pwdHash);
+			ps.setString(3, usr);
+			return ps.executeUpdate() > 0;
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
 	}
-	
+
+	public List<String[]> obtenerIncidenciasAdmin() {
+		List<String[]> IncidenciasAdmin = new ArrayList<>();
+		String sql = "SELECT USR, DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS";
+		try (var stmt = conexion.prepareStatement(sql); var rs = stmt.executeQuery()) {
+
+			while (rs.next()) {
+				String[] fila = new String[5];
+				fila[0] = rs.getString("USR");
+				fila[1] = rs.getString("DESCRIPCION");
+				fila[2] = rs.getString("FECHA");
+				fila[3] = rs.getString("ME_GUSTA");
+				fila[4] = rs.getString("ESTADO");
+				IncidenciasAdmin.add(fila);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return IncidenciasAdmin;
+	}
+
+	public List<String[]> obtenerMisIncidencias() {
+		List<String[]> MisIncidencias = new ArrayList<>();
+		String sql = "SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE USR = ?";
+
+		try (var stmt = conexion.prepareStatement(sql)) {
+
+			stmt.setString(1, usrActual); 
+			try (var rs = stmt.executeQuery()) {
+
+				while (rs.next()) {
+					String[] fila = new String[4];
+					fila[0] = rs.getString("DESCRIPCION");
+					fila[1] = rs.getString("FECHA");
+					fila[2] = rs.getString("ME_GUSTA");
+					fila[3] = rs.getString("ESTADO");
+					MisIncidencias.add(fila);
+				}
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return MisIncidencias;
+	}
 }

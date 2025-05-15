@@ -53,6 +53,9 @@ public class Main {
 			vista.setControlador(miControlador);
 		}
 // parseo mi vista para que no produzca un error
-		((_01_PPSinSesion) misVistas[1]).setVisible(true);
+//		((_01_PPSinSesion) misVistas[1]).setVisible(true);
+		//((_07_MisIncidencias) misVistas[7]).setVisible(true);
+		((_03_InicioSesion) misVistas[3]).setVisible(true);
+//		((_12_PPSesionAdmin) misVistas[12]).setVisible(true);
 	}
 }

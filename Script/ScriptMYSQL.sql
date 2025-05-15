@@ -90,7 +90,8 @@ INSERT INTO USERS (USR, nickname, ROL, campus, PWD) VALUES
 ('user2@email.com', 'nick2', 'A', 'Campus Sur', 'pass456'),
 ('user3@email.com', 'nick3', 'U', 'Campus Este', 'pass789'),
 ('user4@email.com', 'nick4', 'A', 'Campus Oeste', 'pass101'),
-('user5@email.com', 'nick5', 'U', 'Campus Central', 'pass202');
+('user5@email.com', 'nick5', 'U', 'Campus Central', 'pass202'),
+('gabi', 'gabi', 'U', 'Campus Central', '6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918');
 
 -- Insertar datos en la tabla preguntas_seguridad
 INSERT INTO preguntas_seguridad (id_pregunta, texto_seguridad) VALUES
@@ -124,7 +125,9 @@ INSERT INTO incidencias (id_incidencia, nombre, estado, edificio, foto, piso, de
 (12, 'incidencia12', 'En proceso', 'Edificio B', NULL, '3', 'Mal olor', '204', 'Investigando causa', '2025-02-29', 'Campus Sur', 2, 'user2@email.com', 'user2@email.com', 2),
 (13, 'incidencia13', 'Abierta', 'Edificio C', NULL, '1', 'Persianas rotas', '205', 'Solicitado repuesto', '2025-02-28', 'Campus Este', 3, 'user3@email.com', 'user3@email.com', 5),
 (14, 'incidencia14', 'Cerrada', 'Edificio D', NULL, '4', 'Problemas con proyector', '303', 'Solucionado', '2025-02-27', 'Campus Oeste', 4, 'user4@email.com', 'user4@email.com', 6),
-(15, 'incidencia15', 'En proceso', 'Edificio E', NULL, '5', 'Falta de ventilación', '304', 'En evaluación técnica', '2025-02-26', 'Campus Central', 6, 'user5@email.com', 'user5@email.com', 10);
+(15, 'incidencia15', 'En proceso', 'Edificio E', NULL, '5', 'Falta de ventilación', '304', 'En evaluación técnica', '2025-02-26', 'Campus Central', 6, 'user5@email.com', 'user5@email.com', 10),
+(16, 'incidencia5', 'Cerrada', 'Edificio E', NULL, '5', 'Daño estructural', '505', 'Reparado', '2025-03-07', 'Campus Central', 1, 'gabi', 'gabi', 7),
+(17, 'incidencia5', 'Cerrada', 'Edificio E', NULL, '5', 'Daño estructural', '505', 'Reparado', '2025-03-07', 'Campus Central', 1, 'gabi', 'gabi', 7);
 
 -- Insertar datos en la tabla favoritos
 INSERT INTO favoritos (incidencias_id_incidencia, usuario_correo) VALUES
