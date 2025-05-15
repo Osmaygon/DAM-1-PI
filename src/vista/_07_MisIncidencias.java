@@ -43,7 +43,6 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 	private JButton btnNotificar;
 	private JButton btnEstado;
 
-
 	public _07_MisIncidencias() {
 		setTitle("MisIncidencias");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -58,7 +57,7 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 		btnInicio.setBounds(10, 23, 120, 23);
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(7, 6);
+				miControlador.cambiarVentana(7, 6, 12);
 			}
 		});
 		contentPane.setLayout(null);
@@ -76,7 +75,7 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 		JButton btnReportarIncidencia = new JButton("Reportar");
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(7, 8);
+				miControlador.cambiarVentana(7, 8, -1);
 			}
 		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
@@ -85,7 +84,7 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 		JButton btnNotificaciones = new JButton("Notificaciones");
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(7, 9);
+				miControlador.cambiarVentana(7, 9, -1);
 			}
 		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);
@@ -94,7 +93,7 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 		JButton btnImagen = new JButton("Imagen");
 		btnImagen.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(7, 10);
+				miControlador.cambiarVentana(7, 10, -1);
 			}
 		});
 		btnImagen.setBounds(707, 4, 69, 60);
@@ -109,12 +108,10 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 		contentPane.add(scrollPane);
 
 		DefaultTableModel modeloTabla = new DefaultTableModel(
-			    new String[] {"Descripcion", "Fecha", "Likes", "Estado" }, 0);
-			tableIncidencias = new JTable(modeloTabla);
-			scrollPane.setViewportView(tableIncidencias);
-			
+				new String[] { "Descripcion", "Fecha", "Likes", "Estado" }, 0);
+		tableIncidencias = new JTable(modeloTabla);
+		scrollPane.setViewportView(tableIncidencias);
 
-				
 		comboCampus = new JComboBox();
 		comboCampus.setModel(new DefaultComboBoxModel(new String[] { "Campus" }));
 		comboCampus.setToolTipText("Campus");
@@ -185,18 +182,18 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 		btnEstado.setBounds(684, 237, 85, 21);
 		contentPane.add(btnEstado);
 	}
-	
+
 	public void cargarIncidenciasDesdeBD() {
-	    DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
-	    for (String[] fila : miModelo.obtenerMisIncidencias()) {
-	        modelo.addRow(fila);
-	    }
+		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+		for (String[] fila : miModelo.obtenerMisIncidencias()) {
+			modelo.addRow(fila);
+		}
 	}
 
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		 
+
 	}
 
 	@Override

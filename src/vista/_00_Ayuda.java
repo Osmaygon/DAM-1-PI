@@ -32,7 +32,6 @@ public class _00_Ayuda extends JFrame implements Vista {
 	private JButton btnReportarIncidencia;
 	private JButton btnMisIncidencias;
 
-
 	public _00_Ayuda() {
 		setTitle("Ayuda");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -46,7 +45,7 @@ public class _00_Ayuda extends JFrame implements Vista {
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(0, 6);
+				miControlador.cambiarVentana(0, 6, 12);
 			}
 		});
 		btnInicio.setBounds(10, 23, 120, 23);
@@ -55,7 +54,7 @@ public class _00_Ayuda extends JFrame implements Vista {
 		JButton btnMisIncidencias = new JButton("Mis Incidencias");
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(0, 7);
+				miControlador.cambiarVentana(0, 7, -1);
 			}
 		});
 		btnMisIncidencias.setBounds(140, 23, 120, 23);
@@ -64,7 +63,7 @@ public class _00_Ayuda extends JFrame implements Vista {
 		JButton btnReportarIncidencia = new JButton("Reportar");
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(0, 8);
+				miControlador.cambiarVentana(0, 8, -1);
 			}
 		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
@@ -73,7 +72,7 @@ public class _00_Ayuda extends JFrame implements Vista {
 		JButton btnNotificaciones = new JButton("Notificaciones");
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(0, 9);
+				miControlador.cambiarVentana(0, 9, -1);
 			}
 		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);

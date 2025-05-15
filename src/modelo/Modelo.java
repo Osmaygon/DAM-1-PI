@@ -25,14 +25,12 @@ public class Modelo {
 	private String url = "jdbc:mysql://" + hostname + ":" + port + "/" + database + "?useSSL=false";
 	private Connection conexion;
 
-	
 	private String usrActual;
 	private String resultado;
 	private _03_InicioSesion miVista;
 
 	// intento la conexion con la base de datos
 	public Modelo() {
-		
 
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
@@ -61,11 +59,26 @@ public class Modelo {
 	public void setVistas(Vista[] misVistas) {
 		this.misVistas = misVistas;
 	}
-	 public void setVistaInicioSesion(_03_InicioSesion vistaInicioSesion) {
-	        this.miVista = vistaInicioSesion;
-	    }
 
+	public void setVistaInicioSesion(_03_InicioSesion vistaInicioSesion) {
+		this.miVista = vistaInicioSesion;
+	}
 
+	public String getRol() {
+		String rol = "";
+		String sql = "SELECT ROL FROM USERS WHERE USR = ?";
+		try (var stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, usrActual);
+			var rs = stmt.executeQuery();
+			if (rs.next()) {
+				rol = rs.getString("ROL");
+			}
+			return rol;
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
 
 	/**
 	 * metodo para comprobar si es posible hacer el login, recoge y compara con la
@@ -188,13 +201,10 @@ public class Modelo {
 			throw new RuntimeException(e);
 		}
 	}
-	
+
 	public String getResultado() {
 		return this.resultado;
 	}
-	
- 
-
 
 	public List<String[]> obtenerIncidenciasSesionUsuario() {
 		List<String[]> IncidenciasSinSesion = new ArrayList<>();
@@ -217,7 +227,7 @@ public class Modelo {
 
 		return IncidenciasSinSesion;
 	}
-	
+
 	public List<String[]> obtenerIncidenciasSinSesion() {
 		List<String[]> IncidenciasSinSesion = new ArrayList<>();
 		String sql = "SELECT descripcion, fecha, me_gusta, estado FROM incidencias LIMIT 10";
@@ -240,10 +250,6 @@ public class Modelo {
 		return IncidenciasSinSesion;
 	}
 
-
-
-
-	
 	public List<String[]> obtenerUsuarios() {
 		List<String[]> usuarios = new ArrayList<>();
 		String sql = "SELECT USR, PWD FROM USERS";
@@ -330,7 +336,7 @@ public class Modelo {
 
 		try (var stmt = conexion.prepareStatement(sql)) {
 
-			stmt.setString(1, usrActual); 
+			stmt.setString(1, usrActual);
 			try (var rs = stmt.executeQuery()) {
 
 				while (rs.next()) {

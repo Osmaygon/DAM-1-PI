@@ -50,7 +50,6 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	private JLabel lblRespuesta;
 	private int intentosFallidos = 0;
 
-
 	public _03_InicioSesion() {
 		setTitle("InicioSesion");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -65,7 +64,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(3, 1);
+				miControlador.cambiarVentana(3, 1, -1);
 			}
 		});
 
@@ -166,7 +165,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		btnIniciarSesion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.login(txtCorreo.getText(), String.valueOf(pwdLogin.getPassword()));
-				
+
 			}
 		});
 		btnIniciarSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -180,7 +179,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		lblOlvidoPwd.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				miControlador.cambiarVentana(3, 4);
+				miControlador.cambiarVentana(3, 4, -1);
 			}
 
 			@Override
@@ -204,7 +203,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 			// cambie de color o si hace click que le dirija a otra ventana
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				miControlador.cambiarVentana(3, 2);
+				miControlador.cambiarVentana(3, 2, -1);
 			}
 
 			@Override
@@ -296,14 +295,10 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	// Segun los resultados de la base de datos este metodo decide a que ventana
 	// dirigir al usuario y que si se alcanzan los 3 fallos se cierre la aplicacion
 	public void actualizar(String ROL) {
-		if (ROL!=null && !ROL.isEmpty()) {
+		if (!ROL.isEmpty()) {
 			intentosFallidos = 0;
 			miControlador.actualizarMisIncidencias();
-			if (ROL.equals("U")) {
-				miControlador.cambiarVentana(3, 6);
-			} else {
-				miControlador.cambiarVentana(3, 12);
-			}
+			miControlador.cambiarVentana(3, 6, 12);
 		} else {
 			intentosFallidos++;
 			lblRespuesta.setText("Usuario o contraseña incorrectos");

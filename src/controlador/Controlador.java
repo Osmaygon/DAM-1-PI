@@ -27,14 +27,29 @@ public class Controlador {
 	}
 
 	/**
-	 * metodo para cambiar de ventanas
+	 * metodo para cambiar de ventanas, si el parametor adm es -1 actua normal si es
+	 * distinto de -1 le preguntara cual es el ROL del usuario actual y comprobara
+	 * si es admin si es admin tendra que usar el tercer parametro para viajar a esa
+	 * ventana
 	 * 
-	 * @param desde la ventana en la que estoy se cierra
-	 * @param hasta la ventana a la que voy a abrir
+	 * @param desde
+	 * @param hasta
+	 * @param adm
 	 */
-	public void cambiarVentana(int desde, int hasta) {
-		((JFrame) misVistas[desde]).setVisible(false);
-		((JFrame) misVistas[hasta]).setVisible(true);
+
+	public void cambiarVentana(int desde, int hasta, int adm) {
+		if (adm == -1) {
+			((JFrame) misVistas[desde]).setVisible(false);
+			((JFrame) misVistas[hasta]).setVisible(true);
+		} else {
+			if (miModelo.getRol().equals("A")) {
+				((JFrame) misVistas[desde]).setVisible(false);
+				((JFrame) misVistas[adm]).setVisible(true);
+			} else {
+				((JFrame) misVistas[desde]).setVisible(false);
+				((JFrame) misVistas[hasta]).setVisible(true);
+			}
+		}
 	}
 
 	// Metodo que sirve de intermediario entre la vista y el modelo, recoge los
@@ -48,7 +63,7 @@ public class Controlador {
 
 	public void actualizarMisIncidencias() {
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
-		
+
 	}
 
 }

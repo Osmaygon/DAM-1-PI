@@ -45,7 +45,6 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 	private JButton btnEstadisticas;
 	private JButton btnPanelUsr;
 
-
 	public _12_PPSesionAdmin() {
 		setTitle("PaginaPrincipalSesionAdmin");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -57,10 +56,10 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		contentPane.setLayout(null);
 
 		btnInicio = new JButton("Inicio");
+		btnInicio.setEnabled(false);
 		btnInicio.setBounds(10, 23, 120, 23);
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(12, 6);
 			}
 		});
 		contentPane.setLayout(null);
@@ -69,7 +68,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		JButton btnMisIncidencias = new JButton("Mis Incidencias");
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(12, 7);
+				miControlador.cambiarVentana(12, 7, -1);
 			}
 		});
 		btnMisIncidencias.setBounds(140, 23, 120, 23);
@@ -78,7 +77,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		JButton btnReportarIncidencia = new JButton("Reportar");
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(12, 8);
+				miControlador.cambiarVentana(12, 8, -1);
 			}
 		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
@@ -87,7 +86,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		JButton btnNotificaciones = new JButton("Notificaciones");
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(12, 9);
+				miControlador.cambiarVentana(12, 9, -1);
 			}
 		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);
@@ -96,7 +95,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		JButton btnImagen = new JButton("Imagen");
 		btnImagen.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(12, 10);
+				miControlador.cambiarVentana(12, 10, -1);
 			}
 		});
 		btnImagen.setBounds(707, 4, 69, 60);
@@ -111,9 +110,9 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		contentPane.add(scrollPane);
 
 		DefaultTableModel modeloTabla = new DefaultTableModel(
-			    new String[] { "Usuario", "Descripcion", "Fecha", "Likes", "Estado" }, 0);
-			tableIncidencias = new JTable(modeloTabla);
-			scrollPane.setViewportView(tableIncidencias);
+				new String[] { "Usuario", "Descripcion", "Fecha", "Likes", "Estado" }, 0);
+		tableIncidencias = new JTable(modeloTabla);
+		scrollPane.setViewportView(tableIncidencias);
 
 		comboCampus = new JComboBox();
 		comboCampus.setModel(new DefaultComboBoxModel(new String[] { "Campus" }));
@@ -159,37 +158,38 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
 		lblFiltros.setBounds(44, 43, 106, 48);
 		contentPane.add(lblFiltros);
-		
+
 		btnEstadisticas = new JButton("Estadisticas");
 		btnEstadisticas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(12, 13);
+				miControlador.cambiarVentana(12, 13, -1);
 			}
 		});
-		btnEstadisticas.setBounds(574, 90, 120, 21);
+		btnEstadisticas.setBounds(563, 90, 131, 21);
 		contentPane.add(btnEstadisticas);
-		
+
 		btnPanelUsr = new JButton("Panel de usuarios");
 		btnPanelUsr.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(12, 14);
+				miControlador.cambiarVentana(12, 14, -1);
 			}
 		});
-		btnPanelUsr.setBounds(574, 59, 120, 21);
+		btnPanelUsr.setBounds(563, 59, 131, 21);
 		contentPane.add(btnPanelUsr);
 	}
+
 	private void cargarIncidenciasDesdeBD() {
-	    DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
-	    for (String[] fila : miModelo.obtenerIncidenciasAdmin()) {
-	        modelo.addRow(fila);
-	    }
+		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+		for (String[] fila : miModelo.obtenerIncidenciasAdmin()) {
+			modelo.addRow(fila);
+		}
 	}
-	
 
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		cargarIncidenciasDesdeBD(); 
+		cargarIncidenciasDesdeBD();
 	}
+
 	@Override
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;

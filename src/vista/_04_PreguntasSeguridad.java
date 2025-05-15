@@ -40,7 +40,6 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 	private JTextField txtRespuesta2;
 	private JLabel lblFoto;
 
-
 	public _04_PreguntasSeguridad() {
 		setTitle("PreguntasSeguridad");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -54,7 +53,7 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(4, 1);
+				miControlador.cambiarVentana(4, 1, -1);
 			}
 		});
 		btnInicio.setBounds(10, 11, 142, 23);
@@ -112,7 +111,7 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		btnAyuda = new JButton("Ayuda");
 		btnAyuda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(4, 0);
+				miControlador.cambiarVentana(4, 0, -1);
 			}
 		});
 		btnAyuda.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -126,7 +125,7 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		btnComprobar.setForeground(new Color(0, 0, 0));
 		btnComprobar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(4, 5);
+				miControlador.cambiarVentana(4, 5, -1);
 			}
 		});
 		btnComprobar.setFont(new Font("Tahoma", Font.PLAIN, 14));
