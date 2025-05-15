@@ -19,13 +19,14 @@ import vista._10_PerfilUsuario;
 import vista._11_IncidenciaIndividual;
 import vista._12_PPSesionAdmin;
 import vista._13_Estadisticas;
+import vista._14_PanelModificacion;
 
 public class Main {
 
 	public static void main(String[] args) {
 
 		Modelo miModelo = new Modelo();
-		Vista[] misVistas = new Vista[14];
+		Vista[] misVistas = new Vista[15];
 		Controlador miControlador = new Controlador();
 System.out.println("Quiero llorar");
 		
@@ -43,6 +44,7 @@ System.out.println("Quiero llorar");
 		misVistas[11] = new _11_IncidenciaIndividual();
 		misVistas[12] = new _12_PPSesionAdmin();
 		misVistas[13] = new _13_Estadisticas();
+		misVistas[14] = new _14_PanelModificacion();
 
 		miModelo.setVistas(misVistas);
 		miControlador.setVista(misVistas);

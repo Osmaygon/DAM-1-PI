@@ -34,10 +34,6 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 	private JButton btnReportarIncidencia;
 	private JButton btnNotificaciones;
 
-	public static void main(String[] args) {
-		_10_PerfilUsuario frame = new _10_PerfilUsuario();
-		frame.setVisible(true);
-	}
 
 	public _10_PerfilUsuario() {
 		setTitle("PerfilUsuario");

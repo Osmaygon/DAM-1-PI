@@ -40,10 +40,6 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 	private JTextField txtRespuesta2;
 	private JLabel lblFoto;
 
-	public static void main(String[] args) {
-		_04_PreguntasSeguridad frame = new _04_PreguntasSeguridad();
-		frame.setVisible(true);
-	}
 
 	public _04_PreguntasSeguridad() {
 		setTitle("PreguntasSeguridad");
