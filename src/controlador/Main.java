@@ -27,7 +27,8 @@ public class Main {
 		Modelo miModelo = new Modelo();
 		Vista[] misVistas = new Vista[14];
 		Controlador miControlador = new Controlador();
-
+System.out.println("Quiero llorar");
+		
 		misVistas[0] = new _00_Ayuda();
 		misVistas[1] = new _01_PPSinSesion();
 		misVistas[2] = new _02_Registro();
