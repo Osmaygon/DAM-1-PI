@@ -13,16 +13,16 @@ public class Controlador {
 	private _03_InicioSesion miVista;
 	private Vista[] misVistas;
 
-	public void setVista(Vista[] misVistas) {
-		this.misVistas = misVistas;
+	public void setVista(_03_InicioSesion miVista) {
+		this.miVista = miVista;
 	}
 
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
 	}
 
-	public void setVista(_03_InicioSesion miVista) {
-		this.miVista = miVista;
+	public void setVista(Vista[] misVistas) {
+		this.misVistas = misVistas;
 	}
 
 	/**
@@ -34,6 +34,15 @@ public class Controlador {
 	public void cambiarVentana(int desde, int hasta) {
 		((JFrame) misVistas[desde]).setVisible(false);
 		((JFrame) misVistas[hasta]).setVisible(true);
+	}
+
+	// Metodo que sirve de intermediario entre la vista y el modelo, recoge los
+	// datos de entrada, pasa los datos al modelo para que los verifique y se los
+	// devuelve a la vista
+	public void login() {
+		String usr = miVista.getUsr();
+		String pwd = miVista.getPwd();
+		String rol = miModelo.comprobarLogin(usr, pwd);
 	}
 
 }
