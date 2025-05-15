@@ -50,10 +50,6 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	private JLabel lblRespuesta;
 	private int intentosFallidos = 0;
 
-	public static void main(String[] args) {
-		_03_InicioSesion frame = new _03_InicioSesion();
-		frame.setVisible(true);
-	}
 
 	public _03_InicioSesion() {
 		setTitle("InicioSesion");
@@ -169,7 +165,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		btnIniciarSesion.setEnabled(false);
 		btnIniciarSesion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miModelo.comprobarLogin(txtCorreo.getText(), String.valueOf(pwdLogin.getPassword()));
+				miControlador.login();
 			}
 		});
 		btnIniciarSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -299,8 +295,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	// Segun los resultados de la base de datos este metodo decide a que ventana
 	// dirigir al usuario y que si se alcanzan los 3 fallos se cierre la aplicacion
 	public void actualizar(String ROL) {
-		String resultado = miModelo.getResultado();
-		if (resultado.equals("Correcto")) {
+		if (ROL!=null && !ROL.isEmpty()) {
 			intentosFallidos = 0;
 			if (ROL.equals("U")) {
 				miControlador.cambiarVentana(3, 6);
