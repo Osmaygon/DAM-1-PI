@@ -1,3 +1,4 @@
+drop database;
 CREATE DATABASE IF NOT EXISTS LoginRegistro;
 USE LoginRegistro;
 
@@ -44,13 +45,13 @@ CREATE TABLE incidencias (
   nombre TEXT NOT NULL,
   estado TEXT NOT NULL,
   edificio TEXT,
-  foto LONGBLOB NOT NULL,
+  foto LONGBLOB,
   piso TEXT,
   descripcion TEXT NOT NULL,
   aula TEXT,
   justificacion TEXT,
   fecha DATE NOT NULL,
-  campus TEXT NOT NULL,
+  campus TEXT,
   ranking INT NOT NULL,
   USR VARCHAR(200) NOT NULL,
   usuario_correo VARCHAR(200),
