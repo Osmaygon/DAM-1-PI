@@ -4,6 +4,7 @@ package vista;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
@@ -151,6 +152,13 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		contentPane.add(comboEstado);
 
 		btnAplicar = new JButton("Aplicar");
+		btnAplicar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String seleccion = comboFavoritos.getSelectedItem().toString();
+		        miControlador.aplicarFiltroNotificaciones(seleccion);
+				
+			}
+		});
 		btnAplicar.setBounds(456, 91, 85, 21);
 		contentPane.add(btnAplicar);
 
@@ -185,9 +193,17 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		btnEstado.setBounds(684, 237, 85, 21);
 		contentPane.add(btnEstado);
 	}
+	public void actualizarIncidenciasNotificar(List<String[]> datos) {
+		 DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+		    modelo.setRowCount(0);
+		    for (String[] fila : datos) {
+		        modelo.addRow(fila);
+	    }
+	}
+	
 	public void cargarIncidenciasDesdeBD() {
 	    DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
-	    for (String[] fila : miModelo.obtenerIncidenciasNotificaciones()) {
+	    for (String[] fila : miModelo.obtenerIncidenciasNotificaciones("NOTIFICAR")) {
 	        modelo.addRow(fila);
 	    }
 	}
