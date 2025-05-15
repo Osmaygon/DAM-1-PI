@@ -6,6 +6,7 @@ import javax.swing.JFrame;
 import modelo.Modelo;
 import vista.Vista;
 import vista._03_InicioSesion;
+import vista._07_MisIncidencias;
 
 public class Controlador {
 
@@ -39,10 +40,14 @@ public class Controlador {
 	// Metodo que sirve de intermediario entre la vista y el modelo, recoge los
 	// datos de entrada, pasa los datos al modelo para que los verifique y se los
 	// devuelve a la vista
-	public void login() {
-		String usr = miVista.getUsr();
-		String pwd = miVista.getPwd();
+	public void login(String usr, String pwd) {
 		String rol = miModelo.comprobarLogin(usr, pwd);
+		miVista.actualizar(rol);
+	}
+
+	public void actualizarMisIncidencias() {
+		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
+		
 	}
 
 }

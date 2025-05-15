@@ -165,7 +165,8 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		btnIniciarSesion.setEnabled(false);
 		btnIniciarSesion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.login();
+				miControlador.login(txtCorreo.getText(), String.valueOf(pwdLogin.getPassword()));
+				
 			}
 		});
 		btnIniciarSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -297,6 +298,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	public void actualizar(String ROL) {
 		if (ROL!=null && !ROL.isEmpty()) {
 			intentosFallidos = 0;
+			miControlador.actualizarMisIncidencias();
 			if (ROL.equals("U")) {
 				miControlador.cambiarVentana(3, 6);
 			} else {

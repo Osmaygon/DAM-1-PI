@@ -114,7 +114,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 
 		DefaultTableModel modeloTabla = new DefaultTableModel(
 			    new String[] { "Usuario", "Descripcion", "Fecha", "Likes", "Estado" }, 0);
-			tableIncidencias = new JTable(modeloTabla); // ✅ Usamos el campo de clase
+			tableIncidencias = new JTable(modeloTabla);
 			scrollPane.setViewportView(tableIncidencias);
 
 		comboCampus = new JComboBox();
