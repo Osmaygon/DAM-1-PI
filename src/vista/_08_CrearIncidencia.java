@@ -35,10 +35,6 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 	private JButton btnNewButton_2;
 	private JButton btnAyuda;
 
-	public static void main(String[] args) {
-		_08_CrearIncidencia frame = new _08_CrearIncidencia();
-		frame.setVisible(true);
-	}
 
 	public _08_CrearIncidencia() {
 		setTitle("CrearIncidencia");

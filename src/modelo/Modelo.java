@@ -8,6 +8,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,13 +25,13 @@ public class Modelo {
 	private String url = "jdbc:mysql://" + hostname + ":" + port + "/" + database + "?useSSL=false";
 	private Connection conexion;
 
+	
 	private String resultado;
-	private int fallos;
 	private _03_InicioSesion miVista;
 
 	// intento la conexion con la base de datos
 	public Modelo() {
-		this.fallos = 0;
+		
 
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
@@ -51,6 +52,9 @@ public class Modelo {
 	public void setVistas(Vista[] misVistas) {
 		this.misVistas = misVistas;
 	}
+	 public void setVistaInicioSesion(_03_InicioSesion vistaInicioSesion) {
+	        this.miVista = vistaInicioSesion;
+	    }
 
 	/**
 	 * metodo para comprobar si es posible hacer el login, recoge y compara con la
@@ -60,8 +64,8 @@ public class Modelo {
 	 * @param USR
 	 * @param PWD
 	 */
-	public void comprobarLogin(String USR, String PWD) {
 
+	public String comprobarLogin(String USR, String PWD) {
 		String rol = "";
 		String pwdHash = hashearPwd(PWD);
 		String sql = "SELECT * FROM USERS WHERE USR = ? AND PWD = ?";
@@ -73,16 +77,13 @@ public class Modelo {
 			// si existe un usuario con esas credenciales entra en el if
 			if (rs.next()) {
 				rol = rs.getString("ROL");
-
-				resultado = "Correcto";
-			} else {
-				resultado = "Incorrecto";
-			}
+				miVista.actualizar(rol);
+			} 
 		} catch (SQLException e) {
 			e.printStackTrace();
-			resultado = "Error";
+			return null;
 		}
-		((_03_InicioSesion) misVistas[3]).actualizar(rol);
+		return rol;
 	}
 
 	/**
@@ -174,10 +175,29 @@ public class Modelo {
 			throw new RuntimeException(e);
 		}
 	}
-
+	
 	public String getResultado() {
 		return this.resultado;
 	}
+	
+	public List<String[]> obtenerUsuarios() {
+	    List<String[]> usuarios = new ArrayList<>();
+	    String sql = "SELECT USR, PWD FROM USERS";
+	    try (var stmt = conexion.prepareStatement(sql);
+	         var rs = stmt.executeQuery()) {
+	    	while (rs.next()) {
+	            String[] fila = new String[2];
+	            fila[0] = rs.getString("USR");
+	            fila[1] = rs.getString("PWD");
+	            usuarios.add(fila);
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    return usuarios;
+	}
+	    
+
 
 	public List<String[]> obtenerIncidenciasSesionUsuario() {
 		List<String[]> IncidenciasSinSesion = new ArrayList<>();
@@ -223,4 +243,46 @@ public class Modelo {
 		return IncidenciasSinSesion;
 	}
 
+	public boolean agregarUsuarios(String usr, String pwd) {
+	    if (!comprobarUsr(usr)) return false;
+
+	    String sql = "INSERT INTO USERS (USR, PWD, nickname, ROL) VALUES (?, ?, ?, ?)";
+	    String pwdHash = hashearPwd(pwd);
+	    try (var ps = conexion.prepareStatement(sql)) {
+	        ps.setString(1, usr);
+	        ps.setString(2, pwdHash);
+	        ps.setString(3, usr);
+	        ps.setString(4, "U");
+	        return ps.executeUpdate() > 0;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+
+	public boolean eliminarUsuario(String usr) {
+	    String sql = "DELETE FROM USERS WHERE USR = ?";
+	    try (var ps = conexion.prepareStatement(sql)) {
+	        ps.setString(1, usr);
+	        return ps.executeUpdate() > 0;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+	
+	public boolean modificarUsuario(String usr, String nuevoUsr, String nuevaPwd) {
+	    String sql = "UPDATE USERS SET USR = ?, PWD = ? WHERE USR = ?";
+	    String pwdHash = hashearPwd(nuevaPwd);
+	    try (var ps = conexion.prepareStatement(sql)) {
+	    	ps.setString(1, nuevoUsr);
+	        ps.setString(2, pwdHash);
+	        ps.setString(3, usr);
+	        return ps.executeUpdate() > 0;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+	
 }

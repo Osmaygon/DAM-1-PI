@@ -40,11 +40,6 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	private JButton btnReportarIncidencia;
 	private JButton btnNotificaciones;
 
-	public static void main(String[] args) {
-		_11_IncidenciaIndividual frame = new _11_IncidenciaIndividual();
-		frame.setVisible(true);
-	}
-
 	public _11_IncidenciaIndividual() {
 		setTitle("IncidenciaIndividual");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

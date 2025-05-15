@@ -44,10 +44,6 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	private JComboBox comboEdificio;
 	private JButton btnInicio;
 
-	public static void main(String[] args) {
-		_06_PPSesionUsuario frame = new _06_PPSesionUsuario();
-		frame.setVisible(true);
-	}
 
 	public _06_PPSesionUsuario() {
 		setTitle("PaginaPrincipalSesionUsuario");

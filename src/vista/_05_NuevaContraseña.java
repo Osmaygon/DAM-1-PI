@@ -33,10 +33,6 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 	private JLabel lblRepetirContraseña;
 	private JLabel lblFoto;
 
-	public static void main(String[] args) {
-		_05_NuevaContraseña frame = new _05_NuevaContraseña();
-		frame.setVisible(true);
-	}
 
 	public _05_NuevaContraseña() {
 		setTitle("NuevaContraseña");
