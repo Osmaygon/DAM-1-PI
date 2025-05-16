@@ -49,6 +49,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	private JButton btnIniciarSesion;
 	private JLabel lblRespuesta;
 	private int intentosFallidos = 0;
+	private JButton btnAyuda;
 
 	public _03_InicioSesion() {
 		setTitle("InicioSesion");
@@ -67,6 +68,15 @@ public class _03_InicioSesion extends JFrame implements Vista {
 				miControlador.cambiarVentana(3, 1, -1);
 			}
 		});
+		
+		btnAyuda = new JButton("Ayuda");
+		btnAyuda.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(3, 0, -1);
+			}
+		});
+		btnAyuda.setBounds(634, 11, 142, 23);
+		contentPane.add(btnAyuda);
 
 		JLabel lblNewLabel = new JLabel("");
 		lblNewLabel.setIcon(
