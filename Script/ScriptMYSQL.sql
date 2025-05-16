@@ -35,7 +35,7 @@ CREATE TABLE rellenar (
   preguntas_seguridad_id_pregunta INT NOT NULL,
   respuesta TEXT NOT NULL,
   PRIMARY KEY (usuario_correo, preguntas_seguridad_id_pregunta),
-  FOREIGN KEY (usuario_correo) REFERENCES USERS (USR),
+  FOREIGN KEY (usuario_correo) REFERENCES USERS (USR) ON UPDATE CASCADE ON DELETE CASCADE ,
   FOREIGN KEY (preguntas_seguridad_id_pregunta) REFERENCES preguntas_seguridad (id_pregunta)
 );
 
@@ -57,7 +57,7 @@ CREATE TABLE incidencias (
   usuario_correo VARCHAR(200),
   me_gusta INT NOT NULL,
   PRIMARY KEY (id_incidencia),
-  FOREIGN KEY (usuario_correo) REFERENCES USERS (USR)
+  FOREIGN KEY (usuario_correo) REFERENCES USERS (USR) ON UPDATE CASCADE ON DELETE SET NULL
 );
 
 -- Crear la tabla de favoritos
@@ -66,7 +66,7 @@ CREATE TABLE favoritos (
   usuario_correo VARCHAR(200) NOT NULL,
   PRIMARY KEY (incidencias_id_incidencia, usuario_correo),
   FOREIGN KEY (incidencias_id_incidencia) REFERENCES incidencias (id_incidencia),
-  FOREIGN KEY (usuario_correo) REFERENCES USERS (USR)
+  FOREIGN KEY (usuario_correo) REFERENCES USERS (USR) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 -- Crear la tabla de notificaciones
@@ -75,7 +75,7 @@ CREATE TABLE notificar (
   usuario_correo VARCHAR(200) NOT NULL,
   PRIMARY KEY (incidencias_id_incidencia, usuario_correo),
   FOREIGN KEY (incidencias_id_incidencia) REFERENCES incidencias (id_incidencia),
-  FOREIGN KEY (usuario_correo) REFERENCES USERS (USR)
+  FOREIGN KEY (usuario_correo) REFERENCES USERS (USR) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 -- Crear la tabla de ayuda
@@ -160,6 +160,8 @@ INSERT INTO ayuda (pregunta, respuesta) VALUES
 ('¿Cómo contacto con el administrador?', 'Para contactar con el administrador, ve a la sección "Ayuda" y selecciona "Contacto".'),
 ('¿Puedo cambiar mi correo electrónico registrado?', 'No, el correo electrónico no se puede cambiar, ya que es tu identificador único.'),
 ('¿Cómo puedo añadir una incidencia a favoritos?', 'Abre la incidencia y haz clic en el icono de estrella para añadirla a tus favoritos.');
+
+
 
 
 -- SENTENCIAS SELECT 

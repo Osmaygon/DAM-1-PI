@@ -296,8 +296,9 @@ public class Modelo {
 	}
 
 	public boolean eliminarUsuario(String usr) {
-		String sql = "DELETE FROM USERS WHERE USR = ?";
-		try (var ps = conexion.prepareStatement(sql)) {
+		String sqlEliminarRellenar = "DELETE FROM RELLENAR WHERE USUARIO_CORREO = ?";
+		String sqlEliminarUsr = "DELETE FROM USERS WHERE USR = ?";
+		try (var ps = conexion.prepareStatement(sqlEliminarUsr)) {
 			ps.setString(1, usr);
 			return ps.executeUpdate() > 0;
 		} catch (SQLException e) {
@@ -319,11 +320,11 @@ public class Modelo {
 			return false;
 		}
 	}
-	
-/**
- * 
- * @return
- */
+
+	/**
+	 * 
+	 * @return
+	 */
 	public List<String[]> obtenerIncidenciasAdmin() {
 		List<String[]> IncidenciasAdmin = new ArrayList<>();
 		String sql = "SELECT USR, DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS";
@@ -369,7 +370,6 @@ public class Modelo {
 
 		return MisIncidencias;
 	}
-
 
 	public List<String[]> obtenerIncidenciasNotificaciones(String tabla) {
 		List<String[]> Notificaciones = new ArrayList<>();

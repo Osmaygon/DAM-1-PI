@@ -182,7 +182,7 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 	}
 
 	private void updateBaja() {
-		if (table.getSelectedRow() == -1) {
+		if (table.getSelectedRow() == -1 || txtUsr.getText().length() == 0 || txtPwd.getText().length() == 0) {
 			btnBaja.setEnabled(false);
 		} else {
 			btnBaja.setEnabled(true);
@@ -205,7 +205,7 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 		updateModificar();
 	}
 
-	private void cargarUsuariosDesdeBD() {
+	public void cargarUsuariosDesdeBD() {
 		for (String[] fila : miModelo.obtenerUsuarios()) {
 			modeloTabla.addRow(fila);
 		}
@@ -220,9 +220,7 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		if (this.miModelo != null) {
-			cargarUsuariosDesdeBD();
-		}
+
 	}
 
 	@Override
