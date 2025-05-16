@@ -293,7 +293,11 @@ public class Modelo {
 			return false;
 		}
 	}
-
+	
+/**
+ * 
+ * @return
+ */
 	public List<String[]> obtenerIncidenciasAdmin() {
 		List<String[]> IncidenciasAdmin = new ArrayList<>();
 		String sql = "SELECT USR, DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS";
@@ -342,11 +346,12 @@ public class Modelo {
 
 	public List<String[]> obtenerIncidenciasNotificaciones(String tabla) {
 		List<String[]> Notificaciones = new ArrayList<>();
-		
-		String sql = "SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA	 FROM "+tabla+" WHERE USUARIO_CORREO = ?)";
+
+		String sql = "SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA	 FROM "
+				+ tabla + " WHERE USUARIO_CORREO = ?)";
 
 		try (var stmt = conexion.prepareStatement(sql)) {
-			
+
 			stmt.setString(1, usrActual);
 			try (var rs = stmt.executeQuery()) {
 
@@ -366,5 +371,5 @@ public class Modelo {
 
 		return Notificaciones;
 	}
-	
+
 }

@@ -45,7 +45,6 @@ public class _09_Notificaciones extends JFrame implements Vista {
 	private JButton btnNotificar;
 	private JButton btnEstado;
 
-
 	public _09_Notificaciones() {
 		setTitle("Notificaciones");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -111,9 +110,9 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		contentPane.add(scrollPane);
 
 		DefaultTableModel modeloTabla = new DefaultTableModel(
-			    new String[] {"Descripcion", "Fecha", "Likes", "Estado" }, 0);
-			tableIncidencias = new JTable(modeloTabla);
-			scrollPane.setViewportView(tableIncidencias);
+				new String[] { "Descripcion", "Fecha", "Likes", "Estado" }, 0);
+		tableIncidencias = new JTable(modeloTabla);
+		scrollPane.setViewportView(tableIncidencias);
 
 		comboCampus = new JComboBox();
 		comboCampus.setModel(new DefaultComboBoxModel(new String[] { "Campus" }));
@@ -155,15 +154,15 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		btnAplicar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String seleccion = comboFavoritos.getSelectedItem().toString();
-		        miControlador.aplicarFiltroNotificaciones(seleccion);
-				
+				miControlador.aplicarFiltroNotificaciones(seleccion);
+
 			}
 		});
 		btnAplicar.setBounds(456, 91, 85, 21);
 		contentPane.add(btnAplicar);
 
 		comboFavoritos = new JComboBox();
-		comboFavoritos.setModel(new DefaultComboBoxModel(new String[] {"Notificar", "Favoritos"}));
+		comboFavoritos.setModel(new DefaultComboBoxModel(new String[] { "Notificar", "Favoritos" }));
 		comboFavoritos.setToolTipText("Campus");
 		comboFavoritos.setBounds(456, 60, 87, 21);
 		contentPane.add(comboFavoritos);
@@ -193,20 +192,22 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		btnEstado.setBounds(684, 237, 85, 21);
 		contentPane.add(btnEstado);
 	}
+
 	public void actualizarIncidenciasNotificar(List<String[]> datos) {
-		 DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
-		    modelo.setRowCount(0);
-		    for (String[] fila : datos) {
-		        modelo.addRow(fila);
-	    }
+		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+		modelo.setRowCount(0);
+		for (String[] fila : datos) {
+			modelo.addRow(fila);
+		}
 	}
-	
+
 	public void cargarIncidenciasDesdeBD() {
-	    DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
-	    for (String[] fila : miModelo.obtenerIncidenciasNotificaciones("NOTIFICAR")) {
-	        modelo.addRow(fila);
-	    }
+		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+		for (String[] fila : miModelo.obtenerIncidenciasNotificaciones("NOTIFICAR")) {
+			modelo.addRow(fila);
+		}
 	}
+
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;

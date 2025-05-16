@@ -52,16 +52,14 @@ public class Controlador {
 	public void actualizarMisIncidencias() {
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
-		
-		
-	}
-	public void aplicarFiltroNotificaciones(String opcionCombo) {
-	   
-	    String tipoTabla = opcionCombo.equals("Favoritos") ? "FAVORITOS" : "NOTIFICAR";
-	    List<String[]> resultados = miModelo.obtenerIncidenciasNotificaciones(tipoTabla);
-	    ((_09_Notificaciones) misVistas[9]).actualizarIncidenciasNotificar(resultados);
-	}
-	
 
+	}
+
+	public void aplicarFiltroNotificaciones(String opcionCombo) {
+
+		String tipoTabla = opcionCombo.equals("Favoritos") ? "FAVORITOS" : "NOTIFICAR";
+		List<String[]> resultados = miModelo.obtenerIncidenciasNotificaciones(tipoTabla);
+		((_09_Notificaciones) misVistas[9]).actualizarIncidenciasNotificar(resultados);
+	}
 
 }
