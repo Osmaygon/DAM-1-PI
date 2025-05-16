@@ -74,7 +74,6 @@ public class Controlador {
 	 * sesion en la vista
 	 */
 	public void actualizarTablas() {
-		((_00_Ayuda) misVistas[0]).cargarAyuda();
 		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
