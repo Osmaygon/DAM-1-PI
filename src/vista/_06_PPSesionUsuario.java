@@ -185,7 +185,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	}
 
 	// Método que carga las incidencias desde la base de datos
-	private void cargarIncidenciasDesdeBD() {
+	public void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
 		for (String[] fila : miModelo.obtenerIncidenciasSesionUsuario()) {
 			modelo.addRow(fila);
@@ -195,7 +195,6 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		cargarIncidenciasDesdeBD();// Se cargan las incidencias desde la base de datos a la tabla
 	}
 
 	@Override

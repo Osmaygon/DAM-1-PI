@@ -7,9 +7,12 @@ import javax.swing.JFrame;
 
 import modelo.Modelo;
 import vista.Vista;
+import vista._00_Ayuda;
 import vista._03_InicioSesion;
+import vista._06_PPSesionUsuario;
 import vista._07_MisIncidencias;
 import vista._09_Notificaciones;
+import vista._12_PPSesionAdmin;
 import vista._14_PanelModificacion;
 
 public class Controlador {
@@ -65,13 +68,30 @@ public class Controlador {
 		miVista.actualizar(rol);
 	}
 
-	public void actualizarMisIncidencias() {
+	/**
+	 * Metodo para actializar las vistas de las tablas cuando el usuario pulse el
+	 * boton de iniciar sesion, luego este metodo se aplica al boton de iniciar
+	 * sesion en la vista
+	 */
+	public void actualizarTablas() {
+		((_00_Ayuda) misVistas[0]).cargarAyuda();
+		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
+		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
 
 	}
 
+	/**
+	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción
+	 * seleccionada por el usuario.
+	 *
+	 * @param opcionCombo La opción seleccionada en el combo box (por ejemplo,
+	 *                    "Favoritos" o "Notificaciones"). Si es "Favoritos", se
+	 *                    usan datos de la tabla "FAVORITOS" en otro caso, de
+	 *                    "NOTIFICAR".
+	 */
 	public void aplicarFiltroNotificaciones(String opcionCombo) {
 
 		String tipoTabla = opcionCombo.equals("Favoritos") ? "FAVORITOS" : "NOTIFICAR";

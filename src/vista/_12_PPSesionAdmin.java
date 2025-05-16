@@ -178,7 +178,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		contentPane.add(btnPanelUsr);
 	}
 
-	private void cargarIncidenciasDesdeBD() {
+	public void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
 		for (String[] fila : miModelo.obtenerIncidenciasAdmin()) {
 			modelo.addRow(fila);
@@ -187,7 +187,6 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		cargarIncidenciasDesdeBD();
 	}
 
 	@Override

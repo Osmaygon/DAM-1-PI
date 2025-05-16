@@ -202,10 +202,6 @@ public class Modelo {
 		}
 	}
 
-	public String getResultado() {
-		return this.resultado;
-	}
-
 	/*
 	 * Metodo para recibir la información de la tabla incidencias de la base de //
 	 * datos y utilizarla para la vista sesion usuario, ya que se necesitan mostrar
@@ -260,6 +256,12 @@ public class Modelo {
 		return IncidenciasSinSesion;
 	}
 
+	/**
+	 * Metodo para obtener una lista de usuarios desde la base de datos
+	 *
+	 * @return Una lista de arrays, donde cada array contiene el nombre de usuario y
+	 *         la contraseña.
+	 */
 	public List<String[]> obtenerUsuarios() {
 		List<String[]> usuarios = new ArrayList<>();
 		String sql = "SELECT USR, PWD FROM USERS";
@@ -277,6 +279,14 @@ public class Modelo {
 		return usuarios;
 	}
 
+	/**
+	 * Agrega un nuevo usuario a la base de datos.
+	 *
+	 * @param usr Nombre de usuario.
+	 * @param pwd Contraseña del usuario sin hashear.
+	 * @return true si el usuario fue agregado correctamente, false en caso
+	 *         contrario.
+	 */
 	public boolean agregarUsuarios(String usr, String pwd) {
 		if (!comprobarUsr(usr))
 			return false;
@@ -295,8 +305,14 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * Elimina un usuario de la base de datos.
+	 *
+	 * @param usr El nombre del usuario a eliminar.
+	 * @return true si el usuario fue eliminado correctamente, false en caso
+	 *         contrario.
+	 */
 	public boolean eliminarUsuario(String usr) {
-		String sqlEliminarRellenar = "DELETE FROM RELLENAR WHERE USUARIO_CORREO = ?";
 		String sqlEliminarUsr = "DELETE FROM USERS WHERE USR = ?";
 		try (var ps = conexion.prepareStatement(sqlEliminarUsr)) {
 			ps.setString(1, usr);
@@ -307,13 +323,18 @@ public class Modelo {
 		}
 	}
 
-	public boolean modificarUsuario(String usr, String nuevoUsr, String nuevaPwd) {
-		String sql = "UPDATE USERS SET USR = ?, PWD = ? WHERE USR = ?";
-		String pwdHash = hashearPwd(nuevaPwd);
+	/**
+	 * Modifica el nombre de un usuario existente.
+	 *
+	 * @param usr      Nombre actual del usuario.
+	 * @param nuevoUsr Nuevo nombre del usuario.
+	 * @return true si la modificacion fue exitosa, false en caso contrario.
+	 */
+	public boolean modificarUsuario(String usr, String nuevoUsr) {
+		String sql = "UPDATE USERS SET USR = ? WHERE USR = ?";
 		try (var ps = conexion.prepareStatement(sql)) {
 			ps.setString(1, nuevoUsr);
-			ps.setString(2, pwdHash);
-			ps.setString(3, usr);
+			ps.setString(2, usr);
 			return ps.executeUpdate() > 0;
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -322,8 +343,10 @@ public class Modelo {
 	}
 
 	/**
-	 * 
-	 * @return
+	 * Obtiene todas las incidencias registradas, útil para administradores.
+	 *
+	 * @return Lista de incidencias donde cada elemento es un array con: usuario,
+	 *         descripción, fecha, me gusta y estado.
 	 */
 	public List<String[]> obtenerIncidenciasAdmin() {
 		List<String[]> IncidenciasAdmin = new ArrayList<>();
@@ -339,12 +362,19 @@ public class Modelo {
 				fila[4] = rs.getString("ESTADO");
 				IncidenciasAdmin.add(fila);
 			}
+
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
 		return IncidenciasAdmin;
 	}
 
+	/**
+	 * Metodo para obtener la informacion de las incidencias del usuario con el que
+	 * se haya iniciado sesion
+	 * 
+	 * @return Incidencias del usuario
+	 */
 	public List<String[]> obtenerMisIncidencias() {
 		List<String[]> MisIncidencias = new ArrayList<>();
 		String sql = "SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE USR = ?";
@@ -371,6 +401,14 @@ public class Modelo {
 		return MisIncidencias;
 	}
 
+	/**
+	 * Metodo para recoger la informacion de la tabla Notificar o de la tabla
+	 * favoritos del usuario con el que se haya iniciado sesion y segun la
+	 * informacion que reciba por parametro respecto al combobox
+	 * 
+	 * @param tabla
+	 * @return
+	 */
 	public List<String[]> obtenerIncidenciasNotificaciones(String tabla) {
 		List<String[]> Notificaciones = new ArrayList<>();
 

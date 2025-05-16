@@ -160,7 +160,7 @@ public class _00_Ayuda extends JFrame implements Vista {
 	 * Metodo que recorre los datos devueltos por el método obtenerAyuda. Luego los
 	 * elementos del array se van agregando pregunta, fila y espacio
 	 */
-	private void cargarAyuda() {
+	public void cargarAyuda() {
 		DefaultTableModel modelo = (DefaultTableModel) tableAyuda.getModel();
 		modelo.setRowCount(0);
 
@@ -174,7 +174,6 @@ public class _00_Ayuda extends JFrame implements Vista {
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		cargarAyuda();// Se cargan las información de la tabla ayuda desde la base de datos
 	}
 
 	@Override

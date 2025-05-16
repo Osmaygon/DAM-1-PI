@@ -183,6 +183,10 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 		contentPane.add(btnEstado);
 	}
 
+	/**
+	 * Carga las incidencias del usuario desde la base de datos y las muestra en la
+	 * tabla
+	 */
 	public void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
 		for (String[] fila : miModelo.obtenerMisIncidencias()) {

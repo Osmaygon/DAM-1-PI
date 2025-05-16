@@ -298,7 +298,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 
 		if (!ROL.isEmpty()) {
 			intentosFallidos = 0;
-			miControlador.actualizarMisIncidencias();
+			miControlador.actualizarTablas();
 			miControlador.cambiarVentana(3, 6, 12);
 		} else {
 			intentosFallidos++;

@@ -1,7 +1,6 @@
+//@Authr: Victor Férnandez
 package vista;
 
-import java.awt.Color;
-import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
@@ -11,6 +10,8 @@ import java.awt.event.MouseEvent;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -21,7 +22,6 @@ import javax.swing.table.DefaultTableModel;
 
 import controlador.Controlador;
 import modelo.Modelo;
-import javax.swing.JLabel;
 
 public class _14_PanelModificacion extends JFrame implements Vista {
 
@@ -40,17 +40,6 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 	private JTextField txtPwd;
 	private JLabel lblTitulo;
 	private JScrollPane scrollPane;
-
-	public static void main(String[] args) {
-		Modelo modelo = new Modelo(); // Instanciar el modelo
-		Controlador controlador = new Controlador(); // Instanciar el controlador
-		_14_PanelModificacion frame = new _14_PanelModificacion();
-
-		frame.setModelo(modelo); // Inyectar modelo en la vista
-		frame.setControlador(controlador); // Inyectar controlador en la vista
-
-		frame.setVisible(true);
-	}
 
 	public _14_PanelModificacion() {
 		setTitle("Panel de modificación de usuarios");
@@ -103,14 +92,28 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 
 		btnBaja = new JButton("Baja");
 		btnBaja.setEnabled(false);
+		// Se añade un ActionListener que define lo que pasa al hacer clic en el botón
 		btnBaja.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				// Obtener la fila seleccionada en la tabla
 				int fila = table.getSelectedRow();
-				String usr = (String) modeloTabla.getValueAt(fila, 0);
-				miModelo.eliminarUsuario(usr);
-				limpiarCampos();
-				modeloTabla.setRowCount(0);
-				recargarTablaUsuarios();
+				if (fila != -1) {
+					// Obtener el nombre de usuario de la fila seleccionada
+					String usr = (String) modeloTabla.getValueAt(fila, 0);
+					// Mostrar un cuadro de confirmación para evitar eliminaciones accidentales
+					int opcion = JOptionPane.showConfirmDialog(contentPane,
+							"¿Estás seguro de que deseas eliminar al usuario \"" + usr + "\"?", "Confirmar eliminación",
+							JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+					// Si el usuario confirma la eliminación
+					if (opcion == JOptionPane.YES_OPTION) {
+						miModelo.eliminarUsuario(usr); // Eliminar el usuario desde el modelo de datos
+						limpiarCampos();
+						modeloTabla.setRowCount(0); // Vaciar y recargar la tabla de usuarios
+						recargarTablaUsuarios();
+						JOptionPane.showMessageDialog(contentPane, "Usuario eliminado.");// Mensaje de confirmacion de
+																							// eliminacion de usuario
+					}
+				}
 			}
 		});
 		btnBaja.setBounds(342, 327, 89, 23);
@@ -124,7 +127,7 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 				String usr = (String) modeloTabla.getValueAt(fila, 0);
 				String pwd = txtPwd.getText();
 				String nuevoUsr = txtUsr.getText();
-				miModelo.modificarUsuario(usr, nuevoUsr, pwd);
+				miModelo.modificarUsuario(usr, nuevoUsr);
 				limpiarCampos();
 				modeloTabla.setRowCount(0);
 				recargarTablaUsuarios();
@@ -173,6 +176,12 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 		contentPane.add(lblTitulo);
 	}
 
+	/**
+	 * Habilita o deshabilita el botón de alta en función de si los campos de
+	 * usuario y contraseña están llenos.
+	 * 
+	 * Si cualquiera de los dos campos está vacío, se desactiva el botón de alta.
+	 */
 	private void updateAlta() {
 		if (txtUsr.getText().length() == 0 || txtPwd.getText().length() == 0) {
 			btnAlta.setEnabled(false);
@@ -181,6 +190,13 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 		}
 	}
 
+	/**
+	 * Habilita o deshabilita el botón de baja en función de si hay una fila
+	 * seleccionada y si los campos de usuario y contraseña están llenos.
+	 * 
+	 * El botón de baja solo se activa si hay una fila seleccionada en la tabla y
+	 * ambos campos de texto están completos.
+	 */
 	private void updateBaja() {
 		if (table.getSelectedRow() == -1 || txtUsr.getText().length() == 0 || txtPwd.getText().length() == 0) {
 			btnBaja.setEnabled(false);
@@ -189,6 +205,13 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 		}
 	}
 
+	/**
+	 * Habilita o deshabilita el botón de modificar según si hay una fila
+	 * seleccionada y si los campos de usuario y contraseña están llenos.
+	 * 
+	 * El botón de modificar solo estará activo si ambos campos esten rellenos
+	 * 
+	 */
 	private void updateModificar() {
 		if (txtUsr.getText().length() == 0 || txtPwd.getText().length() == 0 || table.getSelectedRow() == -1) {
 			btnModificar.setEnabled(false);
@@ -197,6 +220,12 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 		}
 	}
 
+	/**
+	 * Limpia los campos de texto del formulario de usuario.
+	 * 
+	 * Además de limpiar los campos de usuario y contraseña, se actualiza el estado
+	 * de los botones (alta, baja, modificar).
+	 */
 	private void limpiarCampos() {
 		txtUsr.setText(null);
 		txtPwd.setText(null);
@@ -205,6 +234,9 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 		updateModificar();
 	}
 
+	/**
+	 * Carga los usuarios desde la base de datos y los agrega en la tabla.
+	 */
 	public void cargarUsuariosDesdeBD() {
 		for (String[] fila : miModelo.obtenerUsuarios()) {
 			modeloTabla.addRow(fila);
@@ -212,9 +244,16 @@ public class _14_PanelModificacion extends JFrame implements Vista {
 		System.out.println("Usuarios cargados");
 	}
 
+	/**
+	 * Limpia todas las filas del modelo de la tabla y recarga los datos de usuarios
+	 * desde la base de datos.
+	 * 
+	 * Útil cuando se ha hecho una modificación en los datos y se desea refrescar la
+	 * vista.
+	 */
 	private void recargarTablaUsuarios() {
-		modeloTabla.setRowCount(0); // Limpiar tabla
-		cargarUsuariosDesdeBD(); // Volver a cargar desde la BD (base de datos)
+		modeloTabla.setRowCount(0);
+		cargarUsuariosDesdeBD();
 	}
 
 	@Override

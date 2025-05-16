@@ -91,7 +91,9 @@ INSERT INTO USERS (USR, nickname, ROL, campus, PWD) VALUES
 ('user3@email.com', 'nick3', 'U', 'Campus Este', 'pass789'),
 ('user4@email.com', 'nick4', 'A', 'Campus Oeste', 'pass101'),
 ('user5@email.com', 'nick5', 'U', 'Campus Central', 'pass202'),
-('gabi', 'gabi', 'U', 'Campus Central', '6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918');
+('gabi', 'gabi', 'U', 'Campus Central', '6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918'),
+('admin', 'admin', 'A', 'Campus Central', '6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918');
+
 
 -- Insertar datos en la tabla preguntas_seguridad
 INSERT INTO preguntas_seguridad (id_pregunta, texto_seguridad) VALUES

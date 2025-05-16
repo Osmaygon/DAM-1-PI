@@ -193,6 +193,15 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		contentPane.add(btnEstado);
 	}
 
+	/**
+	 * Actualiza la tabla de incidencias con los datos proporcionados.
+	 * 
+	 * Este metodo borra todas las filas actuales de la tabla y luego agrega las
+	 * nuevas filas pasadas como parámetro.
+	 * 
+	 * @param datos Lista de arreglos de String, donde cada arreglo representa una
+	 *              fila con los datos de una incidencia.
+	 */
 	public void actualizarIncidenciasNotificar(List<String[]> datos) {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
 		modelo.setRowCount(0);
@@ -201,6 +210,10 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		}
 	}
 
+	/**
+	 * Carga las incidencias del tipo "NOTIFICAR" desde la base de datos y las
+	 * muestra en la tabla de primeras segun se abre la vista
+	 */
 	public void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
 		for (String[] fila : miModelo.obtenerIncidenciasNotificaciones("NOTIFICAR")) {
