@@ -107,6 +107,11 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		scrollPane.setBounds(24, 122, 650, 441);
 		contentPane.add(scrollPane);
 
+		/*
+		 * Creamos un JTable que define cuatro columnas. Esta tabla se asigna a un
+		 * scroll, lo que permite desplazarse para ver toda la información. Finalmente
+		 * se muestran los datos de la tabla incidencias de la base de datos
+		 */
 		DefaultTableModel modeloTabla = new DefaultTableModel(
 				new String[] { "Descripcion", "Fecha", "Likes", "Estado" }, 0);
 		tableIncidencias = new JTable(modeloTabla);
@@ -179,6 +184,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		contentPane.add(btnEstado);
 	}
 
+	// Método que carga las incidencias desde la base de datos
 	private void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
 		for (String[] fila : miModelo.obtenerIncidenciasSesionUsuario()) {
@@ -189,7 +195,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		cargarIncidenciasDesdeBD();
+		cargarIncidenciasDesdeBD();// Se cargan las incidencias desde la base de datos a la tabla
 	}
 
 	@Override

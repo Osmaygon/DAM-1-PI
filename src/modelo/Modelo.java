@@ -206,6 +206,11 @@ public class Modelo {
 		return this.resultado;
 	}
 
+	/*
+	 * Metodo para recibir la información de la tabla incidencias de la base de //
+	 * datos y utilizarla para la vista sesion usuario, ya que se necesitan mostrar
+	 * todas las incidencias
+	 */
 	public List<String[]> obtenerIncidenciasSesionUsuario() {
 		List<String[]> IncidenciasSinSesion = new ArrayList<>();
 		String sql = "SELECT descripcion, fecha, me_gusta, estado FROM incidencias";
@@ -228,6 +233,11 @@ public class Modelo {
 		return IncidenciasSinSesion;
 	}
 
+	/*
+	 * Metodo para recibir la información de la tabla incidencias de la base de //
+	 * datos y utilizarla para la vista sin sesion, ya que solo se deben de mostrar
+	 * 10 incidencias
+	 */
 	public List<String[]> obtenerIncidenciasSinSesion() {
 		List<String[]> IncidenciasSinSesion = new ArrayList<>();
 		String sql = "SELECT descripcion, fecha, me_gusta, estado FROM incidencias LIMIT 10";
@@ -355,14 +365,14 @@ public class Modelo {
 
 		return MisIncidencias;
 	}
-	
+
 	public List<String[]> obtenerIncidenciasNotificaciones() {
 		List<String[]> Notificaciones = new ArrayList<>();
 		String sql = "SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA	 FROM NOTIFICAR WHERE USUARIO_CORREO = ?)";
 
 		try (var stmt = conexion.prepareStatement(sql)) {
 
-			stmt.setString(1, usrActual); 
+			stmt.setString(1, usrActual);
 			try (var rs = stmt.executeQuery()) {
 
 				while (rs.next()) {
@@ -381,7 +391,8 @@ public class Modelo {
 
 		return Notificaciones;
 	}
-	
+
+	// Metodo para recibir la información de la tabla ayuda de la base de datos
 	public List<String[]> obtenerAyuda() {
 		List<String[]> ObtenerAyuda = new ArrayList<>();
 		String sql = "SELECT pregunta, respuesta FROM ayuda";

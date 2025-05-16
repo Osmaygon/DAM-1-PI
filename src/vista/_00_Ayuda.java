@@ -99,6 +99,7 @@ public class _00_Ayuda extends JFrame implements Vista {
 		panel.setBounds(80, 80, 619, 424);
 		contentPane.add(panel);
 
+		// creamos una tabla con una sola columna llamada "Ayuda"
 		DefaultTableModel modeloTabla = new DefaultTableModel(new String[] { "Ayuda" }, 0);
 		tableAyuda = new JTable(modeloTabla) {
 			public javax.swing.table.TableCellRenderer getCellRenderer(int row, int column) {
@@ -106,11 +107,17 @@ public class _00_Ayuda extends JFrame implements Vista {
 					private final JTextArea textArea = new JTextArea();
 
 					{
-						textArea.setLineWrap(true);
-						textArea.setWrapStyleWord(true);
-						textArea.setOpaque(true);
+						textArea.setLineWrap(true);// Ajuste de línea para que el texto se divida automáticamente
+						textArea.setWrapStyleWord(true);// Se activa el ajuste por palabra
+						textArea.setOpaque(true);// Hace que el área de texto sea opaca (necesario para que se vea el
+													// fondo)
 					}
 
+					/*
+					 * Este bloque sirve para mostrar texto largo de una celda de
+					 * una tabla en JTable y hacer que la altura de la fila se ajuste
+					 * automáticamente para que todo el texto se vea completo.
+					 */
 					public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
 							boolean hasFocus, int row, int column) {
 
@@ -149,21 +156,25 @@ public class _00_Ayuda extends JFrame implements Vista {
 
 	}
 
+	/*
+	 * Metodo que recorre los datos devueltos por el método obtenerAyuda. Luego los
+	 * elementos del array se van agregando pregunta, fila y espacio
+	 */
 	private void cargarAyuda() {
 		DefaultTableModel modelo = (DefaultTableModel) tableAyuda.getModel();
-		modelo.setRowCount(0); // Limpia la tabla
+		modelo.setRowCount(0);
 
 		for (String[] fila : miModelo.obtenerAyuda()) {
 			modelo.addRow(new Object[] { "Pregunta: " + fila[0] });
 			modelo.addRow(new Object[] { "Respuesta: " + fila[1] });
-			modelo.addRow(new Object[] { "" }); // Espaciado visual
+			modelo.addRow(new Object[] { "" }); // Espacio visual
 		}
 	}
 
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		cargarAyuda();
+		cargarAyuda();// Se cargan las información de la tabla ayuda desde la base de datos
 	}
 
 	@Override
