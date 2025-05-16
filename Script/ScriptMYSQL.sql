@@ -135,7 +135,11 @@ INSERT INTO favoritos (incidencias_id_incidencia, usuario_correo) VALUES
 (2, 'user2@email.com'),
 (3, 'user3@email.com'),
 (4, 'user4@email.com'),
-(5, 'user5@email.com');
+(5, 'user5@email.com'),
+(7, 'gabi'),
+(12, 'gabi'),
+(1, 'gabi'),
+(4, 'gabi');
 
 -- Insertar datos en la tabla notificar
 INSERT INTO notificar (incidencias_id_incidencia, usuario_correo) VALUES

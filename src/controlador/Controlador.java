@@ -1,6 +1,8 @@
 //Author: Óscar Mayoral
 package controlador;
 
+import java.util.List;
+
 import javax.swing.JFrame;
 
 import modelo.Modelo;
@@ -66,6 +68,13 @@ public class Controlador {
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 
+	}
+
+	public void aplicarFiltroNotificaciones(String opcionCombo) {
+
+		String tipoTabla = opcionCombo.equals("Favoritos") ? "FAVORITOS" : "NOTIFICAR";
+		List<String[]> resultados = miModelo.obtenerIncidenciasNotificaciones(tipoTabla);
+		((_09_Notificaciones) misVistas[9]).actualizarIncidenciasNotificar(resultados);
 	}
 
 }
