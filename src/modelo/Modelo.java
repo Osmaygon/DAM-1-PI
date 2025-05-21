@@ -14,6 +14,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import javax.swing.JOptionPane;
+
 import configuracion.ConfiguracionBD;
 //import configuracion.ConfiguracionBD;
 import vista.Vista;
@@ -50,12 +52,15 @@ public class Modelo {
 			System.out.println("-> Conexión con MySQL establecida");
 			return true;
 		} catch (ClassNotFoundException e) {
+			JOptionPane.showMessageDialog(null, "Error: Driver JDBC no encontrado", "Error de Conexión", JOptionPane.ERROR_MESSAGE);
 			System.out.println("Driver JDBC No encontrado");
 			e.printStackTrace();
 		} catch (SQLException e) {
+			JOptionPane.showMessageDialog(null, "No se pudo conectar a la base de datos.\nRevise las credenciales o el estado del servidor.", "Error de Conexión", JOptionPane.ERROR_MESSAGE);
 			System.out.println("Error al conectarse a la BD");
 			e.printStackTrace();
 		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null, "Error general de conexión.", "Error", JOptionPane.ERROR_MESSAGE);
 			System.out.println("Error general de Conexión");
 			e.printStackTrace();
 		}
