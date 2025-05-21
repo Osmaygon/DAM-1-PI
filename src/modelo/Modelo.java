@@ -2,6 +2,7 @@
 package modelo;
 
 import java.security.MessageDigest;
+//import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -11,18 +12,21 @@ import java.sql.Statement;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
+import configuracion.ConfiguracionBD;
+//import configuracion.ConfiguracionBD;
 import vista.Vista;
 import vista._03_InicioSesion;
 
 public class Modelo {
 	private Vista[] misVistas;
-	private String user = "root";
-	private String pwd = "";
-	private String hostname = "localhost";
-	private String port = "";
-	private String database = "loginregistro";
-	private String url = "jdbc:mysql://" + hostname + ":" + port + "/" + database + "?useSSL=false";
+//	private String user = "root";
+//	private String pwd = "";
+//	private String hostname = "localhost";
+////	private String port = "";
+//	private String database = "loginregistro";
+//	private String url = "jdbc:mysql://" + hostname + ":" + port + "/" + database + "?useSSL=false";
 	private Connection conexion;
 
 	private String usrActual;
@@ -31,11 +35,20 @@ public class Modelo {
 
 	// intento la conexion con la base de datos
 	public Modelo() {
+	
+	}
+	
+	public boolean cargarBD() {
+		Map<String, String> config = ConfiguracionBD.leerConfiguracion();
+		String user = config.get("usr");
+		String pwd = config.get("pwd");
+		String url = config.get("url");
 
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			conexion = DriverManager.getConnection(url, user, pwd);
 			System.out.println("-> Conexión con MySQL establecida");
+			return true;
 		} catch (ClassNotFoundException e) {
 			System.out.println("Driver JDBC No encontrado");
 			e.printStackTrace();
@@ -46,7 +59,9 @@ public class Modelo {
 			System.out.println("Error general de Conexión");
 			e.printStackTrace();
 		}
+		return false;
 	}
+	
 
 	public String getUsrActual() {
 		return usrActual;

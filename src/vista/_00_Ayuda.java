@@ -174,7 +174,6 @@ public class _00_Ayuda extends JFrame implements Vista {
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		cargarAyuda();
 	}
 
 	@Override

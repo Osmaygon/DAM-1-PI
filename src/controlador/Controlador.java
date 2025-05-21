@@ -64,8 +64,18 @@ public class Controlador {
 	// devuelve a la vista
 
 	public void login(String usr, String pwd) {
-		String rol = miModelo.comprobarLogin(usr, pwd);
-		miVista.actualizar(rol);
+		miModelo.cargarBD();
+		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
+		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
+		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
+		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
+		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
+	    String rol = miModelo.comprobarLogin(usr, pwd);
+	    if (rol != null && !rol.isEmpty()) {
+	        miVista.actualizar(rol);
+	        actualizarTablas(); // o lo que hagas tras loguearte
+	    }
+	
 	}
 
 	/**
@@ -74,12 +84,7 @@ public class Controlador {
 	 * sesion en la vista
 	 */
 	public void actualizarTablas() {
-		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
-		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
-		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
-		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
-		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
-
+		
 	}
 
 	/**

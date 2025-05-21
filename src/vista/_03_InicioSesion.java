@@ -75,6 +75,18 @@ public class _03_InicioSesion extends JFrame implements Vista {
 				miControlador.cambiarVentana(3, 0, -1);
 			}
 		});
+		
+		JButton btnConfig = new JButton("");
+		btnConfig.setContentAreaFilled(false); // Quita el fondo
+		btnConfig.setBorderPainted(false);     // Quita el borde
+		btnConfig.setFocusPainted(false);      // Quita el efecto de foco (opcional)
+		btnConfig.setOpaque(false); 
+		btnConfig.setIcon(new ImageIcon(_03_InicioSesion.class.getResource("/img/botonConfig.png")));
+		btnConfig.setBounds(691, 488, 74, 67);
+		contentPane.add(btnConfig);
+		btnConfig.addActionListener(e -> new _15_VentanaConfiguracion(this));
+		
+		
 		btnAyuda.setBounds(634, 11, 142, 23);
 		contentPane.add(btnAyuda);
 
@@ -207,7 +219,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		lblOlvidoPwd.setBounds(159, 300, 207, 20);
 		panel.add(lblOlvidoPwd);
 
-		lblRegistro = new JLabel("¿Todavia no tienes cuenta?");
+		lblRegistro = new JLabel("¿Todavía no tienes cuenta?");
 		lblRegistro.addMouseListener(new MouseAdapter() {
 			// Esta parte es para que si el usuario pasa el raton por encima del texto
 			// cambie de color o si hace click que le dirija a otra ventana
