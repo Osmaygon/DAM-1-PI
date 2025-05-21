@@ -77,14 +77,18 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		});
 		
 		JButton btnConfig = new JButton("");
-		btnConfig.setContentAreaFilled(false); // Quita el fondo
-		btnConfig.setBorderPainted(false);     // Quita el borde
-		btnConfig.setFocusPainted(false);      // Quita el efecto de foco (opcional)
+		btnConfig.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(3, 15, -1);
+			}
+		});
+		btnConfig.setContentAreaFilled(false); 
+		btnConfig.setBorderPainted(false);     
+		btnConfig.setFocusPainted(false);      
 		btnConfig.setOpaque(false); 
 		btnConfig.setIcon(new ImageIcon(_03_InicioSesion.class.getResource("/img/botonConfig.png")));
 		btnConfig.setBounds(691, 488, 74, 67);
 		contentPane.add(btnConfig);
-		btnConfig.addActionListener(e -> new _15_VentanaConfiguracion(this));
 		
 		
 		btnAyuda.setBounds(634, 11, 142, 23);

@@ -18,13 +18,14 @@ import vista._11_IncidenciaIndividual;
 import vista._12_PPSesionAdmin;
 import vista._13_Estadisticas;
 import vista._14_PanelModificacion;
+import vista._15_VentanaConfiguracion;
 
 public class Main {
 
 	public static void main(String[] args) {
 
 		Modelo miModelo = new Modelo();
-		Vista[] misVistas = new Vista[15];
+		Vista[] misVistas = new Vista[16];
 		Controlador miControlador = new Controlador();
 
 		misVistas[0] = new _00_Ayuda();
@@ -42,6 +43,7 @@ public class Main {
 		misVistas[12] = new _12_PPSesionAdmin();
 		misVistas[13] = new _13_Estadisticas();
 		misVistas[14] = new _14_PanelModificacion();
+		misVistas[15] = new _15_VentanaConfiguracion();
 
 		miModelo.setVistas(misVistas);
 		miControlador.setVista(misVistas);
@@ -53,9 +55,9 @@ public class Main {
 			vista.setControlador(miControlador);
 		}
 // parseo mi vista para que no produzca un error
-		((_01_PPSinSesion) misVistas[1]).setVisible(true);
+//		((_01_PPSinSesion) misVistas[1]).setVisible(true);
 //		((_07_MisIncidencias) misVistas[7]).setVisible(true);
-//		((_03_InicioSesion) misVistas[3]).setVisible(true);
+		((_03_InicioSesion) misVistas[3]).setVisible(true);
 //		((_12_PPSesionAdmin) misVistas[12]).setVisible(true);
 //		((_00_Ayuda) misVistas[00]).setVisible(true);
 	}
