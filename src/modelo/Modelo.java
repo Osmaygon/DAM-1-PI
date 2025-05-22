@@ -56,7 +56,7 @@ public class Modelo {
 			System.out.println("Driver JDBC No encontrado");
 			e.printStackTrace();
 		} catch (SQLException e) {
-			JOptionPane.showMessageDialog(null, "No se pudo conectar a la base de datos.\nRevise las credenciales o el estado del servidor.", "Error de Conexión", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "No se pudo conectar a la base de datos.Revise las credenciales o el estado del servidor.", "Error de Conexión", JOptionPane.ERROR_MESSAGE);
 			System.out.println("Error al conectarse a la BD");
 			e.printStackTrace();
 		} catch (Exception e) {

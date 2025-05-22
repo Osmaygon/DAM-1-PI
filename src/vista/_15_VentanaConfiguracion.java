@@ -84,7 +84,6 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 		btnGuardar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				guardarConfiguracion();
-				miControlador.cambiarVentana(15, 3, -1);
 			}
 		});
 		contentPane.add(btnGuardar);
@@ -133,8 +132,8 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 		if (usr.isEmpty() || url.isEmpty()) {
 			JOptionPane.showMessageDialog(this, "El usuario y la URL no pueden estar vacíos.", "Error",
 					JOptionPane.ERROR_MESSAGE);
-			return;
-		}
+			
+		}else {
 
 		// Guardar configuración
 		ConfiguracionBD.guardarConfiguracion(usr, pwd, url);
@@ -142,8 +141,9 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 		// Mostrar mensaje de confirmación
 		JOptionPane.showMessageDialog(this, "Configuración guardada correctamente.", "Éxito",
 				JOptionPane.INFORMATION_MESSAGE);
+		miControlador.cambiarVentana(15, 3, -1);
 
-	}
+	}}
 
 	@Override
 	public void setModelo(Modelo miModelo) {
