@@ -83,7 +83,7 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 		btnGuardar.setBounds(30, 270, 150, 30);
 		btnGuardar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				guardarConfiguracion();
+				guardarConfiguracion(); //Se llama al metodo para guardar los datos
 			}
 		});
 		contentPane.add(btnGuardar);
@@ -96,7 +96,7 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 			}
 		});
 		contentPane.add(btnCancelar);
-		
+
 		lblTitulo = new JLabel("Configuración de la Base de Datos");
 		lblTitulo.setFont(new Font("Tahoma", Font.PLAIN, 17));
 		lblTitulo.setForeground(new Color(0, 0, 211));
@@ -114,6 +114,7 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 	 */
 	private void cargarConfiguracion() {
 		Map<String, String> config = ConfiguracionBD.leerConfiguracion();
+		//Se establecen loas valores de los diferentes campos
 		txtUsuario.setText(config.getOrDefault("usr", ""));
 		txtPassword.setText(config.getOrDefault("pwd", ""));
 		txtUrl.setText(config.getOrDefault("url", ""));
@@ -124,6 +125,7 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 	 * Muestra un mensaje de éxito o error según corresponda.
 	 */
 	private void guardarConfiguracion() {
+		//Se cogen los datos
 		String usr = txtUsuario.getText().trim();
 		String pwd = txtPassword.getText().trim();
 		String url = txtUrl.getText().trim();
@@ -132,18 +134,19 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 		if (usr.isEmpty() || url.isEmpty()) {
 			JOptionPane.showMessageDialog(this, "El usuario y la URL no pueden estar vacíos.", "Error",
 					JOptionPane.ERROR_MESSAGE);
-			
-		}else {
 
-		// Guardar configuración
-		ConfiguracionBD.guardarConfiguracion(usr, pwd, url);
+		} else {
 
-		// Mostrar mensaje de confirmación
-		JOptionPane.showMessageDialog(this, "Configuración guardada correctamente.", "Éxito",
-				JOptionPane.INFORMATION_MESSAGE);
-		miControlador.cambiarVentana(15, 3, -1);
+			// Guardar configuración
+			ConfiguracionBD.guardarConfiguracion(usr, pwd, url);
 
-	}}
+			// Mostrar mensaje de confirmación
+			JOptionPane.showMessageDialog(this, "Configuración guardada correctamente.", "Éxito",
+					JOptionPane.INFORMATION_MESSAGE);
+			miControlador.cambiarVentana(15, 3, -1);
+
+		}
+	}
 
 	@Override
 	public void setModelo(Modelo miModelo) {

@@ -37,9 +37,9 @@ public class Modelo {
 
 	// intento la conexion con la base de datos
 	public Modelo() {
-	
+
 	}
-	
+
 	public boolean cargarBD() {
 		Map<String, String> config = ConfiguracionBD.leerConfiguracion();
 		String user = config.get("usr");
@@ -52,11 +52,14 @@ public class Modelo {
 			System.out.println("-> Conexión con MySQL establecida");
 			return true;
 		} catch (ClassNotFoundException e) {
-			JOptionPane.showMessageDialog(null, "Error: Driver JDBC no encontrado", "Error de Conexión", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Error: Driver JDBC no encontrado", "Error de Conexión",
+					JOptionPane.ERROR_MESSAGE);
 			System.out.println("Driver JDBC No encontrado");
 			e.printStackTrace();
 		} catch (SQLException e) {
-			JOptionPane.showMessageDialog(null, "No se pudo conectar a la base de datos.Revise las credenciales o el estado del servidor.", "Error de Conexión", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null,
+					"No se pudo conectar a la base de datos.Revise las credenciales o el estado del servidor.",
+					"Error de Conexión", JOptionPane.ERROR_MESSAGE);
 			System.out.println("Error al conectarse a la BD");
 			e.printStackTrace();
 		} catch (Exception e) {
@@ -66,7 +69,6 @@ public class Modelo {
 		}
 		return false;
 	}
-	
 
 	public String getUsrActual() {
 		return usrActual;
