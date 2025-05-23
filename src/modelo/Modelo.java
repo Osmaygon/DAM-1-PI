@@ -19,7 +19,7 @@ import java.util.Map;
 
 import javax.swing.JOptionPane;
 
-import configuracion.ConfiguracionBD;
+
 //import configuracion.ConfiguracionBD;
 import vista.Vista;
 import vista._03_InicioSesion;
@@ -45,7 +45,7 @@ public class Modelo {
 	}
 
 	public boolean cargarBD() {
-		Map<String, String> config = ConfiguracionBD.leerConfiguracion();
+		Map<String, String> config = leerConfiguracion();
 		String user = config.get("usr");
 		String pwd = config.get("pwd");
 		String url = config.get("url");

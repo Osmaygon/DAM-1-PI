@@ -16,7 +16,6 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-import configuracion.ConfiguracionBD;
 import controlador.Controlador;
 import modelo.Modelo;
 
@@ -113,7 +112,7 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 	 * campos de texto.
 	 */
 	private void cargarConfiguracion() {
-		Map<String, String> config = ConfiguracionBD.leerConfiguracion();
+		Map<String, String> config = miModelo.leerConfiguracion();
 		//Se establecen loas valores de los diferentes campos
 		txtUsuario.setText(config.getOrDefault("usr", ""));
 		txtPassword.setText(config.getOrDefault("pwd", ""));
@@ -138,7 +137,7 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 		} else {
 
 			// Guardar configuración
-			ConfiguracionBD.guardarConfiguracion(usr, pwd, url);
+			miModelo.guardarConfiguracion(usr, pwd, url);
 
 			// Mostrar mensaje de confirmación
 			JOptionPane.showMessageDialog(this, "Configuración guardada correctamente.", "Éxito",
