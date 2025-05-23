@@ -70,12 +70,12 @@ public class Controlador {
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
-	    String rol = miModelo.comprobarLogin(usr, pwd);
-	    if (rol != null && !rol.isEmpty()) {
-	        miVista.actualizar(rol);
-	        actualizarTablas(); // o lo que hagas tras loguearte
-	    }
-	
+		String rol = miModelo.comprobarLogin(usr, pwd);
+		if (rol != null && !rol.isEmpty()) {
+			miVista.actualizar(rol);
+			actualizarTablas(); // o lo que hagas tras loguearte
+		}
+
 	}
 
 	/**
@@ -84,7 +84,7 @@ public class Controlador {
 	 * sesion en la vista
 	 */
 	public void actualizarTablas() {
-		
+
 	}
 
 	/**

@@ -1,22 +1,25 @@
 //Author: Víctor Fernández
 package modelo;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.security.MessageDigest;
 //import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import javax.swing.JOptionPane;
 
-import configuracion.ConfiguracionBD;
+
 //import configuracion.ConfiguracionBD;
 import vista.Vista;
 import vista._03_InicioSesion;
@@ -34,14 +37,15 @@ public class Modelo {
 	private String usrActual;
 	private String resultado;
 	private _03_InicioSesion miVista;
+	private static final String RUTA = "config.ini"; //Ruta del archivo 
 
 	// intento la conexion con la base de datos
 	public Modelo() {
-	
+
 	}
-	
+
 	public boolean cargarBD() {
-		Map<String, String> config = ConfiguracionBD.leerConfiguracion();
+		Map<String, String> config = leerConfiguracion();
 		String user = config.get("usr");
 		String pwd = config.get("pwd");
 		String url = config.get("url");
@@ -52,11 +56,14 @@ public class Modelo {
 			System.out.println("-> Conexión con MySQL establecida");
 			return true;
 		} catch (ClassNotFoundException e) {
-			JOptionPane.showMessageDialog(null, "Error: Driver JDBC no encontrado", "Error de Conexión", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Error: Driver JDBC no encontrado", "Error de Conexión",
+					JOptionPane.ERROR_MESSAGE);
 			System.out.println("Driver JDBC No encontrado");
 			e.printStackTrace();
 		} catch (SQLException e) {
-			JOptionPane.showMessageDialog(null, "No se pudo conectar a la base de datos.Revise las credenciales o el estado del servidor.", "Error de Conexión", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null,
+					"No se pudo conectar a la base de datos.Revise las credenciales o el estado del servidor.",
+					"Error de Conexión", JOptionPane.ERROR_MESSAGE);
 			System.out.println("Error al conectarse a la BD");
 			e.printStackTrace();
 		} catch (Exception e) {
@@ -66,7 +73,6 @@ public class Modelo {
 		}
 		return false;
 	}
-	
 
 	public String getUsrActual() {
 		return usrActual;
@@ -476,4 +482,55 @@ public class Modelo {
 		}
 		return ObtenerAyuda;
 	}
+	
+	//Esta es la parte que añadi Gabri
+	
+	public static Map<String, String> leerConfiguracion() {
+	    Map<String, String> config = new HashMap<>(); // Se crea un mapa para almacenar clave y valor de cada apartado
+
+	    /**
+	     * Se crea un FileReader que abre el archivo ubicado en la ruta de la variable
+	     * RUTA y se envuelve en un BufferedReader que permite leer bloques más grandes
+	     * en lugar de carácter por carácter.
+	     */
+	    try (BufferedReader br = new BufferedReader(new FileReader(RUTA))) {
+	        String linea;
+	        // Lee el archivo línea por línea hasta llegar al final
+	        while ((linea = br.readLine()) != null) {
+	            // Divide la línea en dos partes usando ":" como separador, máximo en 2 partes
+	            String[] partes = linea.split(":", 2);
+	            // Si la línea contiene al menos una clave y un valor separados por ":", entra
+	            if (partes.length == 2) {
+	                // Almacena la clave y el valor en el mapa, quitando espacios alrededor
+	                config.put(partes[0].trim(), partes[1].trim());
+	            }
+	        }
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
+
+	    return config;
+	}
+
+	/**
+	 * Guarda las credenciales de configuración de la base de datos en el archivo
+	 * config.ini. Sobrescribe el contenido existente del archivo.
+	 *
+	 * @param usr El nombre de usuario para la conexión a la base de datos.
+	 * @param pwd La contraseña para la conexión a la base de datos.
+	 * @param url La URL de conexión a la base de datos ("jdbc:mysql://localhost:3306/loginregistro")
+	 */
+	public static void guardarConfiguracion(String usr, String pwd, String url) {
+	    try (BufferedWriter bw = new BufferedWriter(new FileWriter(RUTA))) {
+	        // Se escriben el usuario, la contraseña y la URL en líneas separadas
+	        bw.write("usr : " + usr);
+	        bw.newLine();
+	        bw.write("pwd : " + pwd);
+	        bw.newLine();
+	        bw.write("url : " + url);
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
+	}
+
 }

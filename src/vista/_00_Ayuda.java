@@ -114,9 +114,9 @@ public class _00_Ayuda extends JFrame implements Vista {
 					}
 
 					/*
-					 * Este bloque sirve para mostrar texto largo de una celda de
-					 * una tabla en JTable y hacer que la altura de la fila se ajuste
-					 * automáticamente para que todo el texto se vea completo.
+					 * Este bloque sirve para mostrar texto largo de una celda de una tabla en
+					 * JTable y hacer que la altura de la fila se ajuste automáticamente para que
+					 * todo el texto se vea completo.
 					 */
 					public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
 							boolean hasFocus, int row, int column) {
