@@ -82,7 +82,7 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 		btnGuardar.setBounds(30, 270, 150, 30);
 		btnGuardar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				guardarConfiguracion(); //Se llama al metodo para guardar los datos
+				guardarConfiguracion(); // Se llama al metodo para guardar los datos
 			}
 		});
 		contentPane.add(btnGuardar);
@@ -113,7 +113,7 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 	 */
 	private void cargarConfiguracion() {
 		Map<String, String> config = miModelo.leerConfiguracion();
-		//Se establecen loas valores de los diferentes campos
+		// Se establecen loas valores de los diferentes campos
 		txtUsuario.setText(config.getOrDefault("usr", ""));
 		txtPassword.setText(config.getOrDefault("pwd", ""));
 		txtUrl.setText(config.getOrDefault("url", ""));
@@ -124,7 +124,7 @@ public class _15_VentanaConfiguracion extends JFrame implements Vista {
 	 * Muestra un mensaje de éxito o error según corresponda.
 	 */
 	private void guardarConfiguracion() {
-		//Se cogen los datos
+		// Se cogen los datos
 		String usr = txtUsuario.getText().trim();
 		String pwd = txtPassword.getText().trim();
 		String url = txtUrl.getText().trim();

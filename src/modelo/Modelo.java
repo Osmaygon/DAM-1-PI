@@ -7,7 +7,6 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.security.MessageDigest;
-//import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -19,26 +18,20 @@ import java.util.Map;
 
 import javax.swing.JOptionPane;
 
-//import configuracion.ConfiguracionBD;
 import vista.Vista;
 import vista._03_InicioSesion;
 
 public class Modelo {
 	private Vista[] misVistas;
-//	private String user = "root";
-//	private String pwd = "";
-//	private String hostname = "localhost";
-//	private String port = "";
-//	private String database = "loginregistro";
-//	private String url = "jdbc:mysql://" + hostname + ":" + port + "/" + database + "?useSSL=false";
 	private Connection conexion;
 
 	private String usrActual;
 	private String resultado;
 	private _03_InicioSesion miVista;
-	private static final String RUTA = "config.ini"; // Ruta del archivo
+	// Ruta del archivo
+	private static final String RUTA = "config.ini";
 
-// intento la conexion con la base de datos
+	// intento la conexion con la base de datos
 	public Modelo() {
 
 	}
@@ -79,14 +72,17 @@ public class Modelo {
 		return false;
 	}
 
+	/**
+	 * Se crea el mapa y abre el archivo ubicado en la ruta de la variable RUTA y se
+	 * envuelve en un BufferedReader que permite leer bloques más grandes en lugar
+	 * de carácter por carácter.
+	 * 
+	 * @return
+	 */
 	public static Map<String, String> leerConfiguracion() {
-		Map<String, String> config = new HashMap<>(); // Se crea un mapa para almacenar clave y valor de cada apartado
+		// Se crea un mapa para almacenar clave y valor de cada apartado
+		Map<String, String> config = new HashMap<>();
 
-		/**
-		 * Se crea un FileReader que abre el archivo ubicado en la ruta de la variable
-		 * RUTA y se envuelve en un BufferedReader que permite leer bloques más grandes
-		 * en lugar de carácter por carácter.
-		 */
 		try (BufferedReader br = new BufferedReader(new FileReader(RUTA))) {
 			String linea;
 			// Lee el archivo línea por línea hasta llegar al final
@@ -188,7 +184,6 @@ public class Modelo {
 				rol = rs.getString("ROL");
 
 				usrActual = USR;
-//				miVista.actualizar(rol);
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -257,7 +252,8 @@ public class Modelo {
 			checkStmt.setString(1, USR);
 			var rs = checkStmt.executeQuery();
 			if (rs.next()) {
-				return false; // ya existe ese usuario
+				// si existe ese usuario
+				return false;
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -269,8 +265,8 @@ public class Modelo {
 	/**
 	 * Metodo para hashear la contraseña
 	 * 
-	 * @param texto
-	 * @return
+	 * @param texto que se hashea
+	 * @return la contraseñahasheada y en hexadecimal
 	 */
 	public static String hashearPwd(String texto) {
 		try {
@@ -279,7 +275,8 @@ public class Modelo {
 
 			StringBuilder sb = new StringBuilder();
 			for (byte b : hashBytes) {
-				sb.append(String.format("%02x", b)); // convierte a hexadecimal
+				// convierte a hexadecimal
+				sb.append(String.format("%02x", b));
 			}
 			return sb.toString();
 		} catch (NoSuchAlgorithmException e) {
@@ -287,10 +284,12 @@ public class Modelo {
 		}
 	}
 
-	/*
+	/**
 	 * Metodo para recibir la información de la tabla incidencias de la base de //
 	 * datos y utilizarla para la vista sesion usuario, ya que se necesitan mostrar
 	 * todas las incidencias
+	 * 
+	 * @return
 	 */
 	public List<String[]> obtenerIncidenciasSesionUsuario() {
 		List<String[]> IncidenciasSinSesion = new ArrayList<>();
@@ -314,10 +313,12 @@ public class Modelo {
 		return IncidenciasSinSesion;
 	}
 
-	/*
+	/**
 	 * Metodo para recibir la información de la tabla incidencias de la base de //
 	 * datos y utilizarla para la vista sin sesion, ya que solo se deben de mostrar
 	 * 10 incidencias
+	 * 
+	 * @return
 	 */
 	public List<String[]> obtenerIncidenciasSinSesion() {
 		List<String[]> IncidenciasSinSesion = new ArrayList<>();

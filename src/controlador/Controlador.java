@@ -81,7 +81,6 @@ public class Controlador {
 
 	}
 
-
 	/**
 	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción
 	 * seleccionada por el usuario.

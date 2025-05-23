@@ -258,9 +258,13 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		panel.add(lblRespuesta);
 
 		pwdLogin.addFocusListener(new FocusAdapter() {
-			// Esta parte es para que aparezca un texto inicial en el recuadro de la
-			// sontraseña y cuando el usuario ponga el foco en el recuadro este texto
-			// desaparezca y no haya texto para que se peuda escribir
+			/**
+			 * es para que aparezca un texto inicial en el recuadro de la contraseña y
+			 * cuando el usuario ponga el foco en el recuadro este texto desaparezca y no
+			 * haya texto para que se peuda escribir
+			 * 
+			 * @param e
+			 */
 			@Override
 			public void focusGained(FocusEvent e) {
 				if (String.valueOf(pwdLogin.getPassword()).equals(textoInicialContraseña)) {
@@ -284,9 +288,12 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		contentPane.add(lblFoto);
 	}
 
+	/**
+	 * Este metodo sirve para que el boton de iniciar sesion no este activo hasta
+	 * que el usuario haya rellenado todos los campos
+	 */
 	private void updateInicioSesion() {
-		// Este metodo sirve para que el boton de iniciar sesion no este activo hasta
-		// que el usuario haya rellenado todos los campos
+
 		if (txtCorreo.getText().length() == 0 || pwdLogin.getPassword().length == 0
 				|| txtCorreo.getText().equals(textoInicialCorreo)
 				|| String.valueOf(pwdLogin.getPassword()).equals(textoInicialContraseña)) {
@@ -306,8 +313,12 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		return String.valueOf(pwdLogin.getPassword());
 	}
 
-	// Segun los resultados de la base de datos este metodo decide a que ventana
-	// dirigir al usuario y que si se alcanzan los 3 fallos se cierre la aplicacion
+	/**
+	 * Segun los resultados de la base de datos este metodo decide a que ventana
+	 * dirigir al usuario y que si se alcanzan los 3 fallos se cierre la aplicacion
+	 * 
+	 * @param ROL
+	 */
 	public void actualizar(String ROL) {
 
 		if (!ROL.isEmpty()) {

@@ -105,12 +105,10 @@ public class _00_Ayuda extends JFrame implements Vista {
 			public javax.swing.table.TableCellRenderer getCellRenderer(int row, int column) {
 				return new javax.swing.table.DefaultTableCellRenderer() {
 					private final JTextArea textArea = new JTextArea();
-
 					{
-						textArea.setLineWrap(true);// Ajuste de línea para que el texto se divida automáticamente
-						textArea.setWrapStyleWord(true);// Se activa el ajuste por palabra
-						textArea.setOpaque(true);// Hace que el área de texto sea opaca (necesario para que se vea el
-													// fondo)
+						textArea.setLineWrap(true);
+						textArea.setWrapStyleWord(true);
+						textArea.setOpaque(true);
 					}
 
 					/*
@@ -167,7 +165,7 @@ public class _00_Ayuda extends JFrame implements Vista {
 		for (String[] fila : miModelo.obtenerAyuda()) {
 			modelo.addRow(new Object[] { "Pregunta: " + fila[0] });
 			modelo.addRow(new Object[] { "Respuesta: " + fila[1] });
-			modelo.addRow(new Object[] { "" }); // Espacio visual
+			modelo.addRow(new Object[] { "" });
 		}
 	}
 
