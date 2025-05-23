@@ -14,8 +14,9 @@ public class ConfiguracionBD {
 	private static final String RUTA = "config.ini";
 
 	public static Map<String, String> leerConfiguracion() {
-		Map<String, String> config = new HashMap<>();// Se crea un mapa para almacenar la clave y el valor de cada
-														// apartado
+		// Se crea un mapa para almacenar la clave y el valor de cada apartado
+		Map<String, String> config = new HashMap<>();
+
 		/**
 		 * Se crea un fileReader que abre el archivo que esta en la ruta de la variable
 		 * RUTA y se envuelve en un bufferReader que lee bloques mas grandes en vez de
