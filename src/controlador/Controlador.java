@@ -73,19 +73,10 @@ public class Controlador {
 		String rol = miModelo.comprobarLogin(usr, pwd);
 		if (rol != null && !rol.isEmpty()) {
 			miVista.actualizar(rol);
-			actualizarTablas(); // o lo que hagas tras loguearte
 		}
 
 	}
 
-	/**
-	 * Metodo para actializar las vistas de las tablas cuando el usuario pulse el
-	 * boton de iniciar sesion, luego este metodo se aplica al boton de iniciar
-	 * sesion en la vista
-	 */
-	public void actualizarTablas() {
-
-	}
 
 	/**
 	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción

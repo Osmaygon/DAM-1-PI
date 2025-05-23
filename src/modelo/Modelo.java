@@ -19,7 +19,6 @@ import java.util.Map;
 
 import javax.swing.JOptionPane;
 
-
 //import configuracion.ConfiguracionBD;
 import vista.Vista;
 import vista._03_InicioSesion;
@@ -37,13 +36,19 @@ public class Modelo {
 	private String usrActual;
 	private String resultado;
 	private _03_InicioSesion miVista;
-	private static final String RUTA = "config.ini"; //Ruta del archivo 
+	private static final String RUTA = "config.ini"; // Ruta del archivo
 
 	// intento la conexion con la base de datos
 	public Modelo() {
 
 	}
 
+	/**
+	 * lee el .ini coge los datos internos y mediante ellos se introducen en la
+	 * aplicacion automaticamente
+	 * 
+	 * @return
+	 */
 	public boolean cargarBD() {
 		Map<String, String> config = leerConfiguracion();
 		String user = config.get("usr");
@@ -72,6 +77,55 @@ public class Modelo {
 			e.printStackTrace();
 		}
 		return false;
+	}
+
+	public static Map<String, String> leerConfiguracion() {
+		Map<String, String> config = new HashMap<>(); // Se crea un mapa para almacenar clave y valor de cada apartado
+
+		/**
+		 * Se crea un FileReader que abre el archivo ubicado en la ruta de la variable
+		 * RUTA y se envuelve en un BufferedReader que permite leer bloques más grandes
+		 * en lugar de carácter por carácter.
+		 */
+		try (BufferedReader br = new BufferedReader(new FileReader(RUTA))) {
+			String linea;
+			// Lee el archivo línea por línea hasta llegar al final
+			while ((linea = br.readLine()) != null) {
+				// Divide la línea en dos partes usando ":" como separador, máximo en 2 partes
+				String[] partes = linea.split(":", 2);
+				// Si la línea contiene al menos una clave y un valor separados por ":", entra
+				if (partes.length == 2) {
+					// Almacena la clave y el valor en el mapa, quitando espacios alrededor
+					config.put(partes[0].trim(), partes[1].trim());
+				}
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+		return config;
+	}
+
+	/**
+	 * Guarda las credenciales de configuración de la base de datos en el archivo
+	 * config.ini. Sobrescribe el contenido existente del archivo.
+	 *
+	 * @param usr El nombre de usuario para la conexión a la base de datos.
+	 * @param pwd La contraseña para la conexión a la base de datos.
+	 * @param url La URL de conexión a la base de datos
+	 *            ("jdbc:mysql://localhost:3306/loginregistro")
+	 */
+	public static void guardarConfiguracion(String usr, String pwd, String url) {
+		try (BufferedWriter bw = new BufferedWriter(new FileWriter(RUTA))) {
+			// Se escriben el usuario, la contraseña y la URL en líneas separadas
+			bw.write("usr : " + usr);
+			bw.newLine();
+			bw.write("pwd : " + pwd);
+			bw.newLine();
+			bw.write("url : " + url);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
 
 	public String getUsrActual() {
@@ -481,56 +535,6 @@ public class Modelo {
 			e.printStackTrace();
 		}
 		return ObtenerAyuda;
-	}
-	
-	//Esta es la parte que añadi Gabri
-	
-	public static Map<String, String> leerConfiguracion() {
-	    Map<String, String> config = new HashMap<>(); // Se crea un mapa para almacenar clave y valor de cada apartado
-
-	    /**
-	     * Se crea un FileReader que abre el archivo ubicado en la ruta de la variable
-	     * RUTA y se envuelve en un BufferedReader que permite leer bloques más grandes
-	     * en lugar de carácter por carácter.
-	     */
-	    try (BufferedReader br = new BufferedReader(new FileReader(RUTA))) {
-	        String linea;
-	        // Lee el archivo línea por línea hasta llegar al final
-	        while ((linea = br.readLine()) != null) {
-	            // Divide la línea en dos partes usando ":" como separador, máximo en 2 partes
-	            String[] partes = linea.split(":", 2);
-	            // Si la línea contiene al menos una clave y un valor separados por ":", entra
-	            if (partes.length == 2) {
-	                // Almacena la clave y el valor en el mapa, quitando espacios alrededor
-	                config.put(partes[0].trim(), partes[1].trim());
-	            }
-	        }
-	    } catch (IOException e) {
-	        e.printStackTrace();
-	    }
-
-	    return config;
-	}
-
-	/**
-	 * Guarda las credenciales de configuración de la base de datos en el archivo
-	 * config.ini. Sobrescribe el contenido existente del archivo.
-	 *
-	 * @param usr El nombre de usuario para la conexión a la base de datos.
-	 * @param pwd La contraseña para la conexión a la base de datos.
-	 * @param url La URL de conexión a la base de datos ("jdbc:mysql://localhost:3306/loginregistro")
-	 */
-	public static void guardarConfiguracion(String usr, String pwd, String url) {
-	    try (BufferedWriter bw = new BufferedWriter(new FileWriter(RUTA))) {
-	        // Se escriben el usuario, la contraseña y la URL en líneas separadas
-	        bw.write("usr : " + usr);
-	        bw.newLine();
-	        bw.write("pwd : " + pwd);
-	        bw.newLine();
-	        bw.write("url : " + url);
-	    } catch (IOException e) {
-	        e.printStackTrace();
-	    }
 	}
 
 }
