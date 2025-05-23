@@ -39,9 +39,9 @@ public class Controlador {
 	 * si es admin si es admin tendra que usar el tercer parametro para viajar a esa
 	 * ventana
 	 * 
-	 * @param desde
-	 * @param hasta
-	 * @param adm
+	 * @param desde Es la ventana de donde viene el usuario
+	 * @param hasta Es la ventana a la que se dirige un usuario
+	 * @param adm   Es la ventana optativa a la que se dirige un administrador
 	 */
 
 	public void cambiarVentana(int desde, int hasta, int adm) {
@@ -59,10 +59,14 @@ public class Controlador {
 		}
 	}
 
-	// Metodo que sirve de intermediario entre la vista y el modelo, recoge los
-	// datos de entrada, pasa los datos al modelo para que los verifique y se los
-	// devuelve a la vista
-
+	/**
+	 * Metodo que sirve de intermediario entre la vista y el modelo, recoge los
+	 * datos de entrada, pasa los datos al modelo para que los verifique y se los
+	 * devuelve a la vista
+	 *
+	 * @param usr
+	 * @param pwd
+	 */
 	public void login(String usr, String pwd) {
 		miModelo.cargarBD();
 		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
@@ -70,12 +74,12 @@ public class Controlador {
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
-	    String rol = miModelo.comprobarLogin(usr, pwd);
-	    if (rol != null && !rol.isEmpty()) {
-	        miVista.actualizar(rol);
-	        actualizarTablas(); // o lo que hagas tras loguearte
-	    }
-	
+		String rol = miModelo.comprobarLogin(usr, pwd);
+		if (rol != null && !rol.isEmpty()) {
+			miVista.actualizar(rol);
+			actualizarTablas(); // o lo que hagas tras loguearte
+		}
+
 	}
 
 	/**
@@ -84,7 +88,7 @@ public class Controlador {
 	 * sesion en la vista
 	 */
 	public void actualizarTablas() {
-		
+
 	}
 
 	/**

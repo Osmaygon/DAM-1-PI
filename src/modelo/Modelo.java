@@ -26,7 +26,7 @@ public class Modelo {
 //	private String user = "root";
 //	private String pwd = "";
 //	private String hostname = "localhost";
-////	private String port = "";
+//	private String port = "";
 //	private String database = "loginregistro";
 //	private String url = "jdbc:mysql://" + hostname + ":" + port + "/" + database + "?useSSL=false";
 	private Connection conexion;
@@ -35,11 +35,11 @@ public class Modelo {
 	private String resultado;
 	private _03_InicioSesion miVista;
 
-	// intento la conexion con la base de datos
+// intento la conexion con la base de datos
 	public Modelo() {
-	
+
 	}
-	
+
 	public boolean cargarBD() {
 		Map<String, String> config = ConfiguracionBD.leerConfiguracion();
 		String user = config.get("usr");
@@ -52,11 +52,14 @@ public class Modelo {
 			System.out.println("-> Conexión con MySQL establecida");
 			return true;
 		} catch (ClassNotFoundException e) {
-			JOptionPane.showMessageDialog(null, "Error: Driver JDBC no encontrado", "Error de Conexión", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Error: Driver JDBC no encontrado", "Error de Conexión",
+					JOptionPane.ERROR_MESSAGE);
 			System.out.println("Driver JDBC No encontrado");
 			e.printStackTrace();
 		} catch (SQLException e) {
-			JOptionPane.showMessageDialog(null, "No se pudo conectar a la base de datos.Revise las credenciales o el estado del servidor.", "Error de Conexión", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null,
+					"No se pudo conectar a la base de datos.Revise las credenciales o el estado del servidor.",
+					"Error de Conexión", JOptionPane.ERROR_MESSAGE);
 			System.out.println("Error al conectarse a la BD");
 			e.printStackTrace();
 		} catch (Exception e) {
@@ -66,7 +69,6 @@ public class Modelo {
 		}
 		return false;
 	}
-	
 
 	public String getUsrActual() {
 		return usrActual;
@@ -84,6 +86,11 @@ public class Modelo {
 		this.miVista = vistaInicioSesion;
 	}
 
+	/**
+	 * Metodo para recoger el rol de un usuario
+	 * 
+	 * @return devuelve el rol que recoge de el usuario actual
+	 */
 	public String getRol() {
 		String rol = "";
 		String sql = "SELECT ROL FROM USERS WHERE USR = ?";
@@ -105,8 +112,8 @@ public class Modelo {
 	 * DB si son existentes y cual es su rol es ese caso si no existe mandara al
 	 * metodo actualiar sin enviar nungun rol seleccionado
 	 * 
-	 * @param USR
-	 * @param PWD
+	 * @param USR usuario escrito en el formulario
+	 * @param PWD contraseña escrita en el formuario
 	 */
 
 	public String comprobarLogin(String USR, String PWD) {
@@ -133,8 +140,8 @@ public class Modelo {
 	}
 
 	/**
-	 * metodo que se cejecuta al apretar el boton de registrarse y despues de
-	 * haberse comprobado anteriormente si el usuario no existe
+	 * metodo que se ejecuta al apretar el boton de registrarse y despues de haberse
+	 * comprobado anteriormente si el usuario no existe
 	 * 
 	 * @param USR
 	 * @param PWD
@@ -457,7 +464,11 @@ public class Modelo {
 		return Notificaciones;
 	}
 
-	// Metodo para recibir la información de la tabla ayuda de la base de datos
+	/**
+	 * Metodo para recibir la información de la tabla ayuda de la base de datos
+	 * 
+	 * @return
+	 */
 	public List<String[]> obtenerAyuda() {
 		List<String[]> ObtenerAyuda = new ArrayList<>();
 		String sql = "SELECT pregunta, respuesta FROM ayuda";
