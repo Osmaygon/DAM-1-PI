@@ -33,7 +33,7 @@ public class Modelo {
 
 	// intento la conexion con la base de datos
 	public Modelo() {
-
+		cargarBD();
 	}
 
 	/**
@@ -545,6 +545,26 @@ public class Modelo {
 			e.printStackTrace();
 		}
 		return ObtenerAyuda;
+	}
+
+	public String[] getPreguntasSeguridad(String usr) {
+		String[] preguntas = new String[2];
+		String sql = "SELECT TEXTO_SEGURIDAD FROM PREGUNTAS_SEGURIDAD WHERE ID_PREGUNTA IN (SELECT PREGUNTAS_SEGURIDAD_ID_PREGUNTA FROM RELLENAR WHERE USUARIO_CORREO = ?)";
+
+		try (var stmt = conexion.prepareStatement(sql)) {
+
+			stmt.setString(1, usr);
+			try (var rs = stmt.executeQuery()) {
+				int i = 0;
+	            while (rs.next() && i < 2) {
+	                preguntas[i++] = rs.getString("TEXTO_SEGURIDAD");
+	            }
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return preguntas;
 	}
 
 }

@@ -26,19 +26,20 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 	private JPanel contentPane;
 	private JButton btnInicio;
 	private JPanel panel;
-	private JTextField txtContraseña;
+	private JTextField txtCorreo;
 	private JLabel lblCorreoElectronico;
 	private JLabel lblPreguntasSeguridad;
 	private JTextField txtRespuesta1;
-	private JLabel lblPregunta;
+	private JLabel lblPregunta_1;
 	private JButton btnAyuda;
 	private JButton btnComprobar;
 	private JLabel lblPregunta_2;
 	private JButton btnConfirmar;
-	private JLabel lblPregunta_2_1;
-	private JLabel lblRespuesta1;
+	private JLabel lblRespuesta_2;
+	private JLabel lblRespuesta_1;
 	private JTextField txtRespuesta2;
 	private JLabel lblFoto;
+	private JLabel lblErrorCorreo;
 
 	public _04_PreguntasSeguridad() {
 		setTitle("PreguntasSeguridad");
@@ -70,12 +71,12 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		contentPane.add(panel);
 		panel.setLayout(null);
 
-		txtContraseña = new JTextField();
-		txtContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		txtContraseña.setText("\r\n");
-		txtContraseña.setBounds(157, 31, 419, 20);
-		panel.add(txtContraseña);
-		txtContraseña.setColumns(10);
+		txtCorreo = new JTextField();
+		txtCorreo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		txtCorreo.setText("\r\n");
+		txtCorreo.setBounds(157, 31, 419, 20);
+		panel.add(txtCorreo);
+		txtCorreo.setColumns(10);
 
 		lblCorreoElectronico = new JLabel("Correo electrónico:");
 		lblCorreoElectronico.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -89,11 +90,11 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		txtRespuesta1.setBounds(125, 126, 451, 20);
 		panel.add(txtRespuesta1);
 
-		lblPregunta = new JLabel("Pregunta 1: ¿Cual es el nombre de tu perro?");
-		lblPregunta.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblPregunta.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblPregunta.setBounds(35, 95, 541, 20);
-		panel.add(lblPregunta);
+		lblPregunta_1 = new JLabel("Pregunta 1: ");
+		lblPregunta_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPregunta_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPregunta_1.setBounds(35, 95, 541, 20);
+		panel.add(lblPregunta_1);
 
 		btnConfirmar = new JButton("Confirmar");
 		btnConfirmar.setBackground(new Color(255, 128, 128));
@@ -102,6 +103,15 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		btnConfirmar.setForeground(new Color(0, 0, 0));
 		btnConfirmar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				if (txtCorreo.getText().isEmpty()) {
+					lblErrorCorreo.setText("Error: Falta correo electrónico");
+				} else {
+					lblErrorCorreo.setText("");
+					String [] preguntas = new String[2]; 
+					preguntas = miControlador.getPreguntasSeguridad(txtCorreo.getText());
+					lblPregunta_1.setText("Pregunta 1: " + preguntas[0]); 
+					lblPregunta_2.setText("Pregunta 2: " + preguntas[1]); 
+				}
 			}
 		});
 		btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -132,20 +142,20 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		btnComprobar.setBounds(456, 229, 120, 20);
 		panel.add(btnComprobar);
 
-		lblPregunta_2 = new JLabel("Pregunta 2: ¿Cual es el nombre de tu abuela por parte de madre?");
+		lblPregunta_2 = new JLabel("Pregunta 2: ");
 		lblPregunta_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblPregunta_2.setBounds(35, 157, 541, 20);
 		panel.add(lblPregunta_2);
 
-		lblRespuesta1 = new JLabel("Respuesta 1:");
-		lblRespuesta1.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblRespuesta1.setBounds(35, 126, 120, 20);
-		panel.add(lblRespuesta1);
+		lblRespuesta_1 = new JLabel("Respuesta 1:");
+		lblRespuesta_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblRespuesta_1.setBounds(35, 126, 120, 20);
+		panel.add(lblRespuesta_1);
 
-		lblPregunta_2_1 = new JLabel("Respuesta 2:");
-		lblPregunta_2_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblPregunta_2_1.setBounds(35, 188, 120, 20);
-		panel.add(lblPregunta_2_1);
+		lblRespuesta_2 = new JLabel("Respuesta 2:");
+		lblRespuesta_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblRespuesta_2.setBounds(35, 188, 120, 20);
+		panel.add(lblRespuesta_2);
 
 		txtRespuesta2 = new JTextField();
 		txtRespuesta2.setText("\r\n");
@@ -153,6 +163,12 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		txtRespuesta2.setColumns(10);
 		txtRespuesta2.setBounds(125, 188, 451, 20);
 		panel.add(txtRespuesta2);
+		
+		lblErrorCorreo = new JLabel("");
+		lblErrorCorreo.setForeground(new Color(255, 0, 0));
+		lblErrorCorreo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblErrorCorreo.setBounds(35, 62, 411, 23);
+		panel.add(lblErrorCorreo);
 
 		lblFoto = new JLabel("");
 		lblFoto.setIcon(new ImageIcon(_04_PreguntasSeguridad.class.getResource("/img/CampusUE.jpg")));
