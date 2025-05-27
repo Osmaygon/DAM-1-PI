@@ -1,6 +1,7 @@
 //@Autor: Gabriel Rus
 package vista;
 
+import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -13,7 +14,9 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JSeparator;
 import javax.swing.JTable;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
@@ -43,6 +46,10 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	private JComboBox comboEstado;
 	private JComboBox comboEdificio;
 	private JButton btnInicio;
+	private JSeparator separator;
+	private JSeparator separator_1;
+	private JSeparator separator_2;
+	private JLabel lblNombreUsuario;
 
 	public _06_PPSesionUsuario() {
 		setTitle("PaginaPrincipalSesionUsuario");
@@ -54,40 +61,44 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
-		btnInicio = new JButton("Inicio");
+		btnInicio = new JButton("");
+		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
 		btnInicio.setEnabled(false);
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnInicio.setBounds(10, 23, 120, 23);
+		btnInicio.setBounds(10, 19, 69, 21);
 		contentPane.add(btnInicio);
 
-		JButton btnMisIncidencias = new JButton("Mis Incidencias");
+		JButton btnMisIncidencias = new JButton("");
+		btnMisIncidencias.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/MisIncidencia.png")));
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(6, 7, -1);
 			}
 		});
-		btnMisIncidencias.setBounds(140, 23, 120, 23);
+		btnMisIncidencias.setBounds(99, 19, 153, 21);
 		contentPane.add(btnMisIncidencias);
 
-		JButton btnReportarIncidencia = new JButton("Reportar");
+		JButton btnReportarIncidencia = new JButton("");
+		btnReportarIncidencia.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(6, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(270, 23, 120, 23);
+		btnReportarIncidencia.setBounds(262, 19, 119, 21);
 		contentPane.add(btnReportarIncidencia);
 
-		JButton btnNotificaciones = new JButton("Notificaciones");
+		JButton btnNotificaciones = new JButton("");
+		btnNotificaciones.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(6, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(400, 23, 120, 23);
+		btnNotificaciones.setBounds(391, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
 
 		JButton btnImagen = new JButton("Imagen");
@@ -96,15 +107,15 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(6, 10, -1);
 			}
 		});
-		btnImagen.setBounds(707, 4, 69, 60);
+		btnImagen.setBounds(707, 0, 69, 60);
 		contentPane.add(btnImagen);
 
-		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(599, 25, 104, 18);
-		contentPane.add(lblNewLabel);
+		lblNombreUsuario = new JLabel(miModelo.getUsrActual());
+		lblNombreUsuario.setBounds(601, 22, 104, 18);
+		contentPane.add(lblNombreUsuario);
 
 		scrollPane = new JScrollPane();
-		scrollPane.setBounds(24, 122, 650, 441);
+		scrollPane.setBounds(0, 134, 650, 427);
 		contentPane.add(scrollPane);
 
 		/*
@@ -120,7 +131,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboCampus = new JComboBox();
 		comboCampus.setModel(new DefaultComboBoxModel(new String[] { "Campus" }));
 		comboCampus.setToolTipText("Campus");
-		comboCampus.setBounds(165, 60, 87, 21);
+		comboCampus.setBounds(140, 70, 87, 21);
 		contentPane.add(comboCampus);
 		comboCampus.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
 		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
@@ -147,7 +158,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboEdificio = new JComboBox();
 		comboEdificio.setModel(new DefaultComboBoxModel(new String[] { "Edificio" }));
 		comboEdificio.setToolTipText("Campus");
-		comboEdificio.setBounds(165, 91, 87, 21);
+		comboEdificio.setBounds(140, 102, 87, 21);
 		contentPane.add(comboEdificio);
 		comboEdificio.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
 		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
@@ -173,56 +184,69 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboPiso = new JComboBox();
 		comboPiso.setModel(new DefaultComboBoxModel(new String[] { "Piso" }));
 		comboPiso.setToolTipText("Campus");
-		comboPiso.setBounds(262, 60, 87, 21);
+		comboPiso.setBounds(270, 70, 87, 21);
 		contentPane.add(comboPiso);
 
 		comboAula = new JComboBox();
 		comboAula.setModel(new DefaultComboBoxModel(new String[] { "Aula" }));
 		comboAula.setToolTipText("Campus");
-		comboAula.setBounds(262, 91, 87, 21);
+		comboAula.setBounds(270, 102, 87, 21);
 		contentPane.add(comboAula);
 
 		comboFecha = new JComboBox();
 		comboFecha.setModel(new DefaultComboBoxModel(new String[] { "Fecha" }));
 		comboFecha.setToolTipText("Campus");
-		comboFecha.setBounds(359, 60, 87, 21);
+		comboFecha.setBounds(400, 70, 87, 21);
 		contentPane.add(comboFecha);
 
 		comboEstado = new JComboBox();
 		comboEstado.setModel(new DefaultComboBoxModel(new String[] { "Estado" }));
 		comboEstado.setToolTipText("Campus");
-		comboEstado.setBounds(359, 91, 87, 21);
+		comboEstado.setBounds(400, 102, 87, 21);
 		contentPane.add(comboEstado);
 
 		btnAplicar = new JButton("Aplicar");
-		btnAplicar.setBounds(456, 91, 85, 21);
+		btnAplicar.setBounds(518, 76, 104, 41);
 		contentPane.add(btnAplicar);
 
 		lblFiltros = new JLabel("Filtros");
 		lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
-		lblFiltros.setBounds(43, 56, 106, 48);
+		lblFiltros.setBounds(10, 70, 106, 48);
 		contentPane.add(lblFiltros);
-
+		
+		separator = new JSeparator();
+		separator.setBounds(0, 62, 784, 2);
+		contentPane.add(separator);
+		
+		separator_1 = new JSeparator();
+		separator_1.setOrientation(SwingConstants.VERTICAL);
+		separator_1.setBounds(649, 62, 10, 499);
+		contentPane.add(separator_1);
+		
+		JPanel panel = new JPanel();
+		panel.setBounds(649, 61, 135, 500);
+		contentPane.add(panel);
+		panel.setLayout(null);
 		btnLike = new JButton("");
-		btnLike.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/like.png")));
-		btnLike.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
-		btnLike.setBounds(684, 124, 44, 39);
-		contentPane.add(btnLike);
+		btnLike.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Like.png")));
+		btnLike.setBounds(32, 115, 65, 60);
+		panel.add(btnLike);
+		btnLike.setBackground(new Color(240, 240, 240));
 
-		btnFav = new JButton("Favoritos");
-		btnFav.setBounds(684, 173, 85, 21);
-		contentPane.add(btnFav);
+		btnFav = new JButton("");
+		btnFav.setBounds(32, 205, 65, 60);
+		panel.add(btnFav);
+		btnFav.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Favorito.png")));
 
-		btnNotificar = new JButton("Notificar");
-		btnNotificar.setBounds(684, 204, 85, 21);
-		contentPane.add(btnNotificar);
+		btnNotificar = new JButton("");
+		btnNotificar.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificar.png")));
+		btnNotificar.setBounds(32, 295, 65, 60);
+		panel.add(btnNotificar);
 
-		btnEstado = new JButton("Estado");
-		btnEstado.setBounds(684, 237, 85, 21);
-		contentPane.add(btnEstado);
+		btnEstado = new JButton("");
+		btnEstado.setBounds(32, 386, 65, 60);
+		panel.add(btnEstado);
+		btnEstado.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Estado.png")));
 	}
 
 	// Método que carga las incidencias desde la base de datos
