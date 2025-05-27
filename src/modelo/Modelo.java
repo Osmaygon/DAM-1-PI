@@ -10,7 +10,9 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -33,7 +35,7 @@ public class Modelo {
 
 	// intento la conexion con la base de datos
 	public Modelo() {
-
+		cargarBD();
 	}
 
 	/**
@@ -546,5 +548,121 @@ public class Modelo {
 		}
 		return ObtenerAyuda;
 	}
+	
+	public String[] obtenerCampus() {
+	    List<String> listaCampus = new ArrayList<>();
+
+	    String sql = "SELECT DISTINCT campus FROM incidencias";
+
+	    try (var stmt = conexion.prepareStatement(sql);
+	         var rs = stmt.executeQuery()) {
+
+	        while (rs.next()) {
+	            listaCampus.add(rs.getString("campus"));
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return listaCampus.toArray(new String[0]);
+	}
+	
+	public String[] obtenerEdificio() {
+	    List<String> listaEdificio = new ArrayList<>();
+
+	    String sql = "SELECT DISTINCT edificio FROM incidencias";
+
+	    try (var stmt = conexion.prepareStatement(sql);
+	         var rs = stmt.executeQuery()) {
+
+	        while (rs.next()) {
+	            listaEdificio.add(rs.getString("Edificio"));
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return listaEdificio.toArray(new String[0]);
+	}
+	
+	public String[] obtenerPiso() {
+	    List<String> listaPiso = new ArrayList<>();
+
+	    String sql = "SELECT DISTINCT piso FROM incidencias";
+
+	    try (var stmt = conexion.prepareStatement(sql);
+	         var rs = stmt.executeQuery()) {
+
+	        while (rs.next()) {
+	            listaPiso.add(rs.getString("Piso"));
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return listaPiso.toArray(new String[0]);
+	}
+	
+	public String[] obtenerAula() {
+	    List<String> listaAula = new ArrayList<>();
+
+	    String sql = "SELECT DISTINCT aula FROM incidencias";
+
+	    try (var stmt = conexion.prepareStatement(sql);
+	         var rs = stmt.executeQuery()) {
+
+	        while (rs.next()) {
+	            listaAula.add(rs.getString("Aula"));
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return listaAula.toArray(new String[0]);
+	}
+	
+	
+	public String[] obtenerFecha() {
+	    List<String> listaFecha = new ArrayList<>();
+
+	    String sql = "SELECT DISTINCT fecha FROM incidencias";
+
+	    try (var stmt = conexion.prepareStatement(sql);
+	         var rs = stmt.executeQuery()) {
+
+	        while (rs.next()) {
+	            listaFecha.add(rs.getString("Fecha"));
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return listaFecha.toArray(new String[0]);
+	}
+	
+	public String[] obtenerEstado() {
+	    List<String> listaEstado = new ArrayList<>();
+
+	    String sql = "SELECT DISTINCT estado FROM incidencias";
+
+	    try (var stmt = conexion.prepareStatement(sql);
+	         var rs = stmt.executeQuery()) {
+
+	        while (rs.next()) {
+	            listaEstado.add(rs.getString("Estado"));
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return listaEstado.toArray(new String[0]);
+	}
+
 
 }

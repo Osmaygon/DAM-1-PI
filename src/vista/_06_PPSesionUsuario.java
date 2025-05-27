@@ -122,12 +122,53 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboCampus.setToolTipText("Campus");
 		comboCampus.setBounds(165, 60, 87, 21);
 		contentPane.add(comboCampus);
+		comboCampus.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
+		        cargarCampus();
+		    }
+		    
+		    private void cargarCampus() {
+			    comboCampus.removeAllItems();
+			    comboCampus.addItem("Campus");
+
+			    String[] campusArray = miModelo.obtenerCampus(); 
+
+			    for (String campus : campusArray) {
+			        comboCampus.addItem(campus);
+			    }
+			}
+
+		    public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
+
+		    public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
+		});
+
 
 		comboEdificio = new JComboBox();
 		comboEdificio.setModel(new DefaultComboBoxModel(new String[] { "Edificio" }));
 		comboEdificio.setToolTipText("Campus");
 		comboEdificio.setBounds(165, 91, 87, 21);
 		contentPane.add(comboEdificio);
+		comboEdificio.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
+		        cargarEdificio();
+		    }
+
+		    private void cargarEdificio() {
+		    	comboEdificio.removeAllItems();
+			    comboEdificio.addItem("Edificio");
+
+			    String[] edificioArray = miModelo.obtenerEdificio(); 
+
+			    for (String edificio : edificioArray) {
+			        comboEdificio.addItem(edificio);
+			    }
+			}
+
+			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
+
+		    public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
+		});
 
 		comboPiso = new JComboBox();
 		comboPiso.setModel(new DefaultComboBoxModel(new String[] { "Piso" }));
@@ -201,5 +242,8 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
+	
+	
+
 
 }
