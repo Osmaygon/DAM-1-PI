@@ -10,9 +10,9 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -549,6 +549,12 @@ public class Modelo {
 		return ObtenerAyuda;
 	}
 
+	/**
+	 * Este metodo sirve para obtener la informacion de los campus que hay en la
+	 * tabla incidencias
+	 * 
+	 * @return
+	 */
 	public String[] obtenerCampus() {
 		List<String> listaCampus = new ArrayList<>();
 
@@ -567,6 +573,12 @@ public class Modelo {
 		return listaCampus.toArray(new String[0]);
 	}
 
+	/**
+	 * Este metodo sirve para obtener la informacion de los edificios que hay en la
+	 * tabla incidencias
+	 * 
+	 * @return
+	 */
 	public String[] obtenerEdificio() {
 		List<String> listaEdificio = new ArrayList<>();
 
@@ -585,6 +597,12 @@ public class Modelo {
 		return listaEdificio.toArray(new String[0]);
 	}
 
+	/**
+	 * Este metodo sirve para obtener la informacion de los pisos que hay en la
+	 * tabla incidencias
+	 * 
+	 * @return
+	 */
 	public String[] obtenerPiso() {
 		List<String> listaPiso = new ArrayList<>();
 
@@ -603,6 +621,12 @@ public class Modelo {
 		return listaPiso.toArray(new String[0]);
 	}
 
+	/**
+	 * Este metodo sirve para obtener la informacion de las aulas que hay en la
+	 * tabla incidencias
+	 * 
+	 * @return
+	 */
 	public String[] obtenerAula() {
 		List<String> listaAula = new ArrayList<>();
 
@@ -622,6 +646,8 @@ public class Modelo {
 	}
 
 	/**
+	 * Este metodo sirve para obtener la informacion de las fechas que hay en la
+	 * tabla incidencias
 	 * 
 	 * @return
 	 */
@@ -645,7 +671,7 @@ public class Modelo {
 
 	/**
 	 * Este metodo sirve para obtener la informacion de los estados que hay en la
-	 * base de datos
+	 * tabla incidencias
 	 * 
 	 * @return
 	 */
@@ -665,6 +691,68 @@ public class Modelo {
 		}
 
 		return listaEstado.toArray(new String[0]);
+	}
+
+	/**
+	 * Este metodo sirve para una vez el usuario elegido los filtros de las
+	 * incidencias pueda aplicarlos y obtener solo las incidencias filtradas
+	 * 
+	 * @param campus
+	 * @param edificio
+	 * @param piso
+	 * @param aula
+	 * @param fecha
+	 * @param estado
+	 * @return
+	 */
+	public String[][] obtenerIncidenciasFiltradas(String campus, String edificio, String piso, String aula,
+			String fecha, String estado) {
+		List<String[]> resultados = new ArrayList<>();
+
+		StringBuilder sql = new StringBuilder("SELECT descripcion, fecha, me_gusta, estado FROM incidencias WHERE 1=1");
+
+		List<String> params = new ArrayList<>();
+
+		if (!"Campus".equals(campus)) {
+			sql.append(" AND campus = ?");
+			params.add(campus);
+		}
+		if (!"Edificio".equals(edificio)) {
+			sql.append(" AND edificio = ?");
+			params.add(edificio);
+		}
+		if (!"Piso".equals(piso)) {
+			sql.append(" AND piso = ?");
+			params.add(piso);
+		}
+		if (!"Aula".equals(aula)) {
+			sql.append(" AND aula = ?");
+			params.add(aula);
+		}
+		if (!"Fecha".equals(fecha)) {
+			sql.append(" AND fecha = ?");
+			params.add(fecha);
+		}
+		if (!"Estado".equals(estado)) {
+			sql.append(" AND estado = ?");
+			params.add(estado);
+		}
+
+		try (PreparedStatement stmt = conexion.prepareStatement(sql.toString())) {
+			for (int i = 0; i < params.size(); i++) {
+				stmt.setString(i + 1, params.get(i));
+			}
+
+			ResultSet rs = stmt.executeQuery();
+			while (rs.next()) {
+				resultados.add(new String[] { rs.getString("descripcion"), rs.getString("fecha"),
+						String.valueOf(rs.getInt("me_gusta")), rs.getString("estado") });
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return resultados.toArray(new String[0][0]);
 	}
 
 }
