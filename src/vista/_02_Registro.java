@@ -176,7 +176,7 @@ public class _02_Registro extends JFrame implements Vista {
 					lblError.setText("* Las contraseñas no coinciden");
 					// llama al metodo de comprobarUsr si es false cambiara el lblError y le dare un
 					// texto nuevo
-				} else if (!miModelo.comprobarUsr(txtCorreo.getText().toLowerCase())) {
+				} else if (!miControlador.comprobarUsr(txtCorreo.getText().toLowerCase())) {
 					lblError.setText("* Usuario existente");
 					// comprueba si la contraseña del admin es correcta
 				} else if (comboBoxPregunta1.getSelectedIndex() == comboBoxPregunta2.getSelectedIndex()) {

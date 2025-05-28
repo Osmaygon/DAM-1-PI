@@ -567,4 +567,24 @@ public class Modelo {
 		return preguntas;
 	}
 
+	public String[] getRespuestas(String usr) {
+		String[] respuestas = new String[2];
+		String sql = "SELECT RESPUESTA FROM RELLENAR WHERE USUARIO_CORREO = ?";
+
+	try (var stmt = conexion.prepareStatement(sql)) {
+
+		stmt.setString(1, usr);
+		try (var rs = stmt.executeQuery()) {
+			int i = 0;
+            while (rs.next() && i < 2) {
+                respuestas[i++] = rs.getString("RESPUESTA");
+            }
+		}
+
+	} catch (SQLException e) {
+		e.printStackTrace();
+	}
+	return respuestas;
+	}
+
 }

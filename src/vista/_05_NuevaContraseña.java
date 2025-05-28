@@ -1,4 +1,4 @@
-// @Autor: Oscar Fernandez 
+// @Autor: Oscar Mayoral 
 package vista;
 
 import java.awt.Color;

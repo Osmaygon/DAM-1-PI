@@ -1,4 +1,4 @@
-// @Autor: Oscar Fernandez 
+// @Autor: Oscar Mayoral 
 package vista;
 
 import java.awt.Color;
@@ -40,6 +40,7 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 	private JTextField txtRespuesta2;
 	private JLabel lblFoto;
 	private JLabel lblErrorCorreo;
+	private JLabel lblErrorRespuestas;
 
 	public _04_PreguntasSeguridad() {
 		setTitle("PreguntasSeguridad");
@@ -73,7 +74,6 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 
 		txtCorreo = new JTextField();
 		txtCorreo.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		txtCorreo.setText("\r\n");
 		txtCorreo.setBounds(157, 31, 419, 20);
 		panel.add(txtCorreo);
 		txtCorreo.setColumns(10);
@@ -84,7 +84,6 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		panel.add(lblCorreoElectronico);
 
 		txtRespuesta1 = new JTextField();
-		txtRespuesta1.setText("\r\n");
 		txtRespuesta1.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		txtRespuesta1.setColumns(10);
 		txtRespuesta1.setBounds(125, 126, 451, 20);
@@ -104,13 +103,16 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		btnConfirmar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (txtCorreo.getText().isEmpty()) {
-					lblErrorCorreo.setText("Error: Falta correo electrónico");
+					lblErrorCorreo.setText("Error: Falta correo electrónico.");
+				} else if (miControlador.comprobarUsr(txtCorreo.getText().toLowerCase())) {
+					lblErrorCorreo.setText("Error: Usuario incorrecto.");
 				} else {
 					lblErrorCorreo.setText("");
-					String [] preguntas = new String[2]; 
+					String[] preguntas = new String[2];
 					preguntas = miControlador.getPreguntasSeguridad(txtCorreo.getText());
-					lblPregunta_1.setText("Pregunta 1: " + preguntas[0]); 
-					lblPregunta_2.setText("Pregunta 2: " + preguntas[1]); 
+					lblPregunta_1.setText("Pregunta 1: " + preguntas[0]);
+					lblPregunta_2.setText("Pregunta 2: " + preguntas[1]);
+					btnComprobar.setEnabled(true);
 				}
 			}
 		});
@@ -129,13 +131,20 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		panel.add(btnAyuda);
 
 		btnComprobar = new JButton("Comprobar");
+		btnComprobar.setEnabled(false);
 		btnComprobar.setBackground(new Color(255, 128, 128));
 		btnComprobar.setOpaque(true);
 		btnComprobar.setBorderPainted(false);
 		btnComprobar.setForeground(new Color(0, 0, 0));
 		btnComprobar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(4, 5, -1);
+				if (miControlador.comprobarRespuestas(txtCorreo.getText(), txtRespuesta1.getText(),
+						txtRespuesta2.getText())) {
+					lblErrorRespuestas.setText("");
+					miControlador.cambiarVentana(4, 5, -1);
+				} else {
+					lblErrorRespuestas.setText("Error: Respuestas o respuestas incorrectas.");
+				}
 			}
 		});
 		btnComprobar.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -158,17 +167,22 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		panel.add(lblRespuesta_2);
 
 		txtRespuesta2 = new JTextField();
-		txtRespuesta2.setText("\r\n");
 		txtRespuesta2.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		txtRespuesta2.setColumns(10);
 		txtRespuesta2.setBounds(125, 188, 451, 20);
 		panel.add(txtRespuesta2);
-		
+
 		lblErrorCorreo = new JLabel("");
 		lblErrorCorreo.setForeground(new Color(255, 0, 0));
 		lblErrorCorreo.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblErrorCorreo.setBounds(35, 62, 411, 23);
 		panel.add(lblErrorCorreo);
+
+		lblErrorRespuestas = new JLabel("");
+		lblErrorRespuestas.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblErrorRespuestas.setForeground(new Color(255, 0, 0));
+		lblErrorRespuestas.setBounds(171, 229, 275, 19);
+		panel.add(lblErrorRespuestas);
 
 		lblFoto = new JLabel("");
 		lblFoto.setIcon(new ImageIcon(_04_PreguntasSeguridad.class.getResource("/img/CampusUE.jpg")));

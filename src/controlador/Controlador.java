@@ -4,6 +4,7 @@ package controlador;
 import java.util.List;
 
 import javax.swing.JFrame;
+import javax.swing.JTextField;
 
 import modelo.Modelo;
 import vista.Vista;
@@ -79,7 +80,6 @@ public class Controlador {
 		}
 
 	}
-	
 
 	/**
 	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción
@@ -98,9 +98,23 @@ public class Controlador {
 	}
 
 	public String[] getPreguntasSeguridad(String usr) {
-		String [] preguntas = new String[2];
+		String[] preguntas = new String[2];
 		preguntas = miModelo.getPreguntasSeguridad(usr);
 		return preguntas;
+	}
+
+	public boolean comprobarUsr(String usr) {
+		return miModelo.comprobarUsr(usr);
+	}
+
+	public boolean comprobarRespuestas(String correo, String respuesta1, String respuesta2) {
+		String[] respuestas = new String[2];
+		respuestas = miModelo.getRespuestas(correo);
+		if (respuestas[0].equalsIgnoreCase(respuesta1) && respuestas[1].equalsIgnoreCase(respuesta2)) {
+			miModelo.setUsrActual(correo);
+			return true;
+		}
+		return false;
 	}
 
 }
