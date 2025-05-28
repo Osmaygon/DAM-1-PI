@@ -2,13 +2,16 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -39,6 +42,8 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 	private String[]datos = new String [3];
 	private String[]datosPreg = new String [5];
 	private String[]datosResp = new String [2];
+	private JButton btnFotoPerfil;
+	private JButton btnNewButton;
 	
 	public _10_PerfilUsuario() {
 		setTitle("PerfilUsuario");
@@ -98,13 +103,32 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		txtCampusMatriculado.setBounds(221, 244, 331, 20);
 		contentPane.add(txtCampusMatriculado);
 
-		JButton btnNewButton = new JButton("");
-		btnNewButton.setIcon(new ImageIcon(_10_PerfilUsuario.class.getResource("/img/imgPerfilUsuGrande.png")));
-		btnNewButton.setBounds(335, 97, 105, 105);
-		contentPane.add(btnNewButton);
+		btnFotoPerfil = new JButton("");
+		btnFotoPerfil.setIcon(new ImageIcon(_10_PerfilUsuario.class.getResource("/img/imgPerfilUsuGrande.png")));
+		btnFotoPerfil.setBounds(335, 97, 105, 105);
+		contentPane.add(btnFotoPerfil);
+		btnFotoPerfil.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        JFileChooser fileChooser = new JFileChooser();
+		        int result = fileChooser.showOpenDialog(_10_PerfilUsuario.this);
 
-		JButton btnNewButton_1 = new JButton("Confirmar");
-		btnNewButton_1.addActionListener(new ActionListener() {
+		        if (result == JFileChooser.APPROVE_OPTION) {
+		            File selectedFile = fileChooser.getSelectedFile();
+
+		            // Mostrar imagen en el botón
+		            ImageIcon icon = new ImageIcon(selectedFile.getAbsolutePath());
+		            Image img = icon.getImage().getScaledInstance(btnFotoPerfil.getWidth(), btnFotoPerfil.getHeight(), Image.SCALE_SMOOTH);
+		            btnFotoPerfil.setIcon(new ImageIcon(img));
+
+		            // Guardar imagen en la base de datos (ruta o bytes)
+		            String correo = txtNombreDePerfil.getText();
+		            miControlador.actualizarFotoPerfil(selectedFile, correo);
+		        }
+		    }
+		});
+
+		btnNewButton = new JButton("Confirmar");
+		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String usr = txtNombreDePerfil.getText();
 				String campus = txtCampusMatriculado.getText();
@@ -127,8 +151,8 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		        }
 				}
 		});
-		btnNewButton_1.setBounds(463, 442, 89, 23);
-		contentPane.add(btnNewButton_1);
+		btnNewButton.setBounds(463, 442, 89, 23);
+		contentPane.add(btnNewButton);
 
 		txtContraseaPosibilidad = new JTextField();
 		txtContraseaPosibilidad.setText("Contraseña - Posibilidad de ser editada");
@@ -149,12 +173,10 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		contentPane.add(txtRespuestaEditable_1);
 
 		comboBoxPreg1 = new JComboBox();
-		comboBoxPreg1.setModel(new DefaultComboBoxModel(new String[] { "Pregunta de seguridad (1) Editable" }));
 		comboBoxPreg1.setBounds(221, 306, 331, 23);
 		contentPane.add(comboBoxPreg1);
 
 		comboBoxPreg2 = new JComboBox();
-		comboBoxPreg2.setModel(new DefaultComboBoxModel(new String[] { "Pregunta de seguridad (2) Editable" }));
 		comboBoxPreg2.setBounds(221, 368, 331, 23);
 		contentPane.add(comboBoxPreg2);
 
@@ -180,12 +202,22 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 			datos = miModelo.obtenerDatosPerfil(); // usr, campus
 			txtNombreDePerfil.setText(datos[0]);
 			txtCampusMatriculado.setText(datos[1]);
+			
+			ImageIcon foto = miModelo.getFotoPerfil(datos[0]); // datos[0] = correo
+			if (foto != null) {
+			    Image img = foto.getImage().getScaledInstance(btnFotoPerfil.getWidth(), btnFotoPerfil.getHeight(), Image.SCALE_SMOOTH);
+			    btnFotoPerfil.setIcon(new ImageIcon(img));
+			}
 	}
 	
 	public void cargarPregYResp() {
-			datosPreg = miModelo.getPreguntasSeguridad(txtNombreDePerfil.getText());
-			comboBoxPreg1.setSelectedItem(datosPreg[0]);
-			comboBoxPreg2.setSelectedItem(datosPreg[1]);
+			datosPreg = miControlador.getPreguntasAll();
+			int [] idpregs = new int [2];
+			comboBoxPreg1.setModel(new DefaultComboBoxModel<>(datosPreg));
+			comboBoxPreg2.setModel(new DefaultComboBoxModel<>(datosPreg));
+			idpregs = miControlador.getIdPreg();
+			comboBoxPreg1.setSelectedIndex(idpregs[0]);
+			comboBoxPreg2.setSelectedIndex(idpregs[1]);
 			datosResp = miModelo.getRespuestas(txtNombreDePerfil.getText());
 			txtRespuestaEditable.setText(datosResp[0]);
 			txtRespuestaEditable_1.setText(datosResp[1]);

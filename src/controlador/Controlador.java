@@ -1,8 +1,10 @@
 //Author: Óscar Mayoral
 package controlador;
 
+import java.io.File;
 import java.util.List;
 
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 
 import modelo.Modelo;
@@ -142,4 +144,22 @@ public class Controlador {
 		((_02_Registro) misVistas[2]).getPreguntas();
 	}
 
+	public int[] getIdPreg() {
+		String[] preguntas = new String[2];
+		int [] idpreg = new int[2];
+		preguntas = getPreguntasSeguridad(miModelo.getUsrActual());
+		
+		idpreg[0] = miModelo.getIdPreguntaPorTexto(preguntas[0]);
+		idpreg[1] = miModelo.getIdPreguntaPorTexto(preguntas[1]);
+
+		return idpreg;
+	}
+	
+	public void actualizarFotoPerfil(File archivoImagen, String correo) {
+	    miModelo.actualizarFotoPerfil(archivoImagen, correo);
+	}
+	
+	public ImageIcon getFotoPerfilActual() {
+	    return miModelo.getFotoPerfil(miModelo.getUsrActual());
+	}
 }

@@ -3,6 +3,8 @@ package modelo;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -10,6 +12,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -18,6 +21,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import vista.Vista;
@@ -829,6 +833,7 @@ public class Modelo {
 	    }
 	    return -1; // no encontrado
 	}
+	
 	public String[] getPreguntasAll() {
 		String[] preguntas = new String[5];
 		String sql = "SELECT texto_seguridad FROM preguntas_seguridad";
@@ -847,6 +852,39 @@ public class Modelo {
 		}
 
 		return preguntas;
+	}
+
+	public boolean actualizarFotoPerfil(File imagen, String correo) {
+	    String sql = "UPDATE USERS SET imagen_opcio = ? WHERE USR = ?";
+	    try (FileInputStream fis = new FileInputStream(imagen);
+	         PreparedStatement stmt = conexion.prepareStatement(sql)) {
+
+	        stmt.setBinaryStream(1, fis, (int) imagen.length());
+	        stmt.setString(2, correo);
+	        stmt.executeUpdate();
+	        return true;
+	    } catch (IOException | SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+	
+	public ImageIcon getFotoPerfil(String correo) {
+	    String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+	    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+	        stmt.setString(1, correo);
+	        try (ResultSet rs = stmt.executeQuery()) {
+	            if (rs.next()) {
+	                byte[] bytes = rs.getBytes("imagen_opcio");
+	                if (bytes != null) {
+	                    return new ImageIcon(bytes);
+	                }
+	            }
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
 	}
 
 }
