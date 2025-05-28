@@ -10,6 +10,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
@@ -33,6 +34,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 	private JButton btnMisIncidencias;
 	private JButton btnReportarIncidencia;
 	private JButton btnNotificaciones;
+	private String[]datos = new String [3];
 
 	public _10_PerfilUsuario() {
 		setTitle("PerfilUsuario");
@@ -98,6 +100,14 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		contentPane.add(btnNewButton);
 
 		JButton btnNewButton_1 = new JButton("Confirmar");
+		btnNewButton_1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String usr = txtNombreDePerfil.getText();
+				String campus = txtCampusMatriculado.getText();
+				String pwd = txtContraseaPosibilidad.getText();
+				miModelo.actualizarDatosPerfil(usr, pwd, campus);
+				}
+		});
 		btnNewButton_1.setBounds(463, 442, 89, 23);
 		contentPane.add(btnNewButton_1);
 
@@ -145,5 +155,11 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 	@Override
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
+	}
+	
+	public void cargarDatosUsuario() {
+			datos = miModelo.obtenerDatosPerfil(); // usr, campus
+			txtNombreDePerfil.setText(datos[0]);
+			txtCampusMatriculado.setText(datos[1]);
 	}
 }

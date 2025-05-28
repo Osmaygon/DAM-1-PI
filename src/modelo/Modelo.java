@@ -600,6 +600,7 @@ public class Modelo {
 			e.printStackTrace();
 		}
 	}
+
 	public String[] obtenerCampus() {
 		List<String> listaCampus = new ArrayList<>();
 
@@ -716,6 +717,80 @@ public class Modelo {
 		}
 
 		return listaEstado.toArray(new String[0]);
+	}
+
+	/**
+	 * Obtiene los datos del perfil del usuario actual: USR, campus y PWD
+	 * (hasheado).
+	 * 
+	 * @return Un array con [USR, CAMPUS, PWD] o null si falla.
+	 */
+	public String[] obtenerDatosPerfil() {
+		String sql = "SELECT USR, CAMPUS FROM USERS WHERE USR = ?";
+		try (var stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, usrActual);
+			try (var rs = stmt.executeQuery()) {
+				if (rs.next()) {
+					String[] datos = new String[2];
+					datos[0] = rs.getString("USR");
+					datos[1] = rs.getString("CAMPUS");
+					return datos;
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	/**
+	 * Actualiza los datos del perfil del usuario actual.
+	 * 
+	 * @param nuevoUsr    Nuevo nombre de usuario.
+	 * @param nuevoPwd    Nueva contraseña sin hashear.
+	 * @param nuevoCampus Nuevo campus.
+	 * @return true si la actualización fue exitosa.
+	 */
+	public boolean actualizarDatosPerfil(String nuevoUsr, String nuevoPwd, String nuevoCampus) {
+		String sql = "UPDATE USERS SET USR = ?, PWD = ?, CAMPUS = ? WHERE USR = ?";
+		String pwdHash = hashearPwd(nuevoPwd);
+
+		if (nuevoPwd.equals("Contraseña - Posibilidad de ser editada")) {
+			sql = "UPDATE USERS SET USR = ?, CAMPUS = ? WHERE USR = ?";
+			try (var stmt = conexion.prepareStatement(sql)) {
+				stmt.setString(1, nuevoUsr);
+				stmt.setString(2, nuevoCampus);
+				stmt.setString(3, usrActual);
+
+				int filasActualizadas = stmt.executeUpdate();
+				if (filasActualizadas > 0) {
+					usrActual = nuevoUsr; // actualizamos el campo interno
+					JOptionPane.showMessageDialog(null, "Perfil actualizado correctamente.");
+					return true;
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return false;
+		} else {
+
+			try (var stmt = conexion.prepareStatement(sql)) {
+				stmt.setString(1, nuevoUsr);
+				stmt.setString(2, pwdHash);
+				stmt.setString(3, nuevoCampus);
+				stmt.setString(4, usrActual);
+
+				int filasActualizadas = stmt.executeUpdate();
+				if (filasActualizadas > 0) {
+					usrActual = nuevoUsr; // actualizamos el campo interno
+					JOptionPane.showMessageDialog(null, "Perfil actualizado correctamente.");
+					return true;
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return false;
+		}
 	}
 
 }

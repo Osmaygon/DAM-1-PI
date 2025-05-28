@@ -13,6 +13,7 @@ import vista._03_InicioSesion;
 import vista._06_PPSesionUsuario;
 import vista._07_MisIncidencias;
 import vista._09_Notificaciones;
+import vista._10_PerfilUsuario;
 import vista._12_PPSesionAdmin;
 import vista._14_PanelModificacion;
 
@@ -77,6 +78,7 @@ public class Controlador {
 			((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 			((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 			((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
+			((_10_PerfilUsuario)misVistas[10]).cargarDatosUsuario();
 		}
 
 	}
