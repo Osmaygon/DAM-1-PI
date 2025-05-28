@@ -70,6 +70,7 @@ public class Controlador {
 	 * @param pwd
 	 */
 	public void login(String usr, String pwd) {
+
 		String rol = miModelo.comprobarLogin(usr, pwd);
 		if (rol != null && !rol.isEmpty()) {
 			miVista.actualizar(rol);
@@ -80,6 +81,7 @@ public class Controlador {
 		}
 
 	}
+
 public void actualizarTablas(){
 	((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
 	((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
@@ -87,6 +89,7 @@ public void actualizarTablas(){
 	((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 	((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
 }
+
 	/**
 	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción
 	 * seleccionada por el usuario.
