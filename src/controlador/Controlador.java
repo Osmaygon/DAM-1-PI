@@ -4,6 +4,7 @@ package controlador;
 import java.util.List;
 
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 import modelo.Modelo;
 import vista.Vista;
@@ -104,11 +105,28 @@ public void actualizarTablas(){
 
 	public void seleccionarIncidencia(int idIncidencia) {
 	    String[] datos = miModelo.obtenerIncidenciaPorID(idIncidencia);
-	    ((_11_IncidenciaIndividual) misVistas[11]).mostrarDatosIncidencia(datos);
-	    ((_11_IncidenciaIndividual) misVistas[11]).setVisible(true);
-	    
-	    
+        // Necesitamos obtener el nombre del usuario que creó esta incidencia
+        String usuarioCreadorIncidencia = miModelo.getUsuarioDeIncidencia(idIncidencia);
+        // Y el rol del usuario actualmente logueado (desde el Modelo)
+        String rolUsuarioActual = miModelo.getRol();
+        // Y el nombre del usuario actualmente logueado (desde el Modelo)
+        String nombreUsuarioActual = miModelo.getUsrActual();
+
+        if (datos != null && usuarioCreadorIncidencia != null && rolUsuarioActual != null && nombreUsuarioActual != null) {
+            // Pasa todos los datos necesarios a la vista
+            ((_11_IncidenciaIndividual) misVistas[11]).mostrarDatosIncidencia(
+                datos,
+                usuarioCreadorIncidencia,
+                rolUsuarioActual,
+                nombreUsuarioActual // Pasar el nombre del usuario logueado también
+            );
+            ((_11_IncidenciaIndividual) misVistas[11]).setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(null, "No se pudieron cargar los detalles de la incidencia.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
 	}
+	    
+	
 	
 	  public void eliminarIncidenciaPorUsuario(int idIncidenciaAeliminar) {
 	        // Podrías añadir una confirmación al usuario antes de eliminar (en la vista)
@@ -128,5 +146,69 @@ public void actualizarTablas(){
 	            }
 	        // }
 	    }
+	  
+	  public boolean procesarModificacionIncidencia(String[] datosIncidencia) {
+	        // 1. Validar que los datos no son nulos y tienen la longitud esperada (7 elementos)
+	        if (datosIncidencia == null || datosIncidencia.length != 7) {
+	            System.err.println("Error del controlador: Datos de incidencia incompletos o nulos.");
+	            // Podrías mostrar un JOptionPane.showMessageDialog aquí también
+	            return false;
+	        }
 
-}
+	        // 2. Extraer y parsear los datos a los tipos correctos
+	        int idIncidencia;
+	        String nuevaDescripcion = datosIncidencia[0];
+	        String nuevoEstado = datosIncidencia[1];
+	        String nuevoCampus = datosIncidencia[2];
+	        String nuevoEdificio = datosIncidencia[3];
+	        String nuevoPiso = datosIncidencia[4];
+	        String nuevoAula = datosIncidencia[5];
+
+	        try {
+	            idIncidencia = Integer.parseInt(datosIncidencia[6]); // El ID es el último elemento
+	        } catch (NumberFormatException e) {
+	            System.err.println("Error del controlador: El ID de la incidencia no es un número válido.");
+	            JOptionPane.showMessageDialog(null, "Error: El ID de la incidencia no es un número válido.", "Error de Datos", JOptionPane.ERROR_MESSAGE);
+	            e.printStackTrace();
+	            return false;
+	        }
+
+	        // 3. (Opcional) Realizar validaciones de negocio adicionales aquí
+	        // Por ejemplo, que la descripción o el estado no estén vacíos.
+	        if (nuevaDescripcion.trim().isEmpty()) {
+	            System.err.println("La descripción de la incidencia no puede estar vacía.");
+	            JOptionPane.showMessageDialog(null, "La descripción de la incidencia no puede estar vacía.", "Validación", JOptionPane.WARNING_MESSAGE);
+	            return false;
+	        }
+	        // Si lblEstado puede ser modificado y tienes valores específicos, valida aquí
+	        // if (!nuevoEstado.equals("Abierta") && !nuevoEstado.equals("Cerrada")) { ... }
+
+
+	        // 4. Llamar al método del modelo para realizar la actualización en la base de datos
+	        boolean modificacionExitosa = miModelo.modificarIncidencia(
+	            idIncidencia,
+	            nuevaDescripcion,
+	            nuevoEstado,
+	            nuevoCampus,
+	            nuevoEdificio,
+	            nuevoPiso,
+	            nuevoAula
+	        );
+
+	        // 5. Manejar el resultado de la operación del modelo
+	        if (modificacionExitosa) {
+	            System.out.println("Controlador: Incidencia " + idIncidencia + " modificada correctamente.");
+	            // Opcional: Mostrar mensaje de éxito en un JOptionPane
+	            JOptionPane.showMessageDialog(null, "Incidencia modificada con éxito.", "Modificación Exitosa", JOptionPane.INFORMATION_MESSAGE);
+	            // También podrías querer actualizar las tablas en otras vistas después de la modificación
+	            actualizarTablas(); // Si esta función refresca las tablas pertinentes
+	        } else {
+	            System.err.println("Controlador: Fallo al modificar la incidencia " + idIncidencia + " en la base de datos.");
+	            // Opcional: Mostrar mensaje de error
+	            JOptionPane.showMessageDialog(null, "Error al modificar la incidencia. Inténtelo de nuevo.", "Error de Modificación", JOptionPane.ERROR_MESSAGE);
+	        }
+
+	        return modificacionExitosa;
+	    }
+	}
+

@@ -438,16 +438,17 @@ public class Modelo {
 	 */
 	public List<String[]> obtenerIncidenciasAdmin() {
 		List<String[]> IncidenciasAdmin = new ArrayList<>();
-		String sql = "SELECT USR, DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS";
+		String sql = "SELECT ID_INCIDENCIA,USR, DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS";
 		try (var stmt = conexion.prepareStatement(sql); var rs = stmt.executeQuery()) {
 
 			while (rs.next()) {
-				String[] fila = new String[5];
-				fila[0] = rs.getString("USR");
-				fila[1] = rs.getString("DESCRIPCION");
-				fila[2] = rs.getString("FECHA");
-				fila[3] = rs.getString("ME_GUSTA");
-				fila[4] = rs.getString("ESTADO");
+				String[] fila = new String[6];
+				fila[0] = rs.getString("ID_INCIDENCIA");
+				fila[1] = rs.getString("USR");
+				fila[2] = rs.getString("DESCRIPCION");
+				fila[3] = rs.getString("FECHA");
+				fila[4] = rs.getString("ME_GUSTA");
+				fila[5] = rs.getString("ESTADO");
 				IncidenciasAdmin.add(fila);
 			}
 
@@ -465,7 +466,7 @@ public class Modelo {
 	 */
 	public List<String[]> obtenerMisIncidencias() {
 		List<String[]> MisIncidencias = new ArrayList<>();
-		String sql = "SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE USR = ?";
+		String sql = "SELECT ID_INCIDENCIA,DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE USR = ?";
 
 		try (var stmt = conexion.prepareStatement(sql)) {
 
@@ -473,11 +474,12 @@ public class Modelo {
 			try (var rs = stmt.executeQuery()) {
 
 				while (rs.next()) {
-					String[] fila = new String[4];
-					fila[0] = rs.getString("DESCRIPCION");
-					fila[1] = rs.getString("FECHA");
-					fila[2] = rs.getString("ME_GUSTA");
-					fila[3] = rs.getString("ESTADO");
+					String[] fila = new String[5];
+					fila[0] = rs.getString("ID_INCIDENCIA");
+					fila[1] = rs.getString("DESCRIPCION");
+					fila[2] = rs.getString("FECHA");
+					fila[3] = rs.getString("ME_GUSTA");
+					fila[4] = rs.getString("ESTADO");
 					MisIncidencias.add(fila);
 				}
 			}
@@ -500,7 +502,7 @@ public class Modelo {
 	public List<String[]> obtenerIncidenciasNotificaciones(String tabla) {
 		List<String[]> Notificaciones = new ArrayList<>();
 
-		String sql = "SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA	 FROM "
+		String sql = "SELECT ID_INCIDENCIA, DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA	 FROM "
 				+ tabla + " WHERE USUARIO_CORREO = ?)";
 
 		try (var stmt = conexion.prepareStatement(sql)) {
@@ -509,11 +511,12 @@ public class Modelo {
 			try (var rs = stmt.executeQuery()) {
 
 				while (rs.next()) {
-					String[] fila = new String[4];
-					fila[0] = rs.getString("DESCRIPCION");
-					fila[1] = rs.getString("FECHA");
-					fila[2] = rs.getString("ME_GUSTA");
-					fila[3] = rs.getString("ESTADO");
+					String[] fila = new String[5];
+					fila[0] = rs.getString("ID_INCIDENCIA");
+					fila[1] = rs.getString("DESCRIPCION");
+					fila[2] = rs.getString("FECHA");
+					fila[3] = rs.getString("ME_GUSTA");
+					fila[4] = rs.getString("ESTADO");
 					Notificaciones.add(fila);
 				}
 			}
@@ -551,7 +554,7 @@ public class Modelo {
 
 	public String[] obtenerIncidenciaPorID(int id) {
 	    String[] incidencia = null;
-	    String sql = "SELECT id_incidencia,descripcion, estado, campus, edificio,piso,aula  FROM incidencias WHERE id_incidencia = ?";
+	    String sql = "SELECT id_incidencia,descripcion, estado, campus, edificio,piso,aula,usr  FROM incidencias WHERE id_incidencia = ?";
 
 	    try (var stmt = conexion.prepareStatement(sql)) {
 	        stmt.setInt(1, id); // Inserta el ID en el placeholder "?"
@@ -566,7 +569,7 @@ public class Modelo {
 	                incidencia[4] = rs.getString("piso");
 	                incidencia[5] = rs.getString("aula");
 	                incidencia[6] = rs.getString("id_incidencia");
-	                
+	                incidencia[7] = rs.getString("usr");
 	            }
 	        }
 
@@ -593,5 +596,40 @@ public class Modelo {
 	            e.printStackTrace(); // Imprime la traza del error para depuración
 	            return false; // Devuelve false en caso de error
 	        }
+	    }
+	
+	public boolean modificarIncidencia(int idIncidencia, String nuevaDescripcion, String nuevoEstado, String nuevoCampus,String nuevoEdificio, String nuevoPiso, String nuevoAula ) {
+	    String sql = "UPDATE INCIDENCIAS SET DESCRIPCION = ?,  estado = ?,  campus = ?,  edificio = ?,  piso = ?,  aula = ? WHERE ID_INCIDENCIA = ?";
+	    try (var ps = conexion.prepareStatement(sql)) {
+	        ps.setString(1, nuevaDescripcion);
+	        ps.setString(2, nuevoEstado);
+	        ps.setString(3, nuevoCampus);
+	        ps.setString(4, nuevoEdificio);
+	        ps.setString(5, nuevoPiso);
+	        ps.setString(6, nuevoAula);
+	        ps.setInt(7, idIncidencia);
+	        return ps.executeUpdate() > 0;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+
+}
+	   public String getUsuarioDeIncidencia(int idIncidencia) {
+	        String usuarioCreador = null;
+	        // Asegúrate de que 'NOMBRE_USUARIO' es la columna correcta en tu tabla INCIDENCIAS
+	        String sql = "SELECT USR FROM INCIDENCIAS WHERE ID_INCIDENCIA = ?";
+	        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+	            ps.setInt(1, idIncidencia);
+	            try (var rs = ps.executeQuery()) {
+	                if (rs.next()) {
+	                    usuarioCreador = rs.getString("USR");
+	                }
+	            }
+	        } catch (SQLException e) {
+	            e.printStackTrace();
+	            // Considera lanzar una excepción o devolver un mensaje de error más específico
+	        }
+	        return usuarioCreador;
 	    }
 }
