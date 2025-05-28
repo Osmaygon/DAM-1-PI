@@ -4,11 +4,10 @@ package controlador;
 import java.util.List;
 
 import javax.swing.JFrame;
-import javax.swing.JTextField;
 
 import modelo.Modelo;
 import vista.Vista;
-import vista._00_Ayuda;
+import vista._02_Registro;
 import vista._03_InicioSesion;
 import vista._06_PPSesionUsuario;
 import vista._07_MisIncidencias;
@@ -123,6 +122,16 @@ public class Controlador {
 
 	public String getUsrActual() {
 		return miModelo.getUsrActual();
+	}
+
+	public String[] getPreguntasAll() {
+		String[] preguntas = new String[5];
+		preguntas = miModelo.getPreguntasAll();
+		return preguntas;
+	}
+
+	public void cargarPreguntas() {
+		((_02_Registro) misVistas[2]).getPreguntas();
 	}
 
 }

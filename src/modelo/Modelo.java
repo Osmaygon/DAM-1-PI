@@ -599,4 +599,24 @@ public class Modelo {
 		}
 	}
 
+	public String[] getPreguntasAll() {
+		String[] preguntas = new String[5];
+		String sql = "SELECT texto_seguridad FROM preguntas_seguridad";
+
+		try (var stmt = conexion.prepareStatement(sql)) {
+
+			try (var rs = stmt.executeQuery()) {
+				int i = 0;
+				while (rs.next() && i < 5) {
+					preguntas[i++] = rs.getString("texto_seguridad");
+				}
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return preguntas;
+	}
+
 }
