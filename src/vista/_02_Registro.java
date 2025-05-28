@@ -64,6 +64,7 @@ public class _02_Registro extends JFrame implements Vista {
 	private JLabel lblError;
 	private JComboBox comboBoxPregunta1;
 	private JComboBox comboBoxPregunta2;
+	private String[] preguntas = new String[5];
 
 	/**
 	 * metodo para actualizar el boton de registrarse para que salga en enabled
@@ -230,18 +231,14 @@ public class _02_Registro extends JFrame implements Vista {
 		panel.add(btnVer_2);
 
 		comboBoxPregunta2 = new JComboBox();
+		comboBoxPregunta2.setModel(new DefaultComboBoxModel(
+				new String[] { preguntas[0], preguntas[1], preguntas[2], preguntas[3], preguntas[4] }));
 		comboBoxPregunta2.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		comboBoxPregunta2.setModel(new DefaultComboBoxModel(new String[] { "¿Cuál es el nombre de tu primera mascota?",
-				"¿Cuál es el nombre de tu escuela primaria?", "¿En qué ciudad naciste?", "¿Cuál es tu color favorito?",
-				"¿Cuál es el nombre de tu mejor amigo de la infancia?" }));
 		comboBoxPregunta2.setBounds(193, 183, 284, 20);
 		panel.add(comboBoxPregunta2);
 
 		comboBoxPregunta1 = new JComboBox();
 		comboBoxPregunta1.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		comboBoxPregunta1.setModel(new DefaultComboBoxModel(new String[] { "¿Cuál es el nombre de tu primera mascota?",
-				"¿Cuál es el nombre de tu escuela primaria?", "¿En qué ciudad naciste?", "¿Cuál es tu color favorito?",
-				"¿Cuál es el nombre de tu mejor amigo de la infancia?" }));
 		comboBoxPregunta1.setBounds(193, 124, 284, 20);
 		panel.add(comboBoxPregunta1);
 
@@ -414,5 +411,15 @@ public class _02_Registro extends JFrame implements Vista {
 	@Override
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
+	}
+
+	public void getPreguntas() {
+		preguntas = miControlador.getPreguntasAll();
+		actualizarPreguntasComboBox();
+	}
+	
+	public void actualizarPreguntasComboBox() {
+	    comboBoxPregunta1.setModel(new DefaultComboBoxModel<>(preguntas));
+	    comboBoxPregunta2.setModel(new DefaultComboBoxModel<>(preguntas));
 	}
 }

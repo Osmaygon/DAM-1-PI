@@ -217,6 +217,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 			// cambie de color o si hace click que le dirija a otra ventana
 			@Override
 			public void mouseClicked(MouseEvent e) {
+				miControlador.cargarPreguntas();
 				miControlador.cambiarVentana(3, 2, -1);
 			}
 
