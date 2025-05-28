@@ -94,8 +94,48 @@ public class Controlador {
 	public void aplicarFiltroNotificaciones(String opcionCombo) {
 
 		String tipoTabla = opcionCombo.equals("Favoritos") ? "FAVORITOS" : "NOTIFICAR";
-		//List<String[]> resultados = miModelo.obtenerIncidenciasNotificaciones(tipoTabla);
-		//((_09_Notificaciones) misVistas[9]).actualizarIncidenciasNotificar(resultados);
+		// List<String[]> resultados =
+		// miModelo.obtenerIncidenciasNotificaciones(tipoTabla);
+		// ((_09_Notificaciones)
+		// misVistas[9]).actualizarIncidenciasNotificar(resultados);
 	}
 
+	public String[] obtenerCampus() {
+		return miModelo.obtenerCampus();
+	}
+	
+	public String[] obtenerEdificio() {
+		return miModelo.obtenerEdificio();
+	}
+	
+	public String[] obtenerPiso() {
+		return miModelo.obtenerPiso();
+	}
+	
+	public String[] obtenerAula() {
+		return miModelo.obtenerAula();
+	}
+	
+	public String[] obtenerFecha() {
+		return miModelo.obtenerFecha();
+	}
+	
+	public String[] obtenerEstado() {
+		return miModelo.obtenerEstado();
+	}
+	public String[][] obtenerIncidenciasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
+			String estado){
+		return miModelo.obtenerIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
+	}
+	public String[][] misIncidenciasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
+			String estado){
+		return miModelo.misIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
+	}
+	public String[][] incidenciasNotificadasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
+			String estado,String tabla){
+		return miModelo.incidenciasNotificadasFiltradas(campus, edificio, piso, aula, fecha, estado, tabla);
+	}
+	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion) {
+		return miModelo.crearIncidencia(campus, edificio, piso, aula, descripcion);
+	}
 }

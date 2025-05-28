@@ -131,7 +131,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 			    comboCampus.removeAllItems();
 			    comboCampus.addItem("Campus");
 
-			    String[] campusArray = miModelo.obtenerCampus(); 
+			    String[] campusArray = miControlador.obtenerCampus(); 
 
 			    for (String campus : campusArray) {
 			        comboCampus.addItem(campus);
@@ -158,7 +158,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		    	comboEdificio.removeAllItems();
 			    comboEdificio.addItem("Edificio");
 
-			    String[] edificioArray = miModelo.obtenerEdificio(); 
+			    String[] edificioArray = miControlador.obtenerEdificio(); 
 
 			    for (String edificio : edificioArray) {
 			        comboEdificio.addItem(edificio);
@@ -184,7 +184,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		    	comboPiso.removeAllItems();
 			    comboPiso.addItem("Piso");
 
-			    String[] PisoArray = miModelo.obtenerPiso(); 
+			    String[] PisoArray = miControlador.obtenerPiso(); 
 
 			    for (String Piso : PisoArray) {
 			        comboPiso.addItem(Piso);
@@ -210,7 +210,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		    	comboAula.removeAllItems();
 			    comboAula.addItem("Aula");
 
-			    String[] AulaArray = miModelo.obtenerAula(); 
+			    String[] AulaArray = miControlador.obtenerAula(); 
 
 			    for (String Aula : AulaArray) {
 			        comboAula.addItem(Aula);
@@ -236,7 +236,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		    	comboFecha.removeAllItems();
 			    comboFecha.addItem("Fecha");
 
-			    String[] FechaArray = miModelo.obtenerFecha(); 
+			    String[] FechaArray = miControlador.obtenerFecha(); 
 
 			    for (String Fecha : FechaArray) {
 			        comboFecha.addItem(Fecha);
@@ -262,7 +262,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		    	comboEstado.removeAllItems();
 			    comboEstado.addItem("Estado");
 
-			    String[] EstadoArray = miModelo.obtenerEstado(); 
+			    String[] EstadoArray = miControlador.obtenerEstado(); 
 
 			    for (String Estado : EstadoArray) {
 			        comboEstado.addItem(Estado);
@@ -286,7 +286,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				String fecha = comboFecha.getSelectedItem().toString();
 				String estado = comboEstado.getSelectedItem().toString();
 
-				String[][] incidencias = miModelo.obtenerIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
+				String[][] incidencias = miControlador.obtenerIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
 
 				DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
 				modelo.setRowCount(0); // Limpiar la tabla antes de rellenar

@@ -787,7 +787,7 @@ public class Modelo {
 		return resultados.toArray(new String[0][0]);
 	}
 
-	public String[][] MisIncidenciasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
+	public String[][] misIncidenciasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
 			String estado) {
 		List<String[]> resultados = new ArrayList<>();
 
@@ -841,7 +841,7 @@ public class Modelo {
 		return resultados.toArray(new String[0][]);
 	}
 
-	public String[][] IncidenciasNotificadasFiltradas(String campus, String edificio, String piso, String aula,
+	public String[][] incidenciasNotificadasFiltradas(String campus, String edificio, String piso, String aula,
 			String fecha, String estado, String tabla) {
 
 		List<String[]> resultados = new ArrayList<>();
@@ -902,7 +902,7 @@ public class Modelo {
 		return resultados.toArray(new String[0][]);
 	}
 
-	public boolean CrearIncidencia(String campus, String edificio, String piso, String aula, String descripcion) {
+	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion) {
 		String sql = "INSERT INTO incidencias (nombre, estado, edificio, piso, aula, descripcion, fecha, campus, ranking, USR, usuario_correo, me_gusta) "
 				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
