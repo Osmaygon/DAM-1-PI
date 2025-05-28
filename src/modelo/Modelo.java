@@ -792,5 +792,42 @@ public class Modelo {
 			return false;
 		}
 	}
+	
+	public boolean actualizarPreguntasYRespuestas(String correo, int[] idsPreguntas, String[] respuestas) {
+	    if (idsPreguntas.length != 2 || respuestas.length != 2) return false;
+
+	    String sql = "UPDATE RELLENAR SET PREGUNTAS_SEGURIDAD_ID_PREGUNTA = ?, RESPUESTA = ? " +
+	                 "WHERE USUARIO_CORREO = ? AND PREGUNTAS_SEGURIDAD_ID_PREGUNTA IN " +
+	                 "(SELECT PREGUNTAS_SEGURIDAD_ID_PREGUNTA FROM (SELECT PREGUNTAS_SEGURIDAD_ID_PREGUNTA FROM RELLENAR WHERE USUARIO_CORREO = ? LIMIT 2) sub)";
+
+	    try (var stmt = conexion.prepareStatement(sql)) {
+	        for (int i = 0; i < 2; i++) {
+	            stmt.setInt(1, idsPreguntas[i]);
+	            stmt.setString(2, respuestas[i]);
+	            stmt.setString(3, correo);
+	            stmt.setString(4, correo);
+	            stmt.executeUpdate();
+	        }
+	        return true;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+	
+	public int getIdPreguntaPorTexto(String texto) {
+	    String sql = "SELECT ID_PREGUNTA FROM PREGUNTAS_SEGURIDAD WHERE TEXTO_SEGURIDAD = ?";
+	    try (var stmt = conexion.prepareStatement(sql)) {
+	        stmt.setString(1, texto);
+	        try (var rs = stmt.executeQuery()) {
+	            if (rs.next()) {
+	                return rs.getInt("ID_PREGUNTA");
+	            }
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    return -1; // no encontrado
+	}
 
 }

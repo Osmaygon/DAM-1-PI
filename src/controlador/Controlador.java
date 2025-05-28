@@ -79,6 +79,7 @@ public class Controlador {
 			((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 			((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
 			((_10_PerfilUsuario)misVistas[10]).cargarDatosUsuario();
+			cargarPerfil(); //Cambiar
 		}
 
 	}
@@ -127,5 +128,8 @@ public class Controlador {
 	public String getUsrActual() {
 		return miModelo.getUsrActual();
 	}
-
+	
+	public void cargarPerfil() {
+		((_10_PerfilUsuario)misVistas[10]).cargarPregYResp();
+	}
 }

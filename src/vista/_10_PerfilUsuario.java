@@ -34,8 +34,12 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 	private JButton btnMisIncidencias;
 	private JButton btnReportarIncidencia;
 	private JButton btnNotificaciones;
+	private JComboBox comboBoxPreg1;
+	private JComboBox comboBoxPreg2;
 	private String[]datos = new String [3];
-
+	private String[]datosPreg = new String [5];
+	private String[]datosResp = new String [2];
+	
 	public _10_PerfilUsuario() {
 		setTitle("PerfilUsuario");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -106,6 +110,21 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				String campus = txtCampusMatriculado.getText();
 				String pwd = txtContraseaPosibilidad.getText();
 				miModelo.actualizarDatosPerfil(usr, pwd, campus);
+				String textoPreg1 = (String) comboBoxPreg1.getSelectedItem();
+		        String textoPreg2 = (String) comboBoxPreg2.getSelectedItem();
+		        String resp1 = txtRespuestaEditable.getText();
+		        String resp2 = txtRespuestaEditable_1.getText();
+		        int id1 = miModelo.getIdPreguntaPorTexto(textoPreg1);
+		        int id2 = miModelo.getIdPreguntaPorTexto(textoPreg2);
+		        
+		        if (id1 != -1 && id2 != -1) {
+		            boolean actualizado = miModelo.actualizarPreguntasYRespuestas(usr, new int[]{id1, id2}, new String[]{resp1, resp2});
+		            if (actualizado) {
+		                JOptionPane.showMessageDialog(null, "Datos actualizados correctamente.");
+		            } else {
+		                JOptionPane.showMessageDialog(null, "Error al actualizar.");
+		            }
+		        }
 				}
 		});
 		btnNewButton_1.setBounds(463, 442, 89, 23);
@@ -129,12 +148,12 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		txtRespuestaEditable_1.setBounds(221, 402, 331, 20);
 		contentPane.add(txtRespuestaEditable_1);
 
-		JComboBox comboBoxPreg1 = new JComboBox();
+		comboBoxPreg1 = new JComboBox();
 		comboBoxPreg1.setModel(new DefaultComboBoxModel(new String[] { "Pregunta de seguridad (1) Editable" }));
 		comboBoxPreg1.setBounds(221, 306, 331, 23);
 		contentPane.add(comboBoxPreg1);
 
-		JComboBox comboBoxPreg2 = new JComboBox();
+		comboBoxPreg2 = new JComboBox();
 		comboBoxPreg2.setModel(new DefaultComboBoxModel(new String[] { "Pregunta de seguridad (2) Editable" }));
 		comboBoxPreg2.setBounds(221, 368, 331, 23);
 		contentPane.add(comboBoxPreg2);
@@ -161,5 +180,14 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 			datos = miModelo.obtenerDatosPerfil(); // usr, campus
 			txtNombreDePerfil.setText(datos[0]);
 			txtCampusMatriculado.setText(datos[1]);
+	}
+	
+	public void cargarPregYResp() {
+			datosPreg = miModelo.getPreguntasSeguridad(txtNombreDePerfil.getText());
+			comboBoxPreg1.setSelectedItem(datosPreg[0]);
+			comboBoxPreg2.setSelectedItem(datosPreg[1]);
+			datosResp = miModelo.getRespuestas(txtNombreDePerfil.getText());
+			txtRespuestaEditable.setText(datosResp[0]);
+			txtRespuestaEditable_1.setText(datosResp[1]);
 	}
 }
