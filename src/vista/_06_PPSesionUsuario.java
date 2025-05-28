@@ -14,6 +14,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
@@ -45,6 +46,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	private JComboBox comboEstado;
 	private JComboBox comboEdificio;
 	private JButton btnInicio;
+	private JLabel lblNombreUsuario;
 
 	public _06_PPSesionUsuario() {
 		setTitle("PaginaPrincipalSesionUsuario");
@@ -101,9 +103,9 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		btnImagen.setBounds(707, 4, 69, 60);
 		contentPane.add(btnImagen);
 
-		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(599, 25, 104, 18);
-		contentPane.add(lblNewLabel);
+		lblNombreUsuario = new JLabel();
+		lblNombreUsuario.setBounds(599, 25, 104, 18);
+		contentPane.add(lblNombreUsuario);
 
 		scrollPane = new JScrollPane();
 		scrollPane.setBounds(24, 122, 650, 441);
@@ -205,6 +207,22 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		contentPane.add(btnEstado);
 	}
 
+	public void mostrarUsuario() {
+	    // Es crucial ejecutar las actualizaciones de la UI en el EDT
+	   
+	        // Obtenemos el nombre de usuario del modelo
+	        String nombreUsuario = miModelo.getUsrActual();
+
+	        // Comprobamos si no es nulo y si no está vacío (esto es más robusto)
+	        if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
+	            lblNombreUsuario.setText("Bienvenido: " + nombreUsuario.toUpperCase()); // Puedes añadir un prefijo
+	        } else {
+	            // Opcional: ¿Qué hacer si no hay usuario logueado o es una cadena vacía?
+	            // Por ejemplo, resetear el texto o mostrar un mensaje por defecto.
+	            lblNombreUsuario.setText("Bienvenido: Invitado");
+	        }
+	    
+	}
 	// Método que carga las incidencias desde la base de datos
 	public void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();

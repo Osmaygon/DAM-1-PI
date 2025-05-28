@@ -73,6 +73,7 @@ public class Controlador {
 		if (rol != null && !rol.isEmpty()) {
 			miVista.actualizar(rol);
 			actualizarTablas();
+			((_06_PPSesionUsuario) misVistas[6]).mostrarUsuario();
 		}else {
 			miVista.actualizar("");
 		}

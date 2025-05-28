@@ -35,10 +35,10 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	private JPanel panel_2;
 	private JLabel lblEstado;
 	private JPanel panel;
-	private JTextArea txtrEstoEsUn;
 	private JButton btnMisIncidencias;
 	private JButton btnReportarIncidencia;
 	private JButton btnNotificaciones;
+	private JLabel lblPiso;
 
 	public _11_IncidenciaIndividual() {
 		setTitle("IncidenciaIndividual");
@@ -77,7 +77,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		lblEdificio = new JLabel("Edificio");
 		panel_1.add(lblEdificio);
 
-		JLabel lblPiso = new JLabel("Piso");
+		lblPiso = new JLabel("Piso");
 		panel_1.add(lblPiso);
 
 		lblAula = new JLabel("Aula");
@@ -86,7 +86,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		txtDescripcion = new JTextArea();
 		txtDescripcion.setBackground(new Color(255, 255, 255));
 
-		txtDescripcion.setBounds(0, 315, 600, 57);
+		txtDescripcion.setBounds(0, 315, 600, 138);
 		panel.add(txtDescripcion);
 
 		lblIMG = new JLabel("");
@@ -100,11 +100,6 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 
 		lblEstado = new JLabel("Estado");
 		panel_2.add(lblEstado);
-
-		txtrEstoEsUn = new JTextArea();
-		
-		txtrEstoEsUn.setBounds(0, 372, 600, 81);
-		panel.add(txtrEstoEsUn);
 
 		JComboBox comboBox = new JComboBox();
 		comboBox.setModel(new DefaultComboBoxModel(new String[] { "Tipos de estado" }));
@@ -158,13 +153,13 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	public void mostrarDatosIncidencia(String[] datos) {
 		System.out.println("Mostrando incidencia...");
 		System.out.println("Descripción: " + txtDescripcion.getText());
-		
 		txtDescripcion.setText(datos[0]); // Descripción
-		lblEstado.setText("Estado: " + datos[3]); // Estado
-		lblCampus.setText("Campus: " + datos[4]); // Campus
-		lblEdificio.setText("Edificio: " + datos[5]); // Edificio
-		lblAula.setText("Aula: " + datos[7]); // Aula
-		txtrEstoEsUn.setText(datos[8]);
+		lblEstado.setText("Estado: " + datos[1]); // Estado
+		lblCampus.setText("Campus: " + datos[2]); // Campus
+		lblEdificio.setText("Edificio: " + datos[3]); // Edificio
+		lblPiso.setText("Piso: " + datos[4]);
+		lblAula.setText("Aula: " + datos[5]);// Aula
+		
 		
 	}
 	@Override

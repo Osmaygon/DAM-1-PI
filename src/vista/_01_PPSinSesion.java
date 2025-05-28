@@ -208,7 +208,7 @@ public class _01_PPSinSesion extends JFrame implements Vista {
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
-		cargarIncidenciasDesdeBD();
+		
 	}
 
 	@Override

@@ -550,7 +550,7 @@ public class Modelo {
 
 	public String[] obtenerIncidenciaPorID(int id) {
 	    String[] incidencia = null;
-	    String sql = "SELECT descripcion, estado, campus, edificio,  FROM incidencias WHERE id_incidencia = ?";
+	    String sql = "SELECT descripcion, estado, campus, edificio,piso,aula  FROM incidencias WHERE id_incidencia = ?";
 
 	    try (var stmt = conexion.prepareStatement(sql)) {
 	        stmt.setInt(1, id); // Inserta el ID en el placeholder "?"
@@ -560,9 +560,10 @@ public class Modelo {
 	                incidencia = new String[8];
 	                incidencia[0] = rs.getString("descripcion");
 	                incidencia[1] = rs.getString("estado");
-	                incidencia[2] = String.valueOf(rs.getInt("campus"));
+	                incidencia[2] = rs.getString("campus");
 	                incidencia[3] = rs.getString("edificio");
-	                incidencia[4] = rs.getString("aula");
+	                incidencia[4] = rs.getString("piso");
+	                incidencia[5] = rs.getString("aula");
 	            }
 	        }
 

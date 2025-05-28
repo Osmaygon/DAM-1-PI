@@ -338,6 +338,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
+		
 	}
 
 	@Override
