@@ -2,13 +2,16 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -27,13 +30,16 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JButton btnInicio;
-	private JTextField txtCampusobligatorio;
+	private JTextField txtAula;
 	private JButton btnMisIncidencias;
 	private JButton btnReportarIncidencia;
 	private JButton btnNotificaciones;
 	private JButton btnImagenUsuario;
-	private JButton btnNewButton_2;
+	private JButton btnSubirIncidencia;
 	private JButton btnAyuda;
+	private JComboBox comboBoxCampus;
+	private JTextArea txtDescripcinobligatorio;
+	private JButton btnNewButton_1;
 
 	public _08_CrearIncidencia() {
 		setTitle("CrearIncidencia");
@@ -102,37 +108,89 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 		contentPane.add(panel);
 		panel.setLayout(null);
 
-		txtCampusobligatorio = new JTextField();
-		txtCampusobligatorio.setText("Campus (Obligatorio)");
-		txtCampusobligatorio.setBounds(20, 25, 174, 20);
-		panel.add(txtCampusobligatorio);
-		txtCampusobligatorio.setColumns(10);
+		txtAula = new JTextField();
+		txtAula.setText("Aula (opcional)");
+		txtAula.setBounds(395, 25, 144, 20);
+		panel.add(txtAula);
+		txtAula.setColumns(10);
+		txtAula.addMouseListener(new java.awt.event.MouseAdapter() {
+		    @Override
+		    public void mouseClicked(java.awt.event.MouseEvent e) {
+		        if (txtAula.getText().equals("Aula (opcional)")) {
+		            txtAula.setText("");
+		        }
+		    }
+		});
 
-		JComboBox comboBox = new JComboBox();
-		comboBox.setModel(new DefaultComboBoxModel(new String[] { "Aula" }));
-		comboBox.setBounds(467, 24, 98, 22);
-		panel.add(comboBox);
+		comboBoxCampus = new JComboBox();
+		comboBoxCampus.setModel(new DefaultComboBoxModel(new String[] {"Campus (Obligatorio)", "Campus Norte", "Campus Sur", "Campus Este", "Campus Oeste", "Campus Central"}));
+		comboBoxCampus.setBounds(20, 24, 132, 22);
+		panel.add(comboBoxCampus);
+		comboBoxCampus.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        String selected = (String) comboBoxCampus.getSelectedItem();
+		        if ("Campus (Obligatorio)".equals(selected)) {
+		            // Mostrar un mensaje o resetear la selección
+		            comboBoxCampus.setSelectedIndex(-1); // Quita la selección
+		            javax.swing.JOptionPane.showMessageDialog(null, "Por favor, selecciona un campus válido.");
+		        }
+		    }
+		});
+
 
 		JComboBox comboBox_1 = new JComboBox();
-		comboBox_1.setModel(new DefaultComboBoxModel(new String[] { "Piso" }));
-		comboBox_1.setBounds(359, 24, 98, 22);
+		comboBox_1.setModel(new DefaultComboBoxModel(new String[] {"Piso (opcional)", "1º Piso", "2º Piso", "3º Piso", "4º Piso", "5º Piso"}));
+		comboBox_1.setBounds(287, 24, 98, 22);
 		panel.add(comboBox_1);
 
 		JComboBox comboBox_2 = new JComboBox();
-		comboBox_2.setModel(new DefaultComboBoxModel(new String[] { "Edificio" }));
-		comboBox_2.setBounds(251, 24, 98, 22);
+		comboBox_2.setModel(new DefaultComboBoxModel(new String[] {"Edificio (opcional)", "Edificio A", "Edificio B", "Edificio C", "Edificio D", "Edificio E"}));
+		comboBox_2.setBounds(162, 24, 115, 22);
 		panel.add(comboBox_2);
 
-		JTextArea txtrDescripcinobligatorio = new JTextArea();
-		txtrDescripcinobligatorio.setText("Descripción (Obligatorio)");
-		txtrDescripcinobligatorio.setBounds(20, 56, 523, 121);
-		panel.add(txtrDescripcinobligatorio);
+		txtDescripcinobligatorio = new JTextArea();
+		txtDescripcinobligatorio.setText("Descripción (Obligatorio)");
+		txtDescripcinobligatorio.setBounds(20, 56, 523, 121);
+		panel.add(txtDescripcinobligatorio);
+		txtDescripcinobligatorio.addMouseListener(new java.awt.event.MouseAdapter() {
+		    @Override
+		    public void mouseClicked(java.awt.event.MouseEvent e) {
+		        if (txtDescripcinobligatorio.getText().equals("Descripción (Obligatorio)")) {
+		            txtDescripcinobligatorio.setText("");
+		        }
+		    }
+		});
 
 		JButton btnNewButton = new JButton("Imagen Previsualizada");
 		btnNewButton.setBounds(40, 205, 144, 108);
 		panel.add(btnNewButton);
 
-		JButton btnNewButton_1 = new JButton("Elegir archivo");
+		btnNewButton_1 = new JButton("Elegir archivo");
+		btnNewButton_1.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        JFileChooser fileChooser = new JFileChooser();
+		        fileChooser.setDialogTitle("Seleccionar imagen PNG");
+		        
+		        // Filtro solo para archivos PNG
+		        fileChooser.setAcceptAllFileFilterUsed(false);
+		        fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Imágenes", "png", "jpg"));
+
+		        int result = fileChooser.showOpenDialog(null);
+		        if (result == JFileChooser.APPROVE_OPTION) {
+		            File selectedFile = fileChooser.getSelectedFile();
+		            System.out.println("Archivo seleccionado: " + selectedFile.getAbsolutePath());
+
+		            // Mostrar la imagen en el botón de previsualización
+		            ImageIcon originalIcon = new ImageIcon(selectedFile.getAbsolutePath());
+		            Image scaledImage = originalIcon.getImage().getScaledInstance(
+		                btnNewButton.getWidth(), btnNewButton.getHeight(), Image.SCALE_SMOOTH);
+		            btnNewButton.setIcon(new ImageIcon(scaledImage));
+		            btnNewButton.setText("");
+		        }
+		    }
+		});
+
+
 		btnNewButton_1.setBounds(213, 222, 122, 23);
 		panel.add(btnNewButton_1);
 
@@ -149,14 +207,14 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 		btnAyuda.setBounds(20, 371, 91, 23);
 		panel.add(btnAyuda);
 
-		btnNewButton_2 = new JButton("Subir Incidencia");
-		btnNewButton_2.addActionListener(new ActionListener() {
+		btnSubirIncidencia = new JButton("Subir Incidencia");
+		btnSubirIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(8, 7, -1);
 			}
 		});
-		btnNewButton_2.setBounds(487, 365, 122, 34);
-		panel.add(btnNewButton_2);
+		btnSubirIncidencia.setBounds(487, 365, 122, 34);
+		panel.add(btnSubirIncidencia);
 	}
 
 	@Override

@@ -69,6 +69,7 @@ public class Controlador {
 	 */
 	public void login(String usr, String pwd) {
 		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
+		((_07_MisIncidencias) misVistas[7]).setUsrActual(usr);
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
@@ -79,7 +80,6 @@ public class Controlador {
 		}
 
 	}
-	 
 
 	/**
 	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción

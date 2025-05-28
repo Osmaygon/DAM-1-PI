@@ -117,6 +117,26 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 		comboCampus.setToolTipText("Campus");
 		comboCampus.setBounds(165, 60, 87, 21);
 		contentPane.add(comboCampus);
+		comboCampus.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
+		        cargarCampus();
+		    }
+		    
+		    private void cargarCampus() {
+			    comboCampus.removeAllItems();
+			    comboCampus.addItem("Campus");
+
+			    String[] campusArray = miModelo.obtenerCampus(); 
+
+			    for (String campus : campusArray) {
+			        comboCampus.addItem(campus);
+			    }
+			}
+
+		    public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
+
+		    public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
+		});
 
 		comboEdificio = new JComboBox();
 		comboEdificio.setModel(new DefaultComboBoxModel(new String[] { "Edificio" }));
@@ -151,6 +171,25 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 		btnAplicar = new JButton("Aplicar");
 		btnAplicar.setBounds(456, 91, 85, 21);
 		contentPane.add(btnAplicar);
+		btnAplicar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String campus = comboCampus.getSelectedItem().toString();
+				String edificio = comboEdificio.getSelectedItem().toString();
+				String piso = comboPiso.getSelectedItem().toString();
+				String aula = comboAula.getSelectedItem().toString();
+				String fecha = comboFecha.getSelectedItem().toString();
+				String estado = comboEstado.getSelectedItem().toString();
+
+				String[][] incidencias = miModelo.MisIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
+
+				DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+				modelo.setRowCount(0); // Limpiar la tabla antes de rellenar
+
+				for (String[] fila : incidencias) {
+					modelo.addRow(fila);
+				}
+			}
+		});
 
 		lblFiltros = new JLabel("Filtros");
 		lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
@@ -189,6 +228,7 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 	 */
 	public void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+		modelo.setRowCount(0);
 		for (String[] fila : miModelo.obtenerMisIncidencias()) {
 			modelo.addRow(fila);
 		}
@@ -203,6 +243,10 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 	@Override
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
+	}
+	
+	public void setUsrActual(String usuario) {
+	    miModelo.setUsrActual(usuario);
 	}
 
 }

@@ -754,5 +754,55 @@ public class Modelo {
 
 		return resultados.toArray(new String[0][0]);
 	}
+	
+	
+	public String[][] MisIncidenciasFiltradas(String campus, String edificio, String piso, String aula, String fecha, String estado) {
+        List<String[]> resultados = new ArrayList<>();
 
+        try {
+            // Construir la consulta base con filtro por usuario
+            String sql = "SELECT descripcion, fecha, me_gusta, estado FROM incidencias WHERE usuario = ?";
+
+            // Añadir filtros si no son los valores por defecto
+            if (!campus.equals("Campus")) sql += " AND campus = ?";
+            if (!edificio.equals("Edificio")) sql += " AND edificio = ?";
+            if (!piso.equals("Piso")) sql += " AND piso = ?";
+            if (!aula.equals("Aula")) sql += " AND aula = ?";
+            if (!fecha.equals("Fecha")) sql += " AND fecha = ?";
+            if (!estado.equals("Estado")) sql += " AND estado = ?";
+
+            PreparedStatement ps = conexion.prepareStatement(sql);
+            ps.setString(1, usrActual);
+            int paramIndex = 1;
+            ps.setString(paramIndex++, usrActual);  // FILTRAR POR USUARIO
+
+            if (!campus.equals("Campus")) ps.setString(paramIndex++, campus);
+            if (!edificio.equals("Edificio")) ps.setString(paramIndex++, edificio);
+            if (!piso.equals("Piso")) ps.setString(paramIndex++, piso);
+            if (!aula.equals("Aula")) ps.setString(paramIndex++, aula);
+            if (!fecha.equals("Fecha")) ps.setString(paramIndex++, fecha);
+            if (!estado.equals("Estado")) ps.setString(paramIndex++, estado);
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                resultados.add(new String[] {
+                    rs.getString("descripcion"),
+                    rs.getString("fecha"),
+                    rs.getString("likes"),
+                    rs.getString("estado")
+                });
+            }
+
+            rs.close();
+            ps.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return resultados.toArray(new String[0][]);
+    }
 }
+
+
