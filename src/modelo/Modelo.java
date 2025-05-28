@@ -9,10 +9,12 @@ import java.io.IOException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -498,52 +500,62 @@ public class Modelo {
 	 * @return
 	 */
 	public List<String[]> obtenerIncidenciasNotificaciones(String tabla, String campus, String edificio, String piso,
-	        String aula, String fecha, String estado) {
+			String aula, String fecha, String estado) {
 
-	    List<String[]> Notificaciones = new ArrayList<>();
+		List<String[]> Notificaciones = new ArrayList<>();
 
-	    StringBuilder sql = new StringBuilder(
-	        "SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA FROM "
-	        + tabla + " WHERE USUARIO_CORREO = ?)"
-	    );
+		StringBuilder sql = new StringBuilder(
+				"SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA FROM "
+						+ tabla + " WHERE USUARIO_CORREO = ?)");
 
-	    if (!campus.equals("Todos")) sql.append(" AND CAMPUS = ?");
-	    if (!edificio.equals("Todos")) sql.append(" AND EDIFICIO = ?");
-	    if (!piso.equals("Todos")) sql.append(" AND PISO = ?");
-	    if (!aula.equals("Todos")) sql.append(" AND AULA = ?");
-	    if (!fecha.equals("Todos")) sql.append(" AND FECHA = ?");
-	    if (!estado.equals("Todos")) sql.append(" AND ESTADO = ?");
+		if (!campus.equals("Todos"))
+			sql.append(" AND CAMPUS = ?");
+		if (!edificio.equals("Todos"))
+			sql.append(" AND EDIFICIO = ?");
+		if (!piso.equals("Todos"))
+			sql.append(" AND PISO = ?");
+		if (!aula.equals("Todos"))
+			sql.append(" AND AULA = ?");
+		if (!fecha.equals("Todos"))
+			sql.append(" AND FECHA = ?");
+		if (!estado.equals("Todos"))
+			sql.append(" AND ESTADO = ?");
 
-	    try (var stmt = conexion.prepareStatement(sql.toString())) {
+		try (var stmt = conexion.prepareStatement(sql.toString())) {
 
-	        int paramIndex = 1;
-	        stmt.setString(paramIndex++, usrActual);
+			int paramIndex = 1;
+			stmt.setString(paramIndex++, usrActual);
 
-	        if (!campus.equals("Todos")) stmt.setString(paramIndex++, campus);
-	        if (!edificio.equals("Todos")) stmt.setString(paramIndex++, edificio);
-	        if (!piso.equals("Todos")) stmt.setString(paramIndex++, piso);
-	        if (!aula.equals("Todos")) stmt.setString(paramIndex++, aula);
-	        if (!fecha.equals("Todos")) stmt.setString(paramIndex++, fecha);
-	        if (!estado.equals("Todos")) stmt.setString(paramIndex++, estado);
+			if (!campus.equals("Todos"))
+				stmt.setString(paramIndex++, campus);
+			if (!edificio.equals("Todos"))
+				stmt.setString(paramIndex++, edificio);
+			if (!piso.equals("Todos"))
+				stmt.setString(paramIndex++, piso);
+			if (!aula.equals("Todos"))
+				stmt.setString(paramIndex++, aula);
+			if (!fecha.equals("Todos"))
+				stmt.setString(paramIndex++, fecha);
+			if (!estado.equals("Todos"))
+				stmt.setString(paramIndex++, estado);
 
-	        try (var rs = stmt.executeQuery()) {
-	            while (rs.next()) {
-	                String[] fila = new String[4];
-	                fila[0] = rs.getString("DESCRIPCION");
-	                fila[1] = rs.getString("FECHA");
-	                fila[2] = rs.getString("ME_GUSTA");
-	                fila[3] = rs.getString("ESTADO");
-	                Notificaciones.add(fila);
-	            }
-	        }
+			try (var rs = stmt.executeQuery()) {
+				while (rs.next()) {
+					String[] fila = new String[4];
+					fila[0] = rs.getString("DESCRIPCION");
+					fila[1] = rs.getString("FECHA");
+					fila[2] = rs.getString("ME_GUSTA");
+					fila[3] = rs.getString("ESTADO");
+					Notificaciones.add(fila);
+				}
+			}
 
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 
-	    return Notificaciones;
+		return Notificaciones;
 	}
-
 
 	/**
 	 * Metodo para recibir la información de la tabla ayuda de la base de datos
@@ -830,69 +842,98 @@ public class Modelo {
 	}
 
 	public String[][] IncidenciasNotificadasFiltradas(String campus, String edificio, String piso, String aula,
-	        String fecha, String estado, String tabla) {
+			String fecha, String estado, String tabla) {
 
-	    List<String[]> resultados = new ArrayList<>();
+		List<String[]> resultados = new ArrayList<>();
 
-	    try {
-	        // Determinar tabla base según comboFavoritos
-	        String tablaBase = tabla.equalsIgnoreCase("favoritos") ? "favoritos" : "notificar";
+		try {
+			// Determinar tabla base según comboFavoritos
+			String tablaBase = tabla.equalsIgnoreCase("favoritos") ? "favoritos" : "notificar";
 
-	        String sql = "SELECT i.descripcion, i.fecha, i.me_gusta, i.estado " +
-	                     "FROM " + tablaBase + " n " +
-	                     "JOIN incidencias i ON n.incidencias_id_incidencia = i.id_incidencia " +
-	                     "WHERE n.usuario_correo = ?";
+			String sql = "SELECT i.descripcion, i.fecha, i.me_gusta, i.estado " + "FROM " + tablaBase + " n "
+					+ "JOIN incidencias i ON n.incidencias_id_incidencia = i.id_incidencia "
+					+ "WHERE n.usuario_correo = ?";
 
-	        if (!campus.equals("Campus"))
-	            sql += " AND i.campus = ?";
-	        if (!edificio.equals("Edificio"))
-	            sql += " AND i.edificio = ?";
-	        if (!piso.equals("Piso"))
-	            sql += " AND i.piso = ?";
-	        if (!aula.equals("Aula"))
-	            sql += " AND i.aula = ?";
-	        if (!fecha.equals("Fecha"))
-	            sql += " AND i.fecha = ?";
-	        if (!estado.equals("Estado"))
-	            sql += " AND i.estado = ?";
+			if (!campus.equals("Campus"))
+				sql += " AND i.campus = ?";
+			if (!edificio.equals("Edificio"))
+				sql += " AND i.edificio = ?";
+			if (!piso.equals("Piso"))
+				sql += " AND i.piso = ?";
+			if (!aula.equals("Aula"))
+				sql += " AND i.aula = ?";
+			if (!fecha.equals("Fecha"))
+				sql += " AND i.fecha = ?";
+			if (!estado.equals("Estado"))
+				sql += " AND i.estado = ?";
 
-	        PreparedStatement ps = conexion.prepareStatement(sql);
-	        int paramIndex = 1;
+			PreparedStatement ps = conexion.prepareStatement(sql);
+			int paramIndex = 1;
 
-	        ps.setString(paramIndex++, usrActual); // correo del usuario
+			ps.setString(paramIndex++, usrActual); // correo del usuario
 
-	        if (!campus.equals("Campus"))
-	            ps.setString(paramIndex++, campus);
-	        if (!edificio.equals("Edificio"))
-	            ps.setString(paramIndex++, edificio);
-	        if (!piso.equals("Piso"))
-	            ps.setString(paramIndex++, piso);
-	        if (!aula.equals("Aula"))
-	            ps.setString(paramIndex++, aula);
-	        if (!fecha.equals("Fecha"))
-	            ps.setString(paramIndex++, fecha);
-	        if (!estado.equals("Estado"))
-	            ps.setString(paramIndex++, estado);
+			if (!campus.equals("Campus"))
+				ps.setString(paramIndex++, campus);
+			if (!edificio.equals("Edificio"))
+				ps.setString(paramIndex++, edificio);
+			if (!piso.equals("Piso"))
+				ps.setString(paramIndex++, piso);
+			if (!aula.equals("Aula"))
+				ps.setString(paramIndex++, aula);
+			if (!fecha.equals("Fecha"))
+				ps.setString(paramIndex++, fecha);
+			if (!estado.equals("Estado"))
+				ps.setString(paramIndex++, estado);
 
-	        ResultSet rs = ps.executeQuery();
+			ResultSet rs = ps.executeQuery();
 
-	        while (rs.next()) {
-	            resultados.add(new String[] {
-	                rs.getString("descripcion"),
-	                rs.getString("fecha"),
-	                rs.getString("me_gusta"),
-	                rs.getString("estado")
-	            });
-	        }
+			while (rs.next()) {
+				resultados.add(new String[] { rs.getString("descripcion"), rs.getString("fecha"),
+						rs.getString("me_gusta"), rs.getString("estado") });
+			}
 
-	        rs.close();
-	        ps.close();
+			rs.close();
+			ps.close();
 
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 
-	    return resultados.toArray(new String[0][]);
+		return resultados.toArray(new String[0][]);
+	}
+
+	public boolean CrearIncidencia(String campus, String edificio, String piso, String aula, String descripcion) {
+		String sql = "INSERT INTO incidencias (nombre, estado, edificio, piso, aula, descripcion, fecha, campus, ranking, USR, usuario_correo, me_gusta) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+		try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+			String nombre = "incidencia"; 
+			String estado = "pendiente";
+			int ranking = 0;
+			int me_gusta = 0;
+			String usr = usrActual; 
+			Date fechaHoy = Date.valueOf(LocalDate.now()); 
+
+			ps.setString(1, nombre);
+			ps.setString(2, estado);
+			ps.setString(3, edificio);
+			ps.setString(4, piso);
+			ps.setString(5, aula);
+			ps.setString(6, descripcion);
+			ps.setDate(7, fechaHoy);
+			ps.setString(8, campus);
+			ps.setInt(9, ranking);
+			ps.setString(10, usr);
+			ps.setString(11, usr);
+			ps.setInt(12, me_gusta);
+
+			int filasInsertadas = ps.executeUpdate();
+			return filasInsertadas > 0;
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
 	}
 
 }

@@ -194,10 +194,6 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 		btnNewButton_1.setBounds(213, 222, 122, 23);
 		panel.add(btnNewButton_1);
 
-		JButton btnNewButton_1_1 = new JButton("Cargar imagen");
-		btnNewButton_1_1.setBounds(213, 259, 122, 23);
-		panel.add(btnNewButton_1_1);
-
 		btnAyuda = new JButton("Ayuda");
 		btnAyuda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
