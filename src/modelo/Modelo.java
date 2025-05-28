@@ -10,6 +10,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -550,7 +551,7 @@ public class Modelo {
 
 	public String[] obtenerIncidenciaPorID(int id) {
 	    String[] incidencia = null;
-	    String sql = "SELECT descripcion, estado, campus, edificio,piso,aula  FROM incidencias WHERE id_incidencia = ?";
+	    String sql = "SELECT id_incidencia,descripcion, estado, campus, edificio,piso,aula  FROM incidencias WHERE id_incidencia = ?";
 
 	    try (var stmt = conexion.prepareStatement(sql)) {
 	        stmt.setInt(1, id); // Inserta el ID en el placeholder "?"
@@ -564,6 +565,8 @@ public class Modelo {
 	                incidencia[3] = rs.getString("edificio");
 	                incidencia[4] = rs.getString("piso");
 	                incidencia[5] = rs.getString("aula");
+	                incidencia[6] = rs.getString("id_incidencia");
+	                
 	            }
 	        }
 
@@ -573,4 +576,22 @@ public class Modelo {
 
 	    return incidencia;
 	}
+	
+	public boolean eliminarIncidencia(int idIncidencia) {
+		 String sql = "DELETE FROM incidencias WHERE id_incidencia = ?";
+	        
+	        try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+	            stmt.setInt(1, idIncidencia); // Asigna el ID de la incidencia al placeholder
+
+	            int filasAfectadas = stmt.executeUpdate(); // Ejecuta la consulta DELETE
+
+	            // Si filasAfectadas es 1, significa que se eliminó una fila
+	            return filasAfectadas > 0; // Devuelve true si se eliminó al menos una fila
+	            
+	        } catch (SQLException e) {
+	            System.err.println("Error al eliminar la incidencia con ID: " + idIncidencia);
+	            e.printStackTrace(); // Imprime la traza del error para depuración
+	            return false; // Devuelve false en caso de error
+	        }
+	    }
 }

@@ -109,5 +109,24 @@ public void actualizarTablas(){
 	    
 	    
 	}
+	
+	  public void eliminarIncidenciaPorUsuario(int idIncidenciaAeliminar) {
+	        // Podrías añadir una confirmación al usuario antes de eliminar (en la vista)
+	        // Ejemplo: int confirmacion = JOptionPane.showConfirmDialog(null, "¿Está seguro de eliminar esta incidencia?", "Confirmar eliminación", JOptionPane.YES_NO_OPTION);
+	        // if (confirmacion == JOptionPane.YES_OPTION) {
+
+	            boolean eliminada = miModelo.eliminarIncidencia(idIncidenciaAeliminar);
+
+	            if (eliminada) {
+	                System.out.println("Incidencia con ID " + idIncidenciaAeliminar + " eliminada exitosamente.");
+	                // Aquí, podrías notificar a la vista para que actualice la tabla
+	                // por ejemplo: miVistaPrincipal.actualizarTablaIncidencias();
+	                // O mostrar un mensaje de éxito
+	            } else {
+	                System.out.println("No se pudo eliminar la incidencia con ID " + idIncidenciaAeliminar + ".");
+	                // Mostrar un mensaje de error en la UI si el ID no existe o hubo un problema
+	            }
+	        // }
+	    }
 
 }

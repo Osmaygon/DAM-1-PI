@@ -11,12 +11,15 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
 
 import controlador.Controlador;
 import modelo.Modelo;
+import javax.swing.JTextField;
+
 
 public class _11_IncidenciaIndividual extends JFrame implements Vista {
 
@@ -39,6 +42,13 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	private JButton btnReportarIncidencia;
 	private JButton btnNotificaciones;
 	private JLabel lblPiso;
+	private JTextField txtCampus;
+	private JTextField txtEdificio;
+	private JTextField txtPiso;
+	private JTextField txtAula;
+	
+	 private int idIncidenciaActual;
+	 private JLabel lblIDincidencia;
 
 	public _11_IncidenciaIndividual() {
 		setTitle("IncidenciaIndividual");
@@ -66,28 +76,57 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		panel.setBounds(100, 45, 600, 453);
 		contentPane.add(panel);
 		panel.setLayout(null);
+		
+				txtDescripcion = new JTextArea();
+				txtDescripcion.setBackground(new Color(255, 255, 255));
+				
+						txtDescripcion.setBounds(0, 315, 600, 138);
+						panel.add(txtDescripcion);
 
 		panel_1 = new JPanel();
 		panel_1.setBounds(0, 0, 459, 30);
 		panel.add(panel_1);
+		panel_1.setLayout(null);
 
 		lblCampus = new JLabel("Campus");
+		lblCampus.setBounds(36, 5, 55, 14);
 		panel_1.add(lblCampus);
 
 		lblEdificio = new JLabel("Edificio");
+		lblEdificio.setBounds(138, 5, 44, 14);
 		panel_1.add(lblEdificio);
 
 		lblPiso = new JLabel("Piso");
+		lblPiso.setBounds(229, 5, 34, 14);
 		panel_1.add(lblPiso);
 
 		lblAula = new JLabel("Aula");
+		lblAula.setBounds(327, 5, 37, 14);
 		panel_1.add(lblAula);
-
-		txtDescripcion = new JTextArea();
-		txtDescripcion.setBackground(new Color(255, 255, 255));
-
-		txtDescripcion.setBounds(0, 315, 600, 138);
-		panel.add(txtDescripcion);
+		
+		txtCampus = new JTextField();
+		txtCampus.setBounds(84, 2, 44, 20);
+		panel_1.add(txtCampus);
+		txtCampus.setColumns(10);
+		
+		txtEdificio = new JTextField();
+		txtEdificio.setBounds(181, 2, 38, 20);
+		panel_1.add(txtEdificio);
+		txtEdificio.setColumns(10);
+		
+		txtPiso = new JTextField();
+		txtPiso.setBounds(259, 2, 44, 20);
+		panel_1.add(txtPiso);
+		txtPiso.setColumns(10);
+		
+		txtAula = new JTextField();
+		txtAula.setBounds(357, 2, 38, 20);
+		panel_1.add(txtAula);
+		txtAula.setColumns(10);
+		
+		lblIDincidencia = new JLabel("");
+		lblIDincidencia.setBounds(405, 5, 46, 14);
+		panel_1.add(lblIDincidencia);
 
 		lblIMG = new JLabel("");
 		lblIMG.setIcon(new ImageIcon(_11_IncidenciaIndividual.class.getResource("/img/rotura de ninio.png")));
@@ -106,9 +145,9 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		comboBox.setBounds(100, 509, 142, 22);
 		contentPane.add(comboBox);
 
-		JButton btnNewButton = new JButton("Confirmar cambios");
-		btnNewButton.setBounds(558, 509, 142, 23);
-		contentPane.add(btnNewButton);
+		JButton btnModificar = new JButton("Confirmar cambios");
+		btnModificar.setBounds(509, 509, 142, 23);
+		contentPane.add(btnModificar);
 
 		btnMisIncidencias = new JButton("Mis Incidencias");
 		btnMisIncidencias.addActionListener(new ActionListener() {
@@ -149,17 +188,45 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		});
 		btnImagen.setBounds(705, 11, 69, 23);
 		contentPane.add(btnImagen);
+		
+		JButton btnEliminar = new JButton("Eliminar");
+		btnEliminar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int confirmacion = JOptionPane.showConfirmDialog(
+	                    null, // Componente padre para el diálogo (null para centrarlo)
+	                    "¿Está seguro de que desea eliminar la incidencia con ID: " + idIncidenciaActual + "?",
+	                    "Confirmar Eliminación",
+	                    JOptionPane.YES_NO_OPTION,
+	                    JOptionPane.WARNING_MESSAGE // Ícono de advertencia
+	                );
+
+	                // Si el usuario confirma (hace clic en "Sí")
+	                if (confirmacion == JOptionPane.YES_OPTION) {
+	                    // 2. Llamar al método del controlador para eliminar la incidencia
+	                    // Es el controlador quien tiene la lógica para comunicarse con el Modelo.
+	                    miControlador.eliminarIncidenciaPorUsuario(idIncidenciaActual);
+
+	                    // 3. Después de solicitar la eliminación, cerrar esta ventana de detalle
+	                    // Esto asume que la eliminación fue exitosa (el controlador se encargará de esto)
+	                     // Cierra esta ventana (_11_IncidenciaIndividual)
+	                }
+	            }
+	        });
+		
+		btnEliminar.setBounds(340, 509, 89, 22);
+		contentPane.add(btnEliminar);
 	}
 	public void mostrarDatosIncidencia(String[] datos) {
 		System.out.println("Mostrando incidencia...");
 		System.out.println("Descripción: " + txtDescripcion.getText());
 		txtDescripcion.setText(datos[0]); // Descripción
-		lblEstado.setText("Estado: " + datos[1]); // Estado
-		lblCampus.setText("Campus: " + datos[2]); // Campus
-		lblEdificio.setText("Edificio: " + datos[3]); // Edificio
-		lblPiso.setText("Piso: " + datos[4]);
-		lblAula.setText("Aula: " + datos[5]);// Aula
-		
+		lblEstado.setText(datos[1]); // Estado
+		txtCampus.setText(datos[2]); // Campus
+		txtEdificio.setText(datos[3]); // Edificio
+		txtPiso.setText(datos[4]);
+		txtAula.setText(datos[5]);// Aula
+		lblIDincidencia.setText(datos[6]);
+		 idIncidenciaActual = Integer.parseInt(datos[6]);		
 		
 	}
 	@Override
