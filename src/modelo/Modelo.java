@@ -187,7 +187,7 @@ public class Modelo {
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
-			return null;
+			return rol;
 		}
 		return rol;
 	}
@@ -556,9 +556,9 @@ public class Modelo {
 			stmt.setString(1, usr);
 			try (var rs = stmt.executeQuery()) {
 				int i = 0;
-	            while (rs.next() && i < 2) {
-	                preguntas[i++] = rs.getString("TEXTO_SEGURIDAD");
-	            }
+				while (rs.next() && i < 2) {
+					preguntas[i++] = rs.getString("TEXTO_SEGURIDAD");
+				}
 			}
 
 		} catch (SQLException e) {
@@ -571,20 +571,32 @@ public class Modelo {
 		String[] respuestas = new String[2];
 		String sql = "SELECT RESPUESTA FROM RELLENAR WHERE USUARIO_CORREO = ?";
 
-	try (var stmt = conexion.prepareStatement(sql)) {
+		try (var stmt = conexion.prepareStatement(sql)) {
 
-		stmt.setString(1, usr);
-		try (var rs = stmt.executeQuery()) {
-			int i = 0;
-            while (rs.next() && i < 2) {
-                respuestas[i++] = rs.getString("RESPUESTA");
-            }
+			stmt.setString(1, usr);
+			try (var rs = stmt.executeQuery()) {
+				int i = 0;
+				while (rs.next() && i < 2) {
+					respuestas[i++] = rs.getString("RESPUESTA");
+				}
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
 		}
-
-	} catch (SQLException e) {
-		e.printStackTrace();
+		return respuestas;
 	}
-	return respuestas;
+
+	public void setNewPwd(String pwd) {
+		String sql = "UPDATE USERS SET PWD = ? WHERE USR = ?";
+		String pwdHash = hashearPwd(pwd);
+		try (var ps = conexion.prepareStatement(sql)) {
+			ps.setString(1, pwdHash);
+			ps.setString(2, usrActual);
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 	}
 
 }
