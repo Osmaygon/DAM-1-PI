@@ -12,6 +12,7 @@ import vista._03_InicioSesion;
 import vista._06_PPSesionUsuario;
 import vista._07_MisIncidencias;
 import vista._09_Notificaciones;
+import vista._11_IncidenciaIndividual;
 import vista._12_PPSesionAdmin;
 import vista._14_PanelModificacion;
 
@@ -68,19 +69,22 @@ public class Controlador {
 	 * @param pwd
 	 */
 	public void login(String usr, String pwd) {
-		miModelo.cargarBD();
-		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
-		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
-		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
-		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
-		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
 		String rol = miModelo.comprobarLogin(usr, pwd);
 		if (rol != null && !rol.isEmpty()) {
 			miVista.actualizar(rol);
+			actualizarTablas();
+		}else {
+			miVista.actualizar("");
 		}
 
 	}
-
+public void actualizarTablas(){
+	((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
+	((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
+	((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
+	((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
+	((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
+}
 	/**
 	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción
 	 * seleccionada por el usuario.
@@ -95,6 +99,14 @@ public class Controlador {
 		String tipoTabla = opcionCombo.equals("Favoritos") ? "FAVORITOS" : "NOTIFICAR";
 		List<String[]> resultados = miModelo.obtenerIncidenciasNotificaciones(tipoTabla);
 		((_09_Notificaciones) misVistas[9]).actualizarIncidenciasNotificar(resultados);
+	}
+
+	public void seleccionarIncidencia(int idIncidencia) {
+	    String[] datos = miModelo.obtenerIncidenciaPorID(idIncidencia);
+	    ((_11_IncidenciaIndividual) misVistas[11]).mostrarDatosIncidencia(datos);
+	    ((_11_IncidenciaIndividual) misVistas[11]).setVisible(true);
+	    
+	    
 	}
 
 }

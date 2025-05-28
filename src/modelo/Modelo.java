@@ -33,7 +33,7 @@ public class Modelo {
 
 	// intento la conexion con la base de datos
 	public Modelo() {
-
+		cargarBD();
 	}
 
 	/**
@@ -293,16 +293,17 @@ public class Modelo {
 	 */
 	public List<String[]> obtenerIncidenciasSesionUsuario() {
 		List<String[]> IncidenciasSinSesion = new ArrayList<>();
-		String sql = "SELECT descripcion, fecha, me_gusta, estado FROM incidencias";
+		String sql = "SELECT id_incidencia, descripcion, fecha, me_gusta, estado FROM incidencias";
 
 		try (var stmt = conexion.prepareStatement(sql); var rs = stmt.executeQuery()) {
 
 			while (rs.next()) {
-				String[] fila = new String[4];
-				fila[0] = rs.getString("descripcion");
-				fila[1] = rs.getString("fecha");
-				fila[2] = rs.getString("me_gusta");
-				fila[3] = rs.getString("estado");
+				String[] fila = new String[5];
+				fila[0] = rs.getString("id_incidencia");
+				fila[1] = rs.getString("descripcion");
+				fila[2] = rs.getString("fecha");
+				fila[3] = rs.getString("me_gusta");
+				fila[4] = rs.getString("estado");
 				IncidenciasSinSesion.add(fila);
 			}
 
@@ -547,4 +548,28 @@ public class Modelo {
 		return ObtenerAyuda;
 	}
 
+	public String[] obtenerIncidenciaPorID(int id) {
+	    String[] incidencia = null;
+	    String sql = "SELECT descripcion, estado, campus, edificio,  FROM incidencias WHERE id_incidencia = ?";
+
+	    try (var stmt = conexion.prepareStatement(sql)) {
+	        stmt.setInt(1, id); // Inserta el ID en el placeholder "?"
+
+	        try (var rs = stmt.executeQuery()) {
+	            if (rs.next()) {
+	                incidencia = new String[8];
+	                incidencia[0] = rs.getString("descripcion");
+	                incidencia[1] = rs.getString("estado");
+	                incidencia[2] = String.valueOf(rs.getInt("campus"));
+	                incidencia[3] = rs.getString("edificio");
+	                incidencia[4] = rs.getString("aula");
+	            }
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return incidencia;
+	}
 }

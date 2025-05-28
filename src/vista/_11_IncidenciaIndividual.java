@@ -85,7 +85,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 
 		txtDescripcion = new JTextArea();
 		txtDescripcion.setBackground(new Color(255, 255, 255));
-		txtDescripcion.setText("Muchisimo texto porque esto es una muy grande descripcion y ya");
+
 		txtDescripcion.setBounds(0, 315, 600, 57);
 		panel.add(txtDescripcion);
 
@@ -102,8 +102,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		panel_2.add(lblEstado);
 
 		txtrEstoEsUn = new JTextArea();
-		txtrEstoEsUn.setText(
-				"Esto es un justificacion escrita por un administrad. si eres administrador\r\n puedes cambiarladirectamente haciendo dobleclick en la justificacion");
+		
 		txtrEstoEsUn.setBounds(0, 372, 600, 81);
 		panel.add(txtrEstoEsUn);
 
@@ -156,7 +155,18 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		btnImagen.setBounds(705, 11, 69, 23);
 		contentPane.add(btnImagen);
 	}
-
+	public void mostrarDatosIncidencia(String[] datos) {
+		System.out.println("Mostrando incidencia...");
+		System.out.println("Descripción: " + txtDescripcion.getText());
+		
+		txtDescripcion.setText(datos[0]); // Descripción
+		lblEstado.setText("Estado: " + datos[3]); // Estado
+		lblCampus.setText("Campus: " + datos[4]); // Campus
+		lblEdificio.setText("Edificio: " + datos[5]); // Edificio
+		lblAula.setText("Aula: " + datos[7]); // Aula
+		txtrEstoEsUn.setText(datos[8]);
+		
+	}
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;

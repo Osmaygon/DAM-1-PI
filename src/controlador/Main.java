@@ -59,6 +59,7 @@ public class Main {
 //		((_07_MisIncidencias) misVistas[7]).setVisible(true);
 		((_03_InicioSesion) misVistas[3]).setVisible(true);
 //		((_12_PPSesionAdmin) misVistas[12]).setVisible(true);
+//		((_06_PPSesionUsuario) misVistas[6]).setVisible(true);
 //		((_00_Ayuda) misVistas[00]).setVisible(true);
 	}
 }

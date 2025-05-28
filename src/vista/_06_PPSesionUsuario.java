@@ -19,6 +19,8 @@ import javax.swing.table.DefaultTableModel;
 
 import controlador.Controlador;
 import modelo.Modelo;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class _06_PPSesionUsuario extends JFrame implements Vista {
 
@@ -113,8 +115,27 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		 * se muestran los datos de la tabla incidencias de la base de datos
 		 */
 		DefaultTableModel modeloTabla = new DefaultTableModel(
-				new String[] { "Descripcion", "Fecha", "Likes", "Estado" }, 0);
+				new String[] { "ID", "Descripcion", "Fecha", "Likes", "Estado" }, 0);
 		tableIncidencias = new JTable(modeloTabla);
+		tableIncidencias.getColumnModel().getColumn(0).setMinWidth(0);
+		tableIncidencias.getColumnModel().getColumn(0).setMaxWidth(0);
+		tableIncidencias.getColumnModel().getColumn(0).setWidth(0);
+	
+		tableIncidencias.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				miControlador.cambiarVentana(6, 11, -1);
+				JTable target = (JTable) e.getSource();
+				int selectedRow = target.getSelectedRow();
+				if (selectedRow >= 0) {
+		            int id = Integer.parseInt(target.getValueAt(selectedRow, 0).toString()); // Columna 0 = ID
+		            miControlador.seleccionarIncidencia(id);
+		            
+		            miControlador.cambiarVentana(6, 11, -1);
+		           
+				}
+			}
+		});
 		scrollPane.setViewportView(tableIncidencias);
 
 		comboCampus = new JComboBox();
