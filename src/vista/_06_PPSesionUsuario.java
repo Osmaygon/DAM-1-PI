@@ -297,40 +297,38 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 
 		btnFav = new JButton("");
 		btnFav.addActionListener(new ActionListener() {
-			 public void actionPerformed(ActionEvent e) {
-			        int selectedRow = tableIncidencias.getSelectedRow();
+		    public void actionPerformed(ActionEvent e) {
+		        int selectedRow = tableIncidencias.getSelectedRow();
 
-			        if (selectedRow >= 0) {
-			            int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
-
-			            boolean exito = miModelo.marcarFavorito(miModelo.getUsrActual(), idIncidencia); // necesitas el idUsuario
-
-			            if (exito) {
-			                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "¡Incidencia marcada como favorita!", "Favorito", JOptionPane.INFORMATION_MESSAGE);
-			            } 
-			        } else {
-			            JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una incidencia primero.", "Atención", JOptionPane.WARNING_MESSAGE);
-			        }
-			    }
-			});
+		        if (selectedRow >= 0) {
+		            int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+		            miModelo.marcarFavorito(miModelo.getUsrActual(), idIncidencia); // Mensajes ya se manejan dentro
+		        } else {
+		            JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una incidencia primero.", "Atención", JOptionPane.WARNING_MESSAGE);
+		        }
+		    }
+		});
 		btnFav.setBounds(32, 205, 65, 60);
 		panel.add(btnFav);
 		btnFav.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Favorito.png")));
-
 		btnNotificar = new JButton("");
 		btnNotificar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		    public void actionPerformed(ActionEvent e) {
 		        int selectedRow = tableIncidencias.getSelectedRow();
+
 		        if (selectedRow >= 0) {
 		            int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
 
-		            boolean exito = miModelo.notificarIncidencia(miModelo.getUsrActual(), idIncidencia); // Asegúrate de tener el ID del usuario actual
+		            boolean exito = miModelo.notificarIncidencia(miModelo.getUsrActual(), idIncidencia);
 
-		            if (exito) {
-		                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Incidencia notificada correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-		            } 
+		            // Ya no mostramos mensaje aquí, porque el método se encarga
 		        } else {
-		            JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una incidencia para notificar.", "Aviso", JOptionPane.WARNING_MESSAGE);
+		            JOptionPane.showMessageDialog(
+		                _06_PPSesionUsuario.this,
+		                "Selecciona una incidencia para notificar.",
+		                "Atención",
+		                JOptionPane.WARNING_MESSAGE
+		            );
 		        }
 		    }
 		});
@@ -339,6 +337,30 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		panel.add(btnNotificar);
 
 		btnEstado = new JButton("");
+		btnEstado.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+		        int selectedRow = tableIncidencias.getSelectedRow();
+
+		        if (selectedRow >= 0) {
+		            int id = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+
+		            // Llamada al modelo para aumentar el like
+		            boolean exito = miModelo.sumarRankingIncidencia(id);
+
+		            if (exito) {
+		                // Refrescar la tabla después de actualizar
+		                cargarIncidenciasDesdeBD();
+		                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "¡Has votado para que esta incidencia suba en el ranking!", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+		            } else {
+		                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "No se pudo aumentar el ranking en la base de datos.", "Error", JOptionPane.ERROR_MESSAGE);
+		            }
+		        } else {
+		            JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una fila antes de dar tu voto.", "Aviso", JOptionPane.WARNING_MESSAGE);
+		        }
+		    }
+		});
+			
+		
 		btnEstado.setBounds(32, 386, 65, 60);
 		panel.add(btnEstado);
 		btnEstado.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Estado.png")));

@@ -1,16 +1,19 @@
 //@Autor: Gabriel Rus
 package vista;
 
+import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -188,6 +191,11 @@ public class _09_Notificaciones extends JFrame implements Vista {
 
 			}
 		});
+		JPanel panel = new JPanel();
+		panel.setBounds(649, 61, 135, 500);
+		contentPane.add(panel);
+		panel.setLayout(null);
+		
 		btnAplicar.setBounds(456, 91, 85, 21);
 		contentPane.add(btnAplicar);
 
@@ -202,25 +210,117 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		lblFiltros.setBounds(43, 56, 106, 48);
 		contentPane.add(lblFiltros);
 
-		btnLike = new JButton("Like");
+		btnLike = new JButton("");
 		btnLike.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
+			  public void actionPerformed(ActionEvent e) {
+			        int selectedRow = tableIncidencias.getSelectedRow();
+
+			        if (selectedRow >= 0) {
+			            int id = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+
+			            // Llamada al modelo para aumentar el like
+			            boolean exito = miModelo.sumarLikeAIncidencia(id);
+
+			            if (exito) {
+			                // Refrescar la tabla después de actualizar
+			                cargarIncidenciasDesdeBD();
+			                JOptionPane.showMessageDialog(_09_Notificaciones.this, "¡Like registrado correctamente!", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+			            } else {
+			                JOptionPane.showMessageDialog(_09_Notificaciones.this, "No se pudo aumentar el like en la base de datos.", "Error", JOptionPane.ERROR_MESSAGE);
+			            }
+			        } else {
+			            JOptionPane.showMessageDialog(_09_Notificaciones.this, "Selecciona una fila antes de dar like.", "Aviso", JOptionPane.WARNING_MESSAGE);
+			        }
+			    }
+			});
+		btnLike.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Like.png")));
+		btnLike.setBounds(32, 115, 65, 60);
+		panel.add(btnLike);
+		btnLike.setBackground(new Color(240, 240, 240));
+		btnFav = new JButton("");
+		btnFav.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        int selectedRow = tableIncidencias.getSelectedRow();
+
+		        if (selectedRow >= 0) {
+		            int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+		            miModelo.marcarFavorito(miModelo.getUsrActual(), idIncidencia); // Mensajes ya se manejan dentro
+		        } else {
+		            JOptionPane.showMessageDialog(_09_Notificaciones.this, "Selecciona una incidencia primero.", "Atención", JOptionPane.WARNING_MESSAGE);
+		        }
+		    }
 		});
-		btnLike.setBounds(684, 142, 85, 21);
-		contentPane.add(btnLike);
+		btnFav = new JButton("");
+		btnFav.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        int selectedRow = tableIncidencias.getSelectedRow();
 
-		btnFav = new JButton("Favoritos");
-		btnFav.setBounds(684, 173, 85, 21);
-		contentPane.add(btnFav);
+		        if (selectedRow >= 0) {
+		            int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+		            miModelo.marcarFavorito(miModelo.getUsrActual(), idIncidencia); // Mensajes ya se manejan dentro
+		        } else {
+		            JOptionPane.showMessageDialog(_09_Notificaciones.this, "Selecciona una incidencia primero.", "Atención", JOptionPane.WARNING_MESSAGE);
+		        }
+		    }
+		});
+		btnFav.setBounds(32, 205, 65, 60);
+		panel.add(btnFav);
+		btnFav.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Favorito.png")));
+		
+		
+		btnNotificar = new JButton("");
+		btnNotificar.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        int selectedRow = tableIncidencias.getSelectedRow();
 
-		btnNotificar = new JButton("Notificar");
-		btnNotificar.setBounds(684, 204, 85, 21);
-		contentPane.add(btnNotificar);
+		        if (selectedRow >= 0) {
+		            int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
 
-		btnEstado = new JButton("Estado");
-		btnEstado.setBounds(684, 237, 85, 21);
-		contentPane.add(btnEstado);
+		            boolean exito = miModelo.notificarIncidencia(miModelo.getUsrActual(), idIncidencia);
+
+		            // Ya no mostramos mensaje aquí, porque el método se encarga
+		        } else {
+		            JOptionPane.showMessageDialog(
+		                _09_Notificaciones.this,
+		                "Selecciona una incidencia para notificar.",
+		                "Atención",
+		                JOptionPane.WARNING_MESSAGE
+		            );
+		        }
+		    }
+		});
+		btnNotificar.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificar.png")));
+		btnNotificar.setBounds(32, 295, 65, 60);
+		panel.add(btnNotificar);
+
+		btnEstado = new JButton("");
+		btnEstado.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+		        int selectedRow = tableIncidencias.getSelectedRow();
+
+		        if (selectedRow >= 0) {
+		            int id = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+
+		            // Llamada al modelo para aumentar el like
+		            boolean exito = miModelo.sumarRankingIncidencia(id);
+
+		            if (exito) {
+		                // Refrescar la tabla después de actualizar
+		                cargarIncidenciasDesdeBD();
+		                JOptionPane.showMessageDialog(_09_Notificaciones.this, "¡Has votado para que esta incidencia suba en el ranking!", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+		            } else {
+		                JOptionPane.showMessageDialog(_09_Notificaciones.this, "No se pudo aumentar el ranking en la base de datos.", "Error", JOptionPane.ERROR_MESSAGE);
+		            }
+		        } else {
+		            JOptionPane.showMessageDialog(_09_Notificaciones.this, "Selecciona una fila antes de dar tu voto.", "Aviso", JOptionPane.WARNING_MESSAGE);
+		        }
+		    }
+		});
+			
+		
+		btnEstado.setBounds(32, 386, 65, 60);
+		panel.add(btnEstado);
+		btnEstado.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Estado.png")));
 	}
 
 	/**

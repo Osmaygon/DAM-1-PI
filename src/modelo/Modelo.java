@@ -771,17 +771,50 @@ public class Modelo {
 		        return false;
 		    }
 		}
+	   public boolean sumarRankingIncidencia(int idIncidencia) {
+		    String sql = "UPDATE incidencias SET ranking = ranking + 1 WHERE id_incidencia = ?";
+
+		    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+		        stmt.setInt(1, idIncidencia);
+		        int filasAfectadas = stmt.executeUpdate();
+		        return filasAfectadas > 0;
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		        return false;
+		    }
+		}
 	   public boolean marcarFavorito(String usrActual2, int idIncidencia) {
 		    String insertSql = "INSERT INTO favoritos (usuario_correo, incidencias_id_incidencia) VALUES (?, ?)";
+		    String deleteSql = "DELETE FROM favoritos WHERE usuario_correo = ? AND incidencias_id_incidencia = ?";
 
 		    try (PreparedStatement insertStmt = conexion.prepareStatement(insertSql)) {
 		        insertStmt.setString(1, usrActual2);
 		        insertStmt.setInt(2, idIncidencia);
 		        insertStmt.executeUpdate();
+		        JOptionPane.showMessageDialog(null, "¡Se ha añadido a favoritos correctamente!", "Favorito", JOptionPane.INFORMATION_MESSAGE);
 		        return true;
 		    } catch (SQLException e) {
-		        if (e.getErrorCode() == 1062) { // Clave duplicada (ya es favorito)
-		            JOptionPane.showMessageDialog(null, "Esta incidencia ya está marcada como favorita.", "Aviso", JOptionPane.WARNING_MESSAGE);
+		        // Código 1062 = entrada duplicada
+		        if (e.getErrorCode() == 1062) {
+		            // Mostrar confirmación al usuario
+		            int respuesta = JOptionPane.showConfirmDialog(
+		                null,
+		                "Esta incidencia ya está en favoritos. ¿Deseas quitarla?",
+		                "Confirmar eliminación",
+		                JOptionPane.YES_NO_OPTION,
+		                JOptionPane.QUESTION_MESSAGE
+		            );
+
+		            if (respuesta == JOptionPane.YES_OPTION) {
+		                try (PreparedStatement deleteStmt = conexion.prepareStatement(deleteSql)) {
+		                    deleteStmt.setString(1, usrActual2);
+		                    deleteStmt.setInt(2, idIncidencia);
+		                    deleteStmt.executeUpdate();
+		                    return true;
+		                } catch (SQLException ex) {
+		                    ex.printStackTrace(); // Error al intentar eliminar
+		                }
+		            }
 		        } else {
 		            e.printStackTrace(); // Otros errores SQL
 		        }
@@ -789,21 +822,46 @@ public class Modelo {
 		    }
 		}
 
+	   
 	   public boolean notificarIncidencia(String usrActual2, int idIncidencia) {
-		    String sql = "INSERT INTO notificar (usuario_correo, incidencias_id_incidencia) VALUES (?, ?)";
+		    String insertSql = "INSERT INTO notificar (usuario_correo, incidencias_id_incidencia) VALUES (?, ?)";
+		    String deleteSql = "DELETE FROM notificar WHERE usuario_correo = ? AND incidencias_id_incidencia = ?";
 
-		    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
-		        stmt.setString(1, usrActual2);
-		        stmt.setInt(2, idIncidencia);
-		        stmt.executeUpdate();
-		        
+		    try (PreparedStatement insertStmt = conexion.prepareStatement(insertSql)) {
+		        insertStmt.setString(1, usrActual2);
+		        insertStmt.setInt(2, idIncidencia);
+		        insertStmt.executeUpdate();
+
+		        JOptionPane.showMessageDialog(null, "¡Incidencia notificada correctamente!", "Notificado", JOptionPane.INFORMATION_MESSAGE);
 		        return true;
+
 		    } catch (SQLException e) {
-		        if (e.getErrorCode() == 1062) { // Código de error MySQL para clave duplicada
-		            JOptionPane.showMessageDialog(null, "Ya notificaste esta incidencia.", "Aviso", JOptionPane.WARNING_MESSAGE);
+		        if (e.getErrorCode() == 1062) {
+		            int respuesta = JOptionPane.showConfirmDialog(
+		                null,
+		                "Ya notificaste esta incidencia. ¿Deseas quitar la notificación?",
+		                "Confirmar eliminación de notificación",
+		                JOptionPane.YES_NO_OPTION,
+		                JOptionPane.QUESTION_MESSAGE
+		            );
+
+		            if (respuesta == JOptionPane.YES_OPTION) {
+		                try (PreparedStatement deleteStmt = conexion.prepareStatement(deleteSql)) {
+		                    deleteStmt.setString(1, usrActual2);
+		                    deleteStmt.setInt(2, idIncidencia);
+		                    deleteStmt.executeUpdate();
+
+		                    JOptionPane.showMessageDialog(null, "La incidencia se ha eliminado de tu lista de notificaciones correctamente.", "Notificación eliminada", JOptionPane.INFORMATION_MESSAGE);
+		                    return true;
+		                } catch (SQLException ex) {
+		                    ex.printStackTrace();
+		                }
+		            }
 		        } else {
 		            e.printStackTrace();
 		        }
+
+		      
 		        return false;
 		    }
 		}
