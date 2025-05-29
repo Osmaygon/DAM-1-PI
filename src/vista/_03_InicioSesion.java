@@ -178,7 +178,12 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		btnIniciarSesion.setEnabled(false);
 		btnIniciarSesion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.login(txtCorreo.getText(), String.valueOf(pwdLogin.getPassword()));
+				String correo = txtCorreo.getText();
+				if(!miControlador.esCorreoValido(correo)) {
+					lblRespuesta.setText("Correo electrónico erróneo.");
+				} else {
+					miControlador.login(txtCorreo.getText(), String.valueOf(pwdLogin.getPassword()));
+				}
 			}
 		});
 		btnIniciarSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -336,7 +341,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		}
 
 	}
-
+	
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;

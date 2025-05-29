@@ -173,7 +173,10 @@ public class _02_Registro extends JFrame implements Vista {
 				lblError.setText("");
 				// llama al metodo de comprobarPwd si es false cambiara el lblError y le dare un
 				// texto nuevo
-				if (!comprobarPwd()) {
+				String correo = txtCorreo.getText();
+				if (!miControlador.esCorreoValido(correo)) {
+					lblError.setText("Correo electrónico erróneo.");
+				} else if (!comprobarPwd()) {
 					lblError.setText("* Las contraseñas no coinciden");
 					// llama al metodo de comprobarUsr si es false cambiara el lblError y le dare un
 					// texto nuevo

@@ -830,6 +830,10 @@ public class Modelo {
 	public boolean actualizarDatosPerfil(String nuevoUsr, String nuevoPwd, String nuevoCampus) {
 		String sql = "UPDATE USERS SET USR = ?, PWD = ?, CAMPUS = ? WHERE USR = ?";
 		String pwdHash = hashearPwd(nuevoPwd);
+		if(obtenerUsuario(nuevoUsr)) {
+			JOptionPane.showMessageDialog(null, "Correo electrónico repetido, introduzca un correo distinto.");
+			return false;
+		}
 		if (nuevoCampus.equals("Escriba aquí su campus."))
 			nuevoCampus = null;
 		if (nuevoPwd.equals("Contraseña - Posibilidad de ser editada")) {
@@ -1108,4 +1112,23 @@ public class Modelo {
 		        return false;
 		    }
 		}
+	   
+	   public boolean obtenerUsuario(String usr) {
+		    boolean existe = false;
+		    String sql = "SELECT USR FROM USERS WHERE USR = ?";
+		    
+		    try (var stmt = conexion.prepareStatement(sql)) {
+		        stmt.setString(1, usr); 
+		        try (var rs = stmt.executeQuery()) {
+		            if (rs.next()) {
+		                existe = true; // Si hay al menos una fila, el usuario existe
+		            }
+		        }
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		    }
+		    
+		    return existe;
+		}
+
 }

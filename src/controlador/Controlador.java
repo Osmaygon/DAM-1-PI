@@ -292,4 +292,9 @@ public class Controlador {
 
 		return modificacionExitosa;
 	}
+	
+	public boolean esCorreoValido(String correo) {
+	    String regex = "^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
+	    return correo.matches(regex);
+	}
 }
