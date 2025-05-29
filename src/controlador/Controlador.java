@@ -2,7 +2,6 @@
 package controlador;
 
 import java.io.File;
-import java.util.List;
 
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
@@ -93,6 +92,7 @@ public class Controlador {
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
+		((_10_PerfilUsuario) misVistas[10]).cargarPregYResp();
 		((_00_Ayuda) misVistas[0]).cargarAyuda();
 	}
 
@@ -349,9 +349,9 @@ public class Controlador {
 
 		return modificacionExitosa;
 	}
-	
+
 	public boolean esCorreoValido(String correo) {
-	    String regex = "^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
-	    return correo.matches(regex);
+		String regex = "^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
+		return correo.matches(regex);
 	}
 }
