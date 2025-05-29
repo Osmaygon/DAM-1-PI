@@ -92,6 +92,7 @@ public class Controlador {
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
+		
 		((_00_Ayuda) misVistas[0]).cargarAyuda();
 	}
 
