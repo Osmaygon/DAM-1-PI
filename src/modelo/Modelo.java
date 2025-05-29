@@ -11,12 +11,13 @@ import java.io.IOException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
 import java.sql.SQLException;
-import java.sql.Statement;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -506,17 +507,47 @@ public class Modelo {
 	 * @param tabla
 	 * @return
 	 */
-	public List<String[]> obtenerIncidenciasNotificaciones(String tabla) {
+	public List<String[]> obtenerIncidenciasNotificaciones(String tabla, String campus, String edificio, String piso,
+			String aula, String fecha, String estado) {
+
 		List<String[]> Notificaciones = new ArrayList<>();
 
-		String sql = "SELECT ID_INCIDENCIA, DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA	 FROM "
-				+ tabla + " WHERE USUARIO_CORREO = ?)";
+		StringBuilder sql = new StringBuilder(
+				"SELECT ID_INCIDENCIA,DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA FROM "
+						+ tabla + " WHERE USUARIO_CORREO = ?)");
 
-		try (var stmt = conexion.prepareStatement(sql)) {
+		if (!campus.equals("Todos"))
+			sql.append(" AND CAMPUS = ?");
+		if (!edificio.equals("Todos"))
+			sql.append(" AND EDIFICIO = ?");
+		if (!piso.equals("Todos"))
+			sql.append(" AND PISO = ?");
+		if (!aula.equals("Todos"))
+			sql.append(" AND AULA = ?");
+		if (!fecha.equals("Todos"))
+			sql.append(" AND FECHA = ?");
+		if (!estado.equals("Todos"))
+			sql.append(" AND ESTADO = ?");
 
-			stmt.setString(1, usrActual);
+		try (var stmt = conexion.prepareStatement(sql.toString())) {
+
+			int paramIndex = 1;
+			stmt.setString(paramIndex++, usrActual);
+
+			if (!campus.equals("Todos"))
+				stmt.setString(paramIndex++, campus);
+			if (!edificio.equals("Todos"))
+				stmt.setString(paramIndex++, edificio);
+			if (!piso.equals("Todos"))
+				stmt.setString(paramIndex++, piso);
+			if (!aula.equals("Todos"))
+				stmt.setString(paramIndex++, aula);
+			if (!fecha.equals("Todos"))
+				stmt.setString(paramIndex++, fecha);
+			if (!estado.equals("Todos"))
+				stmt.setString(paramIndex++, estado);
+
 			try (var rs = stmt.executeQuery()) {
-
 				while (rs.next()) {
 					String[] fila = new String[5];
 					fila[0] = rs.getString("ID_INCIDENCIA");
@@ -559,6 +590,12 @@ public class Modelo {
 		return ObtenerAyuda;
 	}
 
+	/**
+	 * Este metodo sirve para obtener la informacion de los campus que hay en la
+	 * tabla incidencias
+	 * 
+	 * @return
+	 */
 	public String[] getPreguntasSeguridad(String usr) {
 		String[] preguntas = new String[2];
 		String sql = "SELECT TEXTO_SEGURIDAD FROM PREGUNTAS_SEGURIDAD WHERE ID_PREGUNTA IN (SELECT PREGUNTAS_SEGURIDAD_ID_PREGUNTA FROM RELLENAR WHERE USUARIO_CORREO = ?)";
@@ -694,6 +731,12 @@ public class Modelo {
 		return listaCampus.toArray(new String[0]);
 	}
 
+	/**
+	 * Este metodo sirve para obtener la informacion de los edificios que hay en la
+	 * tabla incidencias
+	 * 
+	 * @return
+	 */
 	public String[] obtenerEdificio() {
 		List<String> listaEdificio = new ArrayList<>();
 
@@ -712,6 +755,12 @@ public class Modelo {
 		return listaEdificio.toArray(new String[0]);
 	}
 
+	/**
+	 * Este metodo sirve para obtener la informacion de los pisos que hay en la
+	 * tabla incidencias
+	 * 
+	 * @return
+	 */
 	public String[] obtenerPiso() {
 		List<String> listaPiso = new ArrayList<>();
 
@@ -730,6 +779,12 @@ public class Modelo {
 		return listaPiso.toArray(new String[0]);
 	}
 
+	/**
+	 * Este metodo sirve para obtener la informacion de las aulas que hay en la
+	 * tabla incidencias
+	 * 
+	 * @return
+	 */
 	public String[] obtenerAula() {
 		List<String> listaAula = new ArrayList<>();
 
@@ -749,6 +804,8 @@ public class Modelo {
 	}
 
 	/**
+	 * Este metodo sirve para obtener la informacion de las fechas que hay en la
+	 * tabla incidencias
 	 * 
 	 * @return
 	 */
@@ -772,7 +829,7 @@ public class Modelo {
 
 	/**
 	 * Este metodo sirve para obtener la informacion de los estados que hay en la
-	 * base de datos
+	 * tabla incidencias
 	 * 
 	 * @return
 	 */
@@ -792,6 +849,254 @@ public class Modelo {
 		}
 
 		return listaEstado.toArray(new String[0]);
+	}
+
+	/**
+	 * Este metodo sirve para una vez el usuario elegido los filtros de las
+	 * incidencias pueda aplicarlos y obtener solo las incidencias filtradas
+	 * 
+	 * @param campus
+	 * @param edificio
+	 * @param piso
+	 * @param aula
+	 * @param fecha
+	 * @param estado
+	 * @return
+	 */
+	public String[][] obtenerIncidenciasFiltradas(String campus, String edificio, String piso, String aula,
+			String fecha, String estado) {
+		List<String[]> resultados = new ArrayList<>();
+
+		StringBuilder sql = new StringBuilder("SELECT id_incidencia, descripcion, fecha, me_gusta, estado FROM incidencias WHERE 1=1");
+
+		List<String> params = new ArrayList<>();
+
+		if (!"Campus".equals(campus)) {
+			sql.append(" AND campus = ?");
+			params.add(campus);
+		}
+		if (!"Edificio".equals(edificio)) {
+			sql.append(" AND edificio = ?");
+			params.add(edificio);
+		}
+		if (!"Piso".equals(piso)) {
+			sql.append(" AND piso = ?");
+			params.add(piso);
+		}
+		if (!"Aula".equals(aula)) {
+			sql.append(" AND aula = ?");
+			params.add(aula);
+		}
+		if (!"Fecha".equals(fecha)) {
+			sql.append(" AND fecha = ?");
+			params.add(fecha);
+		}
+		if (!"Estado".equals(estado)) {
+			sql.append(" AND estado = ?");
+			params.add(estado);
+		}
+
+		try (PreparedStatement stmt = conexion.prepareStatement(sql.toString())) {
+			for (int i = 0; i < params.size(); i++) {
+				stmt.setString(i + 1, params.get(i));
+			}
+
+			ResultSet rs = stmt.executeQuery();
+			while (rs.next()) {
+				resultados.add(new String[] {String.valueOf(rs.getInt("id_incidencia")), rs.getString("descripcion"), rs.getString("fecha"),
+						String.valueOf(rs.getInt("me_gusta")), rs.getString("estado") });
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return resultados.toArray(new String[0][0]);
+	}
+
+	/**
+	 * Metodo que sirve para hacer el filtro de misIncidencias
+	 * @param campus
+	 * @param edificio
+	 * @param piso
+	 * @param aula
+	 * @param fecha
+	 * @param estado
+	 * @return
+	 */
+	public String[][] misIncidenciasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
+			String estado) {
+		List<String[]> resultados = new ArrayList<>();
+
+		try {
+			String sql = "SELECT id_incidencia, descripcion, fecha, me_gusta, estado FROM incidencias WHERE USR = ?";
+
+			if (!campus.equals("Campus"))
+				sql += " AND campus = ?";
+			if (!edificio.equals("Edificio"))
+				sql += " AND edificio = ?";
+			if (!piso.equals("Piso"))
+				sql += " AND piso = ?";
+			if (!aula.equals("Aula"))
+				sql += " AND aula = ?";
+			if (!fecha.equals("Fecha"))
+				sql += " AND fecha = ?";
+			if (!estado.equals("Estado"))
+				sql += " AND estado = ?";
+
+			PreparedStatement ps = conexion.prepareStatement(sql);
+			int paramIndex = 1;
+			ps.setString(paramIndex++, usrActual); // Filtro por usuario
+
+			if (!campus.equals("Campus"))
+				ps.setString(paramIndex++, campus);
+			if (!edificio.equals("Edificio"))
+				ps.setString(paramIndex++, edificio);
+			if (!piso.equals("Piso"))
+				ps.setString(paramIndex++, piso);
+			if (!aula.equals("Aula"))
+				ps.setString(paramIndex++, aula);
+			if (!fecha.equals("Fecha"))
+				ps.setString(paramIndex++, fecha);
+			if (!estado.equals("Estado"))
+				ps.setString(paramIndex++, estado);
+
+			ResultSet rs = ps.executeQuery();
+
+			while (rs.next()) {
+				resultados.add(new String[] {String.valueOf(rs.getInt("id_incidencia")),rs.getString("descripcion"), rs.getString("fecha"),
+						rs.getString("me_gusta"), rs.getString("estado") });
+			}
+
+			rs.close();
+			ps.close();
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return resultados.toArray(new String[0][]);
+	}
+
+	public String[][] incidenciasNotificadasFiltradas(String campus, String edificio, String piso, String aula,
+			String fecha, String estado, String tabla) {
+
+		List<String[]> resultados = new ArrayList<>();
+
+		try {
+			// Determinar tabla base según comboFavoritos
+			String tablaBase = tabla.equalsIgnoreCase("favoritos") ? "favoritos" : "notificar";
+
+			String sql = "SELECT i.id_incidencia,i.descripcion, i.fecha, i.me_gusta, i.estado " + "FROM " + tablaBase + " n "
+					+ "JOIN incidencias i ON n.incidencias_id_incidencia = i.id_incidencia "
+					+ "WHERE n.usuario_correo = ?";
+
+			if (!campus.equals("Campus"))
+				sql += " AND i.campus = ?";
+			if (!edificio.equals("Edificio"))
+				sql += " AND i.edificio = ?";
+			if (!piso.equals("Piso"))
+				sql += " AND i.piso = ?";
+			if (!aula.equals("Aula"))
+				sql += " AND i.aula = ?";
+			if (!fecha.equals("Fecha"))
+				sql += " AND i.fecha = ?";
+			if (!estado.equals("Estado"))
+				sql += " AND i.estado = ?";
+
+			PreparedStatement ps = conexion.prepareStatement(sql);
+			int paramIndex = 1;
+
+			ps.setString(paramIndex++, usrActual); // correo del usuario
+
+			if (!campus.equals("Campus"))
+				ps.setString(paramIndex++, campus);
+			if (!edificio.equals("Edificio"))
+				ps.setString(paramIndex++, edificio);
+			if (!piso.equals("Piso"))
+				ps.setString(paramIndex++, piso);
+			if (!aula.equals("Aula"))
+				ps.setString(paramIndex++, aula);
+			if (!fecha.equals("Fecha"))
+				ps.setString(paramIndex++, fecha);
+			if (!estado.equals("Estado"))
+				ps.setString(paramIndex++, estado);
+
+			ResultSet rs = ps.executeQuery();
+
+			while (rs.next()) {
+				resultados.add(new String[] {String.valueOf(rs.getInt("id_incidencia")), rs.getString("descripcion"), rs.getString("fecha"),
+						rs.getString("me_gusta"), rs.getString("estado") });
+			}
+
+			rs.close();
+			ps.close();
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return resultados.toArray(new String[0][]);
+	}
+
+	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion,
+			File imagenFile) {
+		// Verificar si se ha seleccionado una imagen
+		if (imagenFile == null) {
+			System.err.println("ERROR: No se ha seleccionado una imagen.");
+			return false;
+		}
+
+		String sql = "INSERT INTO incidencias (nombre, estado, edificio, piso, aula, descripcion, fecha, campus, ranking, USR, usuario_correo, me_gusta, foto) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+		try (PreparedStatement ps = conexion.prepareStatement(sql);
+				FileInputStream fis = new FileInputStream(imagenFile)) {
+
+			String nombre = "incidencia";
+			String estado = "pendiente";
+			int ranking = 0;
+			int me_gusta = 0;
+			String usr = usrActual;
+			Date fechaHoy = Date.valueOf(LocalDate.now());
+
+			ps.setString(1, nombre);
+			ps.setString(2, estado);
+			ps.setString(3, edificio);
+			ps.setString(4, piso);
+			ps.setString(5, aula);
+			ps.setString(6, descripcion);
+			ps.setDate(7, fechaHoy);
+			ps.setString(8, campus);
+			ps.setInt(9, ranking);
+			ps.setString(10, usr);
+			ps.setString(11, usr);
+			ps.setInt(12, me_gusta);
+			ps.setBinaryStream(13, fis, (int) imagenFile.length());
+
+			int filasInsertadas = ps.executeUpdate();
+			return filasInsertadas > 0;
+
+		} catch (SQLException | IOException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	
+	/**
+	 * Este método sirve para obtener la imagen del usuario, y sino tiene ponerle
+	 * una predeterminada
+	 * 
+	 * @return
+	 */
+	public ImageIcon imagenPerfil() {
+		String ruta = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+		File imgFile = new File(ruta);
+		if (imgFile.exists()) {
+			return new ImageIcon(ruta);
+		} else {
+			return new ImageIcon(getClass().getResource("/img/CampusUE.jpg")); // Imagen por defecto
+		}
 	}
 
 	/**
@@ -831,6 +1136,10 @@ public class Modelo {
 	public boolean actualizarDatosPerfil(String nuevoUsr, String nuevoPwd, String nuevoCampus) {
 		String sql = "UPDATE USERS SET USR = ?, PWD = ?, CAMPUS = ? WHERE USR = ?";
 		String pwdHash = hashearPwd(nuevoPwd);
+		if(obtenerUsuario(nuevoUsr)) {
+			JOptionPane.showMessageDialog(null, "Correo electrónico repetido, introduzca un correo distinto.");
+			return false;
+		}
 		if (nuevoCampus.equals("Escriba aquí su campus."))
 			nuevoCampus = null;
 		if (nuevoPwd.equals("Contraseña - Posibilidad de ser editada")) {
@@ -1109,4 +1418,23 @@ public class Modelo {
 		        return false;
 		    }
 		}
+	   
+	   public boolean obtenerUsuario(String usr) {
+		    boolean existe = false;
+		    String sql = "SELECT USR FROM USERS WHERE USR = ?";
+		    
+		    try (var stmt = conexion.prepareStatement(sql)) {
+		        stmt.setString(1, usr); 
+		        try (var rs = stmt.executeQuery()) {
+		            if (rs.next()) {
+		                existe = true; // Si hay al menos una fila, el usuario existe
+		            }
+		        }
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		    }
+		    
+		    return existe;
+		}
+
 }

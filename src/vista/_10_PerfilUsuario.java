@@ -133,40 +133,48 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		btnNewButton = new JButton("Confirmar");
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+
 				String usr = txtNombreDePerfil.getText();
 				String campus = txtCampusMatriculado.getText();
 				String pwd = txtContraseaPosibilidad.getText();
 
-				boolean isActualizadoperfil = miModelo.actualizarDatosPerfil(usr, pwd, campus);
-				boolean isDatoActualizado = false;
-
-				int[] idPregBD = new int[2];
-				String resp1 = txtRespuestaEditable1.getText();
-				String resp2 = txtRespuestaEditable2.getText();
-				int id1 = comboBoxPreg1.getSelectedIndex();
-				int id2 = comboBoxPreg2.getSelectedIndex();
-
-				if (id1 != id2) {
-					idPregBD = miControlador.getIdPreg();
-					if (idPregBD[0] != id1) {
-						miControlador.setPregyResp(idPregBD[0] + 1, id1 + 1, resp1);
-					} else {
-						miControlador.setRespuesta(id1 + 1, resp1);
-					}
-
-					if (idPregBD[1] != id2) {
-						miControlador.setPregyResp(idPregBD[1] + 1, id2 + 1, resp2);
-					} else {
-						miControlador.setRespuesta(id2 + 1, resp2);
-					}
-					isDatoActualizado = true;
+				if (!miControlador.esCorreoValido(usr)) {
+					JOptionPane.showMessageDialog(null,
+							"Correo electrónico incorrecto, introduzca un correo válido para cambiar su nombre de perfil.");
 				} else {
-					JOptionPane.showMessageDialog(null, "Error al actualizar las preguntas: Preguntas repetidas.");
+					boolean isActualizadoperfil = miModelo.actualizarDatosPerfil(usr, pwd, campus);
+					boolean isDatoActualizado = false;
 
-				}
+					int[] idPregBD = new int[2];
+					String resp1 = txtRespuestaEditable1.getText();
+					String resp2 = txtRespuestaEditable2.getText();
+					int id1 = comboBoxPreg1.getSelectedIndex();
+					int id2 = comboBoxPreg2.getSelectedIndex();
 
-				if (isDatoActualizado) {
-					JOptionPane.showMessageDialog(null, "Datos actualizados correctamente.");
+					if (isActualizadoperfil) {
+
+						if (id1 != id2) {
+							idPregBD = miControlador.getIdPreg();
+							if (idPregBD[0] != id1) {
+								miControlador.setPregyResp(idPregBD[0] + 1, id1 + 1, resp1);
+							} else {
+								miControlador.setRespuesta(id1 + 1, resp1);
+							}
+
+							if (idPregBD[1] != id2) {
+								miControlador.setPregyResp(idPregBD[1] + 1, id2 + 1, resp2);
+							} else {
+								miControlador.setRespuesta(id2 + 1, resp2);
+							}
+							isDatoActualizado = true;
+						} else {
+							JOptionPane.showMessageDialog(null,
+									"Error al actualizar las preguntas: Preguntas repetidas.");
+						}
+						if (isDatoActualizado) {
+							JOptionPane.showMessageDialog(null, "Datos actualizados correctamente.");
+						}
+					}
 				}
 			}
 		});

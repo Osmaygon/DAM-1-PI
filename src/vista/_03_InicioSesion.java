@@ -178,8 +178,16 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		btnIniciarSesion.setEnabled(false);
 		btnIniciarSesion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.login(txtCorreo.getText(), String.valueOf(pwdLogin.getPassword()));
+				String correo = txtCorreo.getText();
+				if(!miControlador.esCorreoValido(correo)) {
+					lblRespuesta.setText("Correo electrónico erróneo.");
+				} else {
+					miControlador.login(txtCorreo.getText(), String.valueOf(pwdLogin.getPassword()));
+					foto();
+				}
 			}
+
+			
 		});
 		btnIniciarSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnIniciarSesion.setBounds(184, 250, 143, 23);
@@ -336,7 +344,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		}
 
 	}
-
+	
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
@@ -347,4 +355,9 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
+	
+	public void foto() {
+		miControlador.getFotoPerfil2();
+	}
+	
 }
