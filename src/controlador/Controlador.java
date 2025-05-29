@@ -79,12 +79,11 @@ public class Controlador {
 			((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 			((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 			((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
-			((_10_PerfilUsuario)misVistas[10]).cargarDatosUsuario();
-			cargarPerfil(); //Cambiar
+			((_10_PerfilUsuario) misVistas[10]).cargarDatosUsuario();
+			cargarPerfil(); // Cambiar
 		}
 
 	}
-	 
 
 	/**
 	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción
@@ -129,9 +128,9 @@ public class Controlador {
 	public String getUsrActual() {
 		return miModelo.getUsrActual();
 	}
-	
+
 	public void cargarPerfil() {
-		((_10_PerfilUsuario)misVistas[10]).cargarPregYResp();
+		((_10_PerfilUsuario) misVistas[10]).cargarPregYResp();
 	}
 
 	public String[] getPreguntasAll() {
@@ -146,20 +145,28 @@ public class Controlador {
 
 	public int[] getIdPreg() {
 		String[] preguntas = new String[2];
-		int [] idpreg = new int[2];
-		preguntas = getPreguntasSeguridad(miModelo.getUsrActual());
-		
-		idpreg[0] = miModelo.getIdPreguntaPorTexto(preguntas[0]);
-		idpreg[1] = miModelo.getIdPreguntaPorTexto(preguntas[1]);
+		int[] idpreg = new int[2];
+		preguntas = getPreguntasSeguridad(getUsrActual());
+
+		idpreg[0] = miModelo.getIdPreguntaPorTexto(preguntas[0]) - 1;
+		idpreg[1] = miModelo.getIdPreguntaPorTexto(preguntas[1]) - 1;
 
 		return idpreg;
 	}
-	
+
 	public void actualizarFotoPerfil(File archivoImagen, String correo) {
-	    miModelo.actualizarFotoPerfil(archivoImagen, correo);
+		miModelo.actualizarFotoPerfil(archivoImagen, correo);
 	}
-	
+
 	public ImageIcon getFotoPerfilActual() {
-	    return miModelo.getFotoPerfil(miModelo.getUsrActual());
+		return miModelo.getFotoPerfil(miModelo.getUsrActual());
+	}
+
+	public void setRespuesta(int id, String resp) {
+		miModelo.setRespuestas(id, resp);
+	}
+
+	public void setPregyResp(int idPregAnt, int idPregNew, String newResp) {
+		miModelo.setPreguntaYRespuesta(idPregAnt, idPregNew, newResp);
 	}
 }

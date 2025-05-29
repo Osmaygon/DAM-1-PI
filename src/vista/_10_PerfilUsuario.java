@@ -32,20 +32,21 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 	private JTextField txtNombreDePerfil;
 	private JTextField txtCampusMatriculado;
 	private JTextField txtContraseaPosibilidad;
-	private JTextField txtRespuestaEditable;
-	private JTextField txtRespuestaEditable_1;
+	private JTextField txtRespuestaEditable1;
+	private JTextField txtRespuestaEditable2;
 	private JButton btnMisIncidencias;
 	private JButton btnReportarIncidencia;
 	private JButton btnNotificaciones;
 	private JComboBox comboBoxPreg1;
 	private JComboBox comboBoxPreg2;
-	private String[]datos = new String [3];
-	private String[]datosPreg = new String [5];
-	private String[]datosResp = new String [2];
+	private String[] datos = new String[3];
+	private String[] datosPreg = new String[5];
+	private String[] datosResp = new String[2];
 	private JButton btnFotoPerfil;
 	private JButton btnNewButton;
 	private JButton btnCerrarSesion;
-	
+	private int[] idpregs = new int[2];
+
 	public _10_PerfilUsuario() {
 		setTitle("PerfilUsuario");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -109,23 +110,24 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		btnFotoPerfil.setBounds(335, 97, 105, 105);
 		contentPane.add(btnFotoPerfil);
 		btnFotoPerfil.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
-		        JFileChooser fileChooser = new JFileChooser();
-		        int result = fileChooser.showOpenDialog(_10_PerfilUsuario.this);
+			public void actionPerformed(ActionEvent e) {
+				JFileChooser fileChooser = new JFileChooser();
+				int result = fileChooser.showOpenDialog(_10_PerfilUsuario.this);
 
-		        if (result == JFileChooser.APPROVE_OPTION) {
-		            File selectedFile = fileChooser.getSelectedFile();
+				if (result == JFileChooser.APPROVE_OPTION) {
+					File selectedFile = fileChooser.getSelectedFile();
 
-		            // Mostrar imagen en el botón
-		            ImageIcon icon = new ImageIcon(selectedFile.getAbsolutePath());
-		            Image img = icon.getImage().getScaledInstance(btnFotoPerfil.getWidth(), btnFotoPerfil.getHeight(), Image.SCALE_SMOOTH);
-		            btnFotoPerfil.setIcon(new ImageIcon(img));
+					// Mostrar imagen en el botón
+					ImageIcon icon = new ImageIcon(selectedFile.getAbsolutePath());
+					Image img = icon.getImage().getScaledInstance(btnFotoPerfil.getWidth(), btnFotoPerfil.getHeight(),
+							Image.SCALE_SMOOTH);
+					btnFotoPerfil.setIcon(new ImageIcon(img));
 
-		            // Guardar imagen en la base de datos (ruta o bytes)
-		            String correo = txtNombreDePerfil.getText();
-		            miControlador.actualizarFotoPerfil(selectedFile, correo);
-		        }
-		    }
+					// Guardar imagen en la base de datos (ruta o bytes)
+					String correo = txtNombreDePerfil.getText();
+					miControlador.actualizarFotoPerfil(selectedFile, correo);
+				}
+			}
 		});
 
 		btnNewButton = new JButton("Confirmar");
@@ -134,23 +136,39 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				String usr = txtNombreDePerfil.getText();
 				String campus = txtCampusMatriculado.getText();
 				String pwd = txtContraseaPosibilidad.getText();
-				miModelo.actualizarDatosPerfil(usr, pwd, campus);
-				String textoPreg1 = (String) comboBoxPreg1.getSelectedItem();
-		        String textoPreg2 = (String) comboBoxPreg2.getSelectedItem();
-		        String resp1 = txtRespuestaEditable.getText();
-		        String resp2 = txtRespuestaEditable_1.getText();
-		        int id1 = miModelo.getIdPreguntaPorTexto(textoPreg1);
-		        int id2 = miModelo.getIdPreguntaPorTexto(textoPreg2);
-		        
-		        if (id1 != -1 && id2 != -1) {
-		            boolean actualizado = miModelo.actualizarPreguntasYRespuestas(usr, new int[]{id1, id2}, new String[]{resp1, resp2});
-		            if (actualizado) {
-		                JOptionPane.showMessageDialog(null, "Datos actualizados correctamente.");
-		            } else {
-		                JOptionPane.showMessageDialog(null, "Error al actualizar.");
-		            }
-		        }
+
+				boolean isActualizadoperfil = miModelo.actualizarDatosPerfil(usr, pwd, campus);
+				boolean isDatoActualizado = false;
+
+				int[] idPregBD = new int[2];
+				String resp1 = txtRespuestaEditable1.getText();
+				String resp2 = txtRespuestaEditable2.getText();
+				int id1 = comboBoxPreg1.getSelectedIndex();
+				int id2 = comboBoxPreg2.getSelectedIndex();
+
+				if (id1 != id2) {
+					idPregBD = miControlador.getIdPreg();
+					if (idPregBD[0] != id1) {
+						miControlador.setPregyResp(idPregBD[0] + 1, id1 + 1, resp1);
+					} else {
+						miControlador.setRespuesta(id1 + 1, resp1);
+					}
+
+					if (idPregBD[1] != id2) {
+						miControlador.setPregyResp(idPregBD[1] + 1, id2 + 1, resp2);
+					} else {
+						miControlador.setRespuesta(id2 + 1, resp2);
+					}
+					isDatoActualizado = true;
+				} else {
+					JOptionPane.showMessageDialog(null, "Error al actualizar las preguntas: Preguntas repetidas.");
+
 				}
+
+				if (isDatoActualizado) {
+					JOptionPane.showMessageDialog(null, "Datos actualizados correctamente.");
+				}
+			}
 		});
 		btnNewButton.setBounds(440, 442, 112, 23);
 		contentPane.add(btnNewButton);
@@ -161,17 +179,17 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		txtContraseaPosibilidad.setBounds(221, 275, 331, 20);
 		contentPane.add(txtContraseaPosibilidad);
 
-		txtRespuestaEditable = new JTextField();
-		txtRespuestaEditable.setText("Respuesta (1) Editable");
-		txtRespuestaEditable.setColumns(10);
-		txtRespuestaEditable.setBounds(221, 337, 331, 20);
-		contentPane.add(txtRespuestaEditable);
+		txtRespuestaEditable1 = new JTextField();
+		txtRespuestaEditable1.setText("Respuesta (1) Editable");
+		txtRespuestaEditable1.setColumns(10);
+		txtRespuestaEditable1.setBounds(221, 337, 331, 20);
+		contentPane.add(txtRespuestaEditable1);
 
-		txtRespuestaEditable_1 = new JTextField();
-		txtRespuestaEditable_1.setText("Respuesta (2) Editable");
-		txtRespuestaEditable_1.setColumns(10);
-		txtRespuestaEditable_1.setBounds(221, 402, 331, 20);
-		contentPane.add(txtRespuestaEditable_1);
+		txtRespuestaEditable2 = new JTextField();
+		txtRespuestaEditable2.setText("Respuesta (2) Editable");
+		txtRespuestaEditable2.setColumns(10);
+		txtRespuestaEditable2.setBounds(221, 402, 331, 20);
+		contentPane.add(txtRespuestaEditable2);
 
 		comboBoxPreg1 = new JComboBox();
 		comboBoxPreg1.setBounds(221, 306, 331, 23);
@@ -187,7 +205,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		panel.setBounds(80, 80, 619, 424);
 		contentPane.add(panel);
 		panel.setLayout(null);
-		
+
 		btnCerrarSesion = new JButton("Cerrar Sesión");
 		btnCerrarSesion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -208,29 +226,29 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
-	
+
 	public void cargarDatosUsuario() {
-			datos = miModelo.obtenerDatosPerfil(); // usr, campus
-			txtNombreDePerfil.setText(datos[0]);
-			txtCampusMatriculado.setText(datos[1]);
-			
-			ImageIcon foto = miModelo.getFotoPerfil(datos[0]); // datos[0] = correo
-			if (foto != null) {
-			    Image img = foto.getImage().getScaledInstance(btnFotoPerfil.getWidth(), btnFotoPerfil.getHeight(), Image.SCALE_SMOOTH);
-			    btnFotoPerfil.setIcon(new ImageIcon(img));
-			}
+		datos = miModelo.obtenerDatosPerfil(); // usr, campus
+		txtNombreDePerfil.setText(datos[0]);
+		txtCampusMatriculado.setText(datos[1]);
+
+		ImageIcon foto = miModelo.getFotoPerfil(datos[0]); // datos[0] = correo
+		if (foto != null) {
+			Image img = foto.getImage().getScaledInstance(btnFotoPerfil.getWidth(), btnFotoPerfil.getHeight(),
+					Image.SCALE_SMOOTH);
+			btnFotoPerfil.setIcon(new ImageIcon(img));
+		}
 	}
-	
+
 	public void cargarPregYResp() {
-			datosPreg = miControlador.getPreguntasAll();
-			int [] idpregs = new int [2];
-			comboBoxPreg1.setModel(new DefaultComboBoxModel<>(datosPreg));
-			comboBoxPreg2.setModel(new DefaultComboBoxModel<>(datosPreg));
-			idpregs = miControlador.getIdPreg();
-			comboBoxPreg1.setSelectedIndex(idpregs[0]);
-			comboBoxPreg2.setSelectedIndex(idpregs[1]);
-			datosResp = miModelo.getRespuestas(txtNombreDePerfil.getText());
-			txtRespuestaEditable.setText(datosResp[0]);
-			txtRespuestaEditable_1.setText(datosResp[1]);
+		datosPreg = miControlador.getPreguntasAll();
+		comboBoxPreg1.setModel(new DefaultComboBoxModel<>(datosPreg));
+		comboBoxPreg2.setModel(new DefaultComboBoxModel<>(datosPreg));
+		idpregs = miControlador.getIdPreg();
+		comboBoxPreg1.setSelectedIndex(idpregs[0]);
+		comboBoxPreg2.setSelectedIndex(idpregs[1]);
+		datosResp = miModelo.getRespuestas(txtNombreDePerfil.getText());
+		txtRespuestaEditable1.setText(datosResp[0]);
+		txtRespuestaEditable2.setText(datosResp[1]);
 	}
 }

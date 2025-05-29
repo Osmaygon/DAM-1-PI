@@ -738,6 +738,8 @@ public class Modelo {
 					String[] datos = new String[2];
 					datos[0] = rs.getString("USR");
 					datos[1] = rs.getString("CAMPUS");
+					if (datos[1] == null)
+						datos[1] = "Escriba aquí su campus.";
 					return datos;
 				}
 			}
@@ -758,7 +760,8 @@ public class Modelo {
 	public boolean actualizarDatosPerfil(String nuevoUsr, String nuevoPwd, String nuevoCampus) {
 		String sql = "UPDATE USERS SET USR = ?, PWD = ?, CAMPUS = ? WHERE USR = ?";
 		String pwdHash = hashearPwd(nuevoPwd);
-
+		if (nuevoCampus.equals("Escriba aquí su campus."))
+			nuevoCampus = null;
 		if (nuevoPwd.equals("Contraseña - Posibilidad de ser editada")) {
 			sql = "UPDATE USERS SET USR = ?, CAMPUS = ? WHERE USR = ?";
 			try (var stmt = conexion.prepareStatement(sql)) {
@@ -769,7 +772,6 @@ public class Modelo {
 				int filasActualizadas = stmt.executeUpdate();
 				if (filasActualizadas > 0) {
 					usrActual = nuevoUsr; // actualizamos el campo interno
-					JOptionPane.showMessageDialog(null, "Perfil actualizado correctamente.");
 					return true;
 				}
 			} catch (SQLException e) {
@@ -796,44 +798,62 @@ public class Modelo {
 			return false;
 		}
 	}
-	
-	public boolean actualizarPreguntasYRespuestas(String correo, int[] idsPreguntas, String[] respuestas) {
-	    if (idsPreguntas.length != 2 || respuestas.length != 2) return false;
 
-	    String sql = "UPDATE RELLENAR SET PREGUNTAS_SEGURIDAD_ID_PREGUNTA = ?, RESPUESTA = ? " +
-	                 "WHERE USUARIO_CORREO = ? AND PREGUNTAS_SEGURIDAD_ID_PREGUNTA IN " +
-	                 "(SELECT PREGUNTAS_SEGURIDAD_ID_PREGUNTA FROM (SELECT PREGUNTAS_SEGURIDAD_ID_PREGUNTA FROM RELLENAR WHERE USUARIO_CORREO = ? LIMIT 2) sub)";
+	public boolean setPreguntaYRespuesta(int idPreguntaAntigua, int idPreguntaNueva, String nuevaRespuesta) {
+		String deleteSql = "DELETE FROM RELLENAR WHERE USUARIO_CORREO = ? AND PREGUNTAS_SEGURIDAD_ID_PREGUNTA = ?";
+		String insertSql = "INSERT INTO RELLENAR (USUARIO_CORREO, PREGUNTAS_SEGURIDAD_ID_PREGUNTA, RESPUESTA) VALUES (?, ?, ?)";
 
-	    try (var stmt = conexion.prepareStatement(sql)) {
-	        for (int i = 0; i < 2; i++) {
-	            stmt.setInt(1, idsPreguntas[i]);
-	            stmt.setString(2, respuestas[i]);
-	            stmt.setString(3, correo);
-	            stmt.setString(4, correo);
-	            stmt.executeUpdate();
-	        }
-	        return true;
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	        return false;
-	    }
+		try (var deleteStmt = conexion.prepareStatement(deleteSql);
+				var insertStmt = conexion.prepareStatement(insertSql)) {
+			// Eliminar la pregunta anterior
+			deleteStmt.setString(1, usrActual);
+			deleteStmt.setInt(2, idPreguntaAntigua);
+			deleteStmt.executeUpdate();
+
+			// Insertar la nueva pregunta y respuesta
+			insertStmt.setString(1, usrActual);
+			insertStmt.setInt(2, idPreguntaNueva);
+			insertStmt.setString(3, nuevaRespuesta);
+			insertStmt.executeUpdate();
+
+			return true;
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
 	}
-	
+
+	public boolean setRespuestas(int pregunta, String respuesta) {
+
+		String sql = "UPDATE RELLENAR SET RESPUESTA = ? WHERE USUARIO_CORREO = ? AND PREGUNTAS_SEGURIDAD_ID_PREGUNTA = ?";
+
+		try (var stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, respuesta);
+			stmt.setString(2, usrActual);
+			stmt.setInt(3, pregunta);
+			stmt.executeUpdate();
+			return true;
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
 	public int getIdPreguntaPorTexto(String texto) {
-	    String sql = "SELECT ID_PREGUNTA FROM PREGUNTAS_SEGURIDAD WHERE TEXTO_SEGURIDAD = ?";
-	    try (var stmt = conexion.prepareStatement(sql)) {
-	        stmt.setString(1, texto);
-	        try (var rs = stmt.executeQuery()) {
-	            if (rs.next()) {
-	                return rs.getInt("ID_PREGUNTA");
-	            }
-	        }
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
-	    return -1; // no encontrado
+		String sql = "SELECT ID_PREGUNTA FROM PREGUNTAS_SEGURIDAD WHERE TEXTO_SEGURIDAD = ?";
+		try (var stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, texto);
+			try (var rs = stmt.executeQuery()) {
+				if (rs.next()) {
+					return rs.getInt("ID_PREGUNTA");
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return -1; // no encontrado
 	}
-	
+
 	public String[] getPreguntasAll() {
 		String[] preguntas = new String[5];
 		String sql = "SELECT texto_seguridad FROM preguntas_seguridad";
@@ -855,41 +875,40 @@ public class Modelo {
 	}
 
 	public boolean actualizarFotoPerfil(File imagen, String correo) {
-	    String sql = "UPDATE USERS SET imagen_opcio = ? WHERE USR = ?";
-	    try (FileInputStream fis = new FileInputStream(imagen);
-	         PreparedStatement stmt = conexion.prepareStatement(sql)) {
+		String sql = "UPDATE USERS SET imagen_opcio = ? WHERE USR = ?";
+		try (FileInputStream fis = new FileInputStream(imagen);
+				PreparedStatement stmt = conexion.prepareStatement(sql)) {
 
-	        stmt.setBinaryStream(1, fis, (int) imagen.length());
-	        stmt.setString(2, correo);
-	        stmt.executeUpdate();
-	        return true;
-	    } catch (IOException | SQLException e) {
-	        e.printStackTrace();
-	        return false;
-	    }
+			stmt.setBinaryStream(1, fis, (int) imagen.length());
+			stmt.setString(2, correo);
+			stmt.executeUpdate();
+			return true;
+		} catch (IOException | SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
 	}
-	
+
 	public ImageIcon getFotoPerfil(String correo) {
-	    String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
-	    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
-	        stmt.setString(1, correo);
-	        try (ResultSet rs = stmt.executeQuery()) {
-	            if (rs.next()) {
-	                byte[] bytes = rs.getBytes("imagen_opcio");
-	                if (bytes != null) {
-	                    return new ImageIcon(bytes);
-	                }
-	            }
-	        }
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
-	    return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
+		String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+		try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, correo);
+			try (ResultSet rs = stmt.executeQuery()) {
+				if (rs.next()) {
+					byte[] bytes = rs.getBytes("imagen_opcio");
+					if (bytes != null) {
+						return new ImageIcon(bytes);
+					}
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
 	}
 
 	public void cerrarSesion() {
 		this.usrActual = null;
-		//No estoy seguro de que esto sea totalmente correcto
 	}
 
 }
