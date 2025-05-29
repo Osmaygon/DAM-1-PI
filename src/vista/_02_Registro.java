@@ -244,6 +244,7 @@ public class _02_Registro extends JFrame implements Vista {
 		btnAyuda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(2, 0, -1);
+				miControlador.actualizarTablas();
 			}
 		});
 		btnAyuda.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -254,6 +255,7 @@ public class _02_Registro extends JFrame implements Vista {
 		btnAyuda_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(2, 0, -1);
+				miControlador.actualizarTablas();
 			}
 		});
 		btnAyuda_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -415,9 +417,9 @@ public class _02_Registro extends JFrame implements Vista {
 		preguntas = miControlador.getPreguntasAll();
 		actualizarPreguntasComboBox();
 	}
-	
+
 	public void actualizarPreguntasComboBox() {
-	    comboBoxPregunta1.setModel(new DefaultComboBoxModel<>(preguntas));
-	    comboBoxPregunta2.setModel(new DefaultComboBoxModel<>(preguntas));
+		comboBoxPregunta1.setModel(new DefaultComboBoxModel<>(preguntas));
+		comboBoxPregunta2.setModel(new DefaultComboBoxModel<>(preguntas));
 	}
 }

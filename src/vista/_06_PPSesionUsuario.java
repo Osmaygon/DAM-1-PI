@@ -119,10 +119,8 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		btnImagen.setBounds(707, 0, 69, 60);
 		contentPane.add(btnImagen);
 
-
 		lblNombreUsuario = new JLabel();
 		lblNombreUsuario.setBounds(599, 25, 104, 18);
-
 
 		contentPane.add(lblNombreUsuario);
 
@@ -136,36 +134,35 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		 * se muestran los datos de la tabla incidencias de la base de datos
 		 */
 		DefaultTableModel modeloTabla = new DefaultTableModel(
-			    new String[] { "ID", "Descripcion", "Fecha", "Likes", "Estado" }, 0
-			) {
-			    @Override
-			    public boolean isCellEditable(int row, int column) {
-			        return false; // Hace que ninguna celda sea editable
-			    }
-			};
+				new String[] { "ID", "Descripcion", "Fecha", "Likes", "Estado" }, 0) {
+			@Override
+			public boolean isCellEditable(int row, int column) {
+				return false; // Hace que ninguna celda sea editable
+			}
+		};
 
-			tableIncidencias = new JTable(modeloTabla);
+		tableIncidencias = new JTable(modeloTabla);
 
-			// Oculta la columna ID (columna 0)
-			tableIncidencias.getColumnModel().getColumn(0).setMinWidth(0);
-			tableIncidencias.getColumnModel().getColumn(0).setMaxWidth(0);
-			tableIncidencias.getColumnModel().getColumn(0).setWidth(0);
+		// Oculta la columna ID (columna 0)
+		tableIncidencias.getColumnModel().getColumn(0).setMinWidth(0);
+		tableIncidencias.getColumnModel().getColumn(0).setMaxWidth(0);
+		tableIncidencias.getColumnModel().getColumn(0).setWidth(0);
 
-			// Agrega listener para doble clic
-			tableIncidencias.addMouseListener(new MouseAdapter() {
-			    @Override
-			    public void mouseClicked(MouseEvent e) {
-			        if (e.getClickCount() == 2) { // Solo responde a doble clic
-			            JTable target = (JTable) e.getSource();
-			            int selectedRow = target.getSelectedRow();
-			            if (selectedRow >= 0) {
-			                int id = Integer.parseInt(target.getValueAt(selectedRow, 0).toString());
-			                miControlador.seleccionarIncidencia(id);
-			                miControlador.cambiarVentana(6, 11, -1);
-			            }
-			        }
-			    }
-			});
+		// Agrega listener para doble clic
+		tableIncidencias.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				if (e.getClickCount() == 2) { // Solo responde a doble clic
+					JTable target = (JTable) e.getSource();
+					int selectedRow = target.getSelectedRow();
+					if (selectedRow >= 0) {
+						int id = Integer.parseInt(target.getValueAt(selectedRow, 0).toString());
+						miControlador.seleccionarIncidencia(id);
+						miControlador.cambiarVentana(6, 11, -1);
+					}
+				}
+			}
+		});
 		scrollPane.setViewportView(tableIncidencias);
 
 		comboCampus = new JComboBox();
@@ -174,26 +171,27 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboCampus.setBounds(140, 70, 87, 21);
 		contentPane.add(comboCampus);
 		comboCampus.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
-		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
-		        cargarCampus();
-		    }
-		    
-		    private void cargarCampus() {
-			    comboCampus.removeAllItems();
-			    comboCampus.addItem("Campus");
-
-			    String[] campusArray = miModelo.obtenerCampus(); 
-
-			    for (String campus : campusArray) {
-			        comboCampus.addItem(campus);
-			    }
+			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
+				cargarCampus();
 			}
 
-		    public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
+			private void cargarCampus() {
+				comboCampus.removeAllItems();
+				comboCampus.addItem("Campus");
 
-		    public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
+				String[] campusArray = miModelo.obtenerCampus();
+
+				for (String campus : campusArray) {
+					comboCampus.addItem(campus);
+				}
+			}
+
+			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {
+			}
+
+			public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {
+			}
 		});
-
 
 		comboEdificio = new JComboBox();
 		comboEdificio.setModel(new DefaultComboBoxModel(new String[] { "Edificio" }));
@@ -201,24 +199,26 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboEdificio.setBounds(140, 102, 87, 21);
 		contentPane.add(comboEdificio);
 		comboEdificio.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
-		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
-		        cargarEdificio();
-		    }
-
-		    private void cargarEdificio() {
-		    	comboEdificio.removeAllItems();
-			    comboEdificio.addItem("Edificio");
-
-			    String[] edificioArray = miModelo.obtenerEdificio(); 
-
-			    for (String edificio : edificioArray) {
-			        comboEdificio.addItem(edificio);
-			    }
+			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
+				cargarEdificio();
 			}
 
-			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
+			private void cargarEdificio() {
+				comboEdificio.removeAllItems();
+				comboEdificio.addItem("Edificio");
 
-		    public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
+				String[] edificioArray = miModelo.obtenerEdificio();
+
+				for (String edificio : edificioArray) {
+					comboEdificio.addItem(edificio);
+				}
+			}
+
+			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {
+			}
+
+			public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {
+			}
 		});
 
 		comboPiso = new JComboBox();
@@ -253,43 +253,46 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
 		lblFiltros.setBounds(10, 70, 106, 48);
 		contentPane.add(lblFiltros);
-		
+
 		separator = new JSeparator();
 		separator.setBounds(0, 62, 784, 2);
 		contentPane.add(separator);
-		
+
 		separator_1 = new JSeparator();
 		separator_1.setOrientation(SwingConstants.VERTICAL);
 		separator_1.setBounds(649, 62, 10, 499);
 		contentPane.add(separator_1);
-		
+
 		JPanel panel = new JPanel();
 		panel.setBounds(649, 61, 135, 500);
 		contentPane.add(panel);
 		panel.setLayout(null);
 		btnLike = new JButton("");
 		btnLike.addActionListener(new ActionListener() {
-			  public void actionPerformed(ActionEvent e) {
-			        int selectedRow = tableIncidencias.getSelectedRow();
+			public void actionPerformed(ActionEvent e) {
+				int selectedRow = tableIncidencias.getSelectedRow();
 
-			        if (selectedRow >= 0) {
-			            int id = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+				if (selectedRow >= 0) {
+					int id = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
 
-			            // Llamada al modelo para aumentar el like
-			            boolean exito = miModelo.sumarLikeAIncidencia(id);
+					// Llamada al modelo para aumentar el like
+					boolean exito = miModelo.sumarLikeAIncidencia(id);
 
-			            if (exito) {
-			                // Refrescar la tabla después de actualizar
-			                cargarIncidenciasDesdeBD();
-			                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "¡Like registrado correctamente!", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-			            } else {
-			                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "No se pudo aumentar el like en la base de datos.", "Error", JOptionPane.ERROR_MESSAGE);
-			            }
-			        } else {
-			            JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una fila antes de dar like.", "Aviso", JOptionPane.WARNING_MESSAGE);
-			        }
-			    }
-			});
+					if (exito) {
+						// Refrescar la tabla después de actualizar
+						cargarIncidenciasDesdeBD();
+						JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "¡Like registrado correctamente!",
+								"Éxito", JOptionPane.INFORMATION_MESSAGE);
+					} else {
+						JOptionPane.showMessageDialog(_06_PPSesionUsuario.this,
+								"No se pudo aumentar el like en la base de datos.", "Error", JOptionPane.ERROR_MESSAGE);
+					}
+				} else {
+					JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una fila antes de dar like.",
+							"Aviso", JOptionPane.WARNING_MESSAGE);
+				}
+			}
+		});
 		btnLike.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Like.png")));
 		btnLike.setBounds(32, 115, 65, 60);
 		panel.add(btnLike);
@@ -297,40 +300,37 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 
 		btnFav = new JButton("");
 		btnFav.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
-		        int selectedRow = tableIncidencias.getSelectedRow();
+			public void actionPerformed(ActionEvent e) {
+				int selectedRow = tableIncidencias.getSelectedRow();
 
-		        if (selectedRow >= 0) {
-		            int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
-		            miModelo.marcarFavorito(miModelo.getUsrActual(), idIncidencia); // Mensajes ya se manejan dentro
-		        } else {
-		            JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una incidencia primero.", "Atención", JOptionPane.WARNING_MESSAGE);
-		        }
-		    }
+				if (selectedRow >= 0) {
+					int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+					miModelo.marcarFavorito(miModelo.getUsrActual(), idIncidencia); // Mensajes ya se manejan dentro
+				} else {
+					JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una incidencia primero.",
+							"Atención", JOptionPane.WARNING_MESSAGE);
+				}
+			}
 		});
 		btnFav.setBounds(32, 205, 65, 60);
 		panel.add(btnFav);
 		btnFav.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Favorito.png")));
 		btnNotificar = new JButton("");
 		btnNotificar.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
-		        int selectedRow = tableIncidencias.getSelectedRow();
+			public void actionPerformed(ActionEvent e) {
+				int selectedRow = tableIncidencias.getSelectedRow();
 
-		        if (selectedRow >= 0) {
-		            int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+				if (selectedRow >= 0) {
+					int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
 
-		            boolean exito = miModelo.notificarIncidencia(miModelo.getUsrActual(), idIncidencia);
+					boolean exito = miModelo.notificarIncidencia(miModelo.getUsrActual(), idIncidencia);
 
-		            // Ya no mostramos mensaje aquí, porque el método se encarga
-		        } else {
-		            JOptionPane.showMessageDialog(
-		                _06_PPSesionUsuario.this,
-		                "Selecciona una incidencia para notificar.",
-		                "Atención",
-		                JOptionPane.WARNING_MESSAGE
-		            );
-		        }
-		    }
+					// Ya no mostramos mensaje aquí, porque el método se encarga
+				} else {
+					JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una incidencia para notificar.",
+							"Atención", JOptionPane.WARNING_MESSAGE);
+				}
+			}
 		});
 		btnNotificar.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificar.png")));
 		btnNotificar.setBounds(32, 295, 65, 60);
@@ -339,55 +339,54 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		btnEstado = new JButton("");
 		btnEstado.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-		        int selectedRow = tableIncidencias.getSelectedRow();
+				int selectedRow = tableIncidencias.getSelectedRow();
 
-		        if (selectedRow >= 0) {
-		            int id = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+				if (selectedRow >= 0) {
+					int id = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
 
-		            // Llamada al modelo para aumentar el like
-		            boolean exito = miModelo.sumarRankingIncidencia(id);
+					// Llamada al modelo para aumentar el like
+					boolean exito = miModelo.sumarRankingIncidencia(id);
 
-		            if (exito) {
-		                // Refrescar la tabla después de actualizar
-		                cargarIncidenciasDesdeBD();
-		                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "¡Has votado para que esta incidencia suba en el ranking!", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-		            } else {
-		                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "No se pudo aumentar el ranking en la base de datos.", "Error", JOptionPane.ERROR_MESSAGE);
-		            }
-		        } else {
-		            JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una fila antes de dar tu voto.", "Aviso", JOptionPane.WARNING_MESSAGE);
-		        }
-		    }
+					if (exito) {
+						// Refrescar la tabla después de actualizar
+						cargarIncidenciasDesdeBD();
+						JOptionPane.showMessageDialog(_06_PPSesionUsuario.this,
+								"¡Has votado para que esta incidencia suba en el ranking!", "Éxito",
+								JOptionPane.INFORMATION_MESSAGE);
+					} else {
+						JOptionPane.showMessageDialog(_06_PPSesionUsuario.this,
+								"No se pudo aumentar el ranking en la base de datos.", "Error",
+								JOptionPane.ERROR_MESSAGE);
+					}
+				} else {
+					JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una fila antes de dar tu voto.",
+							"Aviso", JOptionPane.WARNING_MESSAGE);
+				}
+			}
 		});
-			
-		
+
 		btnEstado.setBounds(32, 386, 65, 60);
 		panel.add(btnEstado);
 		btnEstado.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Estado.png")));
 	}
 
-	public void mostrarUsuario() {
-	    // Es crucial ejecutar las actualizaciones de la UI en el EDT
-	   
-	        // Obtenemos el nombre de usuario del modelo
-	        String nombreUsuario = miModelo.getUsrActual();
+	public void mostrarUsuario() { 
+		// Es crucial ejecutar las actualizaciones de la UI en el EDT
 
-	        // Comprobamos si no es nulo y si no está vacío (esto es más robusto)
-	        if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
-	            lblNombreUsuario.setText("Bienvenido: " + nombreUsuario.toUpperCase()); // Puedes añadir un prefijo
-	        } else {
-	            // Opcional: ¿Qué hacer si no hay usuario logueado o es una cadena vacía?
-	            // Por ejemplo, resetear el texto o mostrar un mensaje por defecto.
-	            lblNombreUsuario.setText("Bienvenido: Invitado");
-	        }
-	    
+		// Obtenemos el nombre de usuario del modelo
+		String nombreUsuario = miControlador.getUsrActual();
+
+		// Comprobamos si no es nulo y si no está vacío (esto es más robusto)
+		if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
+			lblNombreUsuario.setText("Bienvenido: " + nombreUsuario.toUpperCase()); // Puedes añadir un prefijo
+		}
+ 
 	}
-	
 
 	// Método que carga las incidencias desde la base de datos
 	public void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
-		 modelo.setRowCount(0);
+		modelo.setRowCount(0);
 		for (String[] fila : miModelo.obtenerIncidenciasSesionUsuario()) {
 			modelo.addRow(fila);
 		}
@@ -402,8 +401,5 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
-	
-	
-
 
 }

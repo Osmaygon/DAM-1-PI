@@ -175,17 +175,13 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 				 String[] datosParaEnviar = obtenerDatosParaModificarIncidencia();
 
 	                if (datosParaEnviar != null) { // Asegurarse de que se obtuvieron datos válidos
-	                    // 2. Llamar al método del controlador para procesar la modificación
-	                    boolean exito = miControlador.procesarModificacionIncidencia(datosParaEnviar);
+	                    //  Llamar al método del controlador para procesar la modificación
+	                    miControlador.procesarModificacionIncidencia(datosParaEnviar);
 
 	                    // El controlador ya se encarga de mostrar los JOptionPane de éxito/error
 	                    // y de actualizar las tablas si es necesario.
 	                    // Si quieres hacer algo específico en la vista después (ej. cerrar la ventana),
 	                    // puedes hacerlo aquí.
-	                    if(exito) {
-	                         // Por ejemplo, podrías cerrar esta ventana o volver a la vista principal
-	                        // miControlador.cambiarVentana(11, 6, 12); // Si quieres volver a la vista de usuario
-	                    }
 	                } else {
 	                    // El método obtenerDatosParaModificarIncidencia ya imprime un error si idIncidenciaActual es 0
 	                    // Podrías añadir un JOptionPane aquí si quieres que el usuario vea un mensaje visual.

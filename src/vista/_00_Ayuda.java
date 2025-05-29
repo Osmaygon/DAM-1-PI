@@ -50,12 +50,12 @@ public class _00_Ayuda extends JFrame implements Vista {
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if(miModelo.getUsrActual()!=null) {
-				miControlador.cambiarVentana(0, 6, -1);
-			}else {
-				miControlador.cambiarVentana(0, 3, 6);
-			}
+				if (miControlador.getUsrActual() != null) {
+					miControlador.cambiarVentana(0, 6, 12);
+				} else {
+					miControlador.cambiarVentana(0, 3, -1);
 				}
+			}
 		});
 		btnInicio.setBounds(10, 23, 120, 23);
 		contentPane.add(btnInicio);
@@ -63,7 +63,11 @@ public class _00_Ayuda extends JFrame implements Vista {
 		JButton btnMisIncidencias = new JButton("Mis Incidencias");
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(0, 7, -1);
+				if (miControlador.getUsrActual() != null) {
+					miControlador.cambiarVentana(0, 7, -1);
+				} else {
+					miControlador.cambiarVentana(0, 3, -1);
+				}
 			}
 		});
 		btnMisIncidencias.setBounds(140, 23, 120, 23);
@@ -72,7 +76,11 @@ public class _00_Ayuda extends JFrame implements Vista {
 		JButton btnReportarIncidencia = new JButton("Reportar");
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(0, 8, -1);
+				if (miControlador.getUsrActual() != null) {
+					miControlador.cambiarVentana(0, 8, -1);
+				} else {
+					miControlador.cambiarVentana(0, 3, -1);
+				}
 			}
 		});
 		btnReportarIncidencia.setBounds(270, 23, 120, 23);
@@ -81,13 +89,26 @@ public class _00_Ayuda extends JFrame implements Vista {
 		JButton btnNotificaciones = new JButton("Notificaciones");
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(0, 9, -1);
+				if (miControlador.getUsrActual() != null) {
+					miControlador.cambiarVentana(0, 9, -1);
+				} else {
+					miControlador.cambiarVentana(0, 3, -1);
+				}
 			}
 		});
 		btnNotificaciones.setBounds(400, 23, 120, 23);
 		contentPane.add(btnNotificaciones);
 
 		btnImagenUsuario = new JButton("");
+		btnImagenUsuario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (miControlador.getUsrActual() != null) {
+					miControlador.cambiarVentana(0, 10, -1);
+				} else {
+					miControlador.cambiarVentana(0, 3, -1);
+				}
+			}
+		});
 		btnImagenUsuario.setIcon(new ImageIcon(_00_Ayuda.class.getResource("/img/istockphoto-1223671392-612x612.png")));
 		btnImagenUsuario.setBounds(697, 4, 54, 60);
 		contentPane.add(btnImagenUsuario);

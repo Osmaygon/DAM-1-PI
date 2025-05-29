@@ -84,6 +84,7 @@ public class Controlador {
 	}
 
 	public void actualizarTablas() {
+		((_06_PPSesionUsuario) misVistas[6]).mostrarUsuario();
 		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();

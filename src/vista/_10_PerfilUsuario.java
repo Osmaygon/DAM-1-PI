@@ -247,7 +247,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		idpregs = miControlador.getIdPreg();
 		comboBoxPreg1.setSelectedIndex(idpregs[0]);
 		comboBoxPreg2.setSelectedIndex(idpregs[1]);
-		datosResp = miModelo.getRespuestas(txtNombreDePerfil.getText());
+		datosResp = miModelo.getRespuestas(miControlador.getUsrActual());
 		txtRespuestaEditable1.setText(datosResp[0]);
 		txtRespuestaEditable2.setText(datosResp[1]);
 	}

@@ -219,6 +219,7 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 	 */
 	public void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+		modelo.setRowCount(0);
 		for (String[] fila : miModelo.obtenerMisIncidencias()) {
 			modelo.addRow(fila);
 		}
