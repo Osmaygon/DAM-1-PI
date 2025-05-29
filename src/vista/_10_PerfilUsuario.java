@@ -46,6 +46,9 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 	private JButton btnNewButton;
 	private JButton btnCerrarSesion;
 	private int[] idpregs = new int[2];
+	private JButton btnMisIncidencias_1;
+	private JButton btnReportarIncidencia_1;
+	private JButton btnNotificaciones_1;
 
 	public _10_PerfilUsuario() {
 		setTitle("PerfilUsuario");
@@ -67,36 +70,36 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		btnInicio.setBounds(10, 19, 69, 21);
 		contentPane.add(btnInicio);
 
-		JButton btnMisIncidencias = new JButton("");
-		btnMisIncidencias.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/MisIncidencia.png")));
-		btnMisIncidencias.addActionListener(new ActionListener() {
+		btnMisIncidencias_1 = new JButton("");
+		btnMisIncidencias_1.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/MisIncidencia.png")));
+		btnMisIncidencias_1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(10, 7, -1);
 			}
 		});
-		btnMisIncidencias.setBounds(99, 19, 153, 21);
-		contentPane.add(btnMisIncidencias);
+		btnMisIncidencias_1.setBounds(99, 19, 153, 21);
+		contentPane.add(btnMisIncidencias_1);
 
 
-		JButton btnReportarIncidencia = new JButton("");
-		btnReportarIncidencia.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
-		btnReportarIncidencia.addActionListener(new ActionListener() {
+		btnReportarIncidencia_1 = new JButton("");
+		btnReportarIncidencia_1.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
+		btnReportarIncidencia_1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(10, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(262, 19, 119, 21);
-		contentPane.add(btnReportarIncidencia);
+		btnReportarIncidencia_1.setBounds(262, 19, 119, 21);
+		contentPane.add(btnReportarIncidencia_1);
 
-		JButton btnNotificaciones = new JButton("");
-		btnNotificaciones.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
-		btnNotificaciones.addActionListener(new ActionListener() {
+		btnNotificaciones_1 = new JButton("");
+		btnNotificaciones_1.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
+		btnNotificaciones_1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(10, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(391, 19, 162, 21);
-		contentPane.add(btnNotificaciones);
+		btnNotificaciones_1.setBounds(391, 19, 162, 21);
+		contentPane.add(btnNotificaciones_1);
 
 
 		txtNombreDePerfil = new JTextField();

@@ -526,7 +526,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
 			lblNombreUsuario.setText("Bienvenido: " + nombreUsuario.toUpperCase()); // Puedes añadir un prefijo
 		}
- 
+  
 	}
 
 	// Método que carga las incidencias desde la base de datos
