@@ -887,4 +887,9 @@ public class Modelo {
 	    return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
 	}
 
+	public void cerrarSesion() {
+		this.usrActual = null;
+		//No estoy seguro de que esto sea totalmente correcto
+	}
+
 }

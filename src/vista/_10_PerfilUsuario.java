@@ -44,6 +44,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 	private String[]datosResp = new String [2];
 	private JButton btnFotoPerfil;
 	private JButton btnNewButton;
+	private JButton btnCerrarSesion;
 	
 	public _10_PerfilUsuario() {
 		setTitle("PerfilUsuario");
@@ -151,7 +152,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		        }
 				}
 		});
-		btnNewButton.setBounds(463, 442, 89, 23);
+		btnNewButton.setBounds(440, 442, 112, 23);
 		contentPane.add(btnNewButton);
 
 		txtContraseaPosibilidad = new JTextField();
@@ -186,6 +187,16 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		panel.setBounds(80, 80, 619, 424);
 		contentPane.add(panel);
 		panel.setLayout(null);
+		
+		btnCerrarSesion = new JButton("Cerrar Sesión");
+		btnCerrarSesion.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miModelo.cerrarSesion();
+				miControlador.cambiarVentana(10, 1, -1);
+			}
+		});
+		btnCerrarSesion.setBounds(656, 23, 120, 23);
+		contentPane.add(btnCerrarSesion);
 	}
 
 	@Override
