@@ -50,8 +50,12 @@ public class _00_Ayuda extends JFrame implements Vista {
 		btnInicio = new JButton("Inicio");
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				if(miModelo.getUsrActual()!=null) {
+				miControlador.cambiarVentana(0, 6, -1);
+			}else {
 				miControlador.cambiarVentana(0, 3, 6);
 			}
+				}
 		});
 		btnInicio.setBounds(10, 23, 120, 23);
 		contentPane.add(btnInicio);
