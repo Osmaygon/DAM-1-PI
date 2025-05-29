@@ -246,6 +246,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 	 */
 	public void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+		 modelo.setRowCount(0);
 		for (String[] fila : miModelo.obtenerIncidenciasNotificaciones("NOTIFICAR")) {
 			modelo.addRow(fila);
 		}

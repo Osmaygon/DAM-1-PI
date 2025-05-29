@@ -88,7 +88,9 @@ public void actualizarTablas(){
 	((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 	((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 	((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
+	((_00_Ayuda) misVistas[0]).cargarAyuda();
 }
+
 
 	/**
 	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción
@@ -140,10 +142,12 @@ String rol = miModelo.getRol();
 
 	            if (eliminada) {
 	                System.out.println("Incidencia con ID " + idIncidenciaAeliminar + " eliminada exitosamente.");
-	                actualizarTablas();
+	                
 	                if("A".equals(rol)) {
+	                	((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 	                	cambiarVentana(11,12,12);
 	                }else {
+	                	((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
 	                	cambiarVentana(11,6,-1);
 	                }
 	                // Aquí, podrías notificar a la vista para que actualice la tabla

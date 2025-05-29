@@ -40,6 +40,7 @@ public class Modelo {
 	// intento la conexion con la base de datos
 	public Modelo() {
 		cargarBD();
+		
 	}
 
 	/**
@@ -767,6 +768,42 @@ public class Modelo {
 		        return filasAfectadas > 0;
 		    } catch (SQLException e) {
 		        e.printStackTrace();
+		        return false;
+		    }
+		}
+	   public boolean marcarFavorito(String usrActual2, int idIncidencia) {
+		    String insertSql = "INSERT INTO favoritos (usuario_correo, incidencias_id_incidencia) VALUES (?, ?)";
+
+		    try (PreparedStatement insertStmt = conexion.prepareStatement(insertSql)) {
+		        insertStmt.setString(1, usrActual2);
+		        insertStmt.setInt(2, idIncidencia);
+		        insertStmt.executeUpdate();
+		        return true;
+		    } catch (SQLException e) {
+		        if (e.getErrorCode() == 1062) { // Clave duplicada (ya es favorito)
+		            JOptionPane.showMessageDialog(null, "Esta incidencia ya está marcada como favorita.", "Aviso", JOptionPane.WARNING_MESSAGE);
+		        } else {
+		            e.printStackTrace(); // Otros errores SQL
+		        }
+		        return false;
+		    }
+		}
+
+	   public boolean notificarIncidencia(String usrActual2, int idIncidencia) {
+		    String sql = "INSERT INTO notificar (usuario_correo, incidencias_id_incidencia) VALUES (?, ?)";
+
+		    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+		        stmt.setString(1, usrActual2);
+		        stmt.setInt(2, idIncidencia);
+		        stmt.executeUpdate();
+		        
+		        return true;
+		    } catch (SQLException e) {
+		        if (e.getErrorCode() == 1062) { // Código de error MySQL para clave duplicada
+		            JOptionPane.showMessageDialog(null, "Ya notificaste esta incidencia.", "Aviso", JOptionPane.WARNING_MESSAGE);
+		        } else {
+		            e.printStackTrace();
+		        }
 		        return false;
 		    }
 		}

@@ -280,7 +280,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 
 			            if (exito) {
 			                // Refrescar la tabla después de actualizar
-			                actualizarTabla();
+			                cargarIncidenciasDesdeBD();
 			                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "¡Like registrado correctamente!", "Éxito", JOptionPane.INFORMATION_MESSAGE);
 			            } else {
 			                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "No se pudo aumentar el like en la base de datos.", "Error", JOptionPane.ERROR_MESSAGE);
@@ -296,11 +296,44 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		btnLike.setBackground(new Color(240, 240, 240));
 
 		btnFav = new JButton("");
+		btnFav.addActionListener(new ActionListener() {
+			 public void actionPerformed(ActionEvent e) {
+			        int selectedRow = tableIncidencias.getSelectedRow();
+
+			        if (selectedRow >= 0) {
+			            int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+
+			            boolean exito = miModelo.marcarFavorito(miModelo.getUsrActual(), idIncidencia); // necesitas el idUsuario
+
+			            if (exito) {
+			                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "¡Incidencia marcada como favorita!", "Favorito", JOptionPane.INFORMATION_MESSAGE);
+			            } 
+			        } else {
+			            JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una incidencia primero.", "Atención", JOptionPane.WARNING_MESSAGE);
+			        }
+			    }
+			});
 		btnFav.setBounds(32, 205, 65, 60);
 		panel.add(btnFav);
 		btnFav.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Favorito.png")));
 
 		btnNotificar = new JButton("");
+		btnNotificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+		        int selectedRow = tableIncidencias.getSelectedRow();
+		        if (selectedRow >= 0) {
+		            int idIncidencia = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+
+		            boolean exito = miModelo.notificarIncidencia(miModelo.getUsrActual(), idIncidencia); // Asegúrate de tener el ID del usuario actual
+
+		            if (exito) {
+		                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Incidencia notificada correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+		            } 
+		        } else {
+		            JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una incidencia para notificar.", "Aviso", JOptionPane.WARNING_MESSAGE);
+		        }
+		    }
+		});
 		btnNotificar.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificar.png")));
 		btnNotificar.setBounds(32, 295, 65, 60);
 		panel.add(btnNotificar);
@@ -328,16 +361,11 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	    
 	}
 	
-	private void actualizarTabla() {
-	    DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
-	    modelo.setRowCount(0); // Limpia la tabla
-	    for (String[] fila : miModelo.obtenerIncidenciasSesionUsuario()) {
-	        modelo.addRow(fila);
-	    }
-	}
+
 	// Método que carga las incidencias desde la base de datos
 	public void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+		 modelo.setRowCount(0);
 		for (String[] fila : miModelo.obtenerIncidenciasSesionUsuario()) {
 			modelo.addRow(fila);
 		}

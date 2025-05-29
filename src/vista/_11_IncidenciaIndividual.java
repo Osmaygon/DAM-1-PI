@@ -256,6 +256,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	                    // Es el controlador quien tiene la lógica para comunicarse con el Modelo.
 	                    miControlador.eliminarIncidenciaPorUsuario(idIncidenciaActual);
 	                   
+	                   
 
 	                    // 3. Después de solicitar la eliminación, cerrar esta ventana de detalle
 	                    // Esto asume que la eliminación fue exitosa (el controlador se encargará de esto)
