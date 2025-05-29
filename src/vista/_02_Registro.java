@@ -246,8 +246,8 @@ public class _02_Registro extends JFrame implements Vista {
 		btnAyuda = new JButton("Ayuda");
 		btnAyuda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(2, 0, -1);
 				miControlador.actualizarTablas();
+				miControlador.cambiarVentana(2, 0, -1);
 			}
 		});
 		btnAyuda.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -257,8 +257,8 @@ public class _02_Registro extends JFrame implements Vista {
 		btnAyuda_2 = new JButton("Ayuda");
 		btnAyuda_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(2, 0, -1);
 				miControlador.actualizarTablas();
+				miControlador.cambiarVentana(2, 0, -1);
 			}
 		});
 		btnAyuda_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
