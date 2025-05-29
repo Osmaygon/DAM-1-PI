@@ -2,6 +2,7 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -64,13 +65,14 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
-		btnInicio = new JButton("Inicio");
+		btnInicio = new JButton("");
+		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(11, 6, 12);
 			}
 		});
-		btnInicio.setBounds(10, 11, 142, 23);
+		btnInicio.setBounds(10, 19, 69, 21);
 		contentPane.add(btnInicio);
 
 		panel = new JPanel();
@@ -132,7 +134,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		panel_1.add(lblIDincidencia);
 
 		lblIMG = new JLabel("");
-		lblIMG.setIcon(new ImageIcon(_11_IncidenciaIndividual.class.getResource("/img/rotura de ninio.png")));
+		lblIMG.setIcon(new ImageIcon(_11_IncidenciaIndividual.class.getResource("")));
 		lblIMG.setBounds(93, 31, 395, 284);
 		panel.add(lblIMG);
 
@@ -198,31 +200,34 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		btnModificar.setBounds(509, 509, 142, 23);
 		contentPane.add(btnModificar);
 
-		btnMisIncidencias = new JButton("Mis Incidencias");
+		JButton btnMisIncidencias = new JButton("");
+		btnMisIncidencias.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/MisIncidencia.png")));
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(11, 7, -1);
 			}
 		});
-		btnMisIncidencias.setBounds(162, 11, 120, 23);
+		btnMisIncidencias.setBounds(99, 19, 153, 21);
 		contentPane.add(btnMisIncidencias);
-
-		btnReportarIncidencia = new JButton("Reportar");
+		
+		JButton btnReportarIncidencia = new JButton("");
+		btnReportarIncidencia.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(11, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(292, 11, 120, 23);
+		btnReportarIncidencia.setBounds(262, 19, 119, 21);
 		contentPane.add(btnReportarIncidencia);
-
-		btnNotificaciones = new JButton("Notificaciones");
+		
+		JButton btnNotificaciones = new JButton("");
+		btnNotificaciones.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(11, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(422, 11, 120, 23);
+		btnNotificaciones.setBounds(391, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
 
 		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
@@ -278,6 +283,9 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		txtPiso.setText(datos[4]);
 		txtAula.setText(datos[5]);// Aula
 		lblIDincidencia.setText(datos[6]);
+		 ImageIcon icono = new ImageIcon(getClass().getResource("/img/" + datos[8]));
+         Image imagenEscalada = icono.getImage().getScaledInstance(lblIMG.getWidth(), lblIMG.getHeight(), Image.SCALE_SMOOTH);
+         lblIMG.setIcon(new ImageIcon(imagenEscalada));
 		 idIncidenciaActual = Integer.parseInt(datos[6]);	
 		 
 		

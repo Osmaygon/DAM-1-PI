@@ -62,10 +62,10 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		contentPane.setLayout(null);
 		btnInicio = new JButton("");
 		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
-		btnInicio.setEnabled(false);
+		
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(9, 6, -1);
+				miControlador.cambiarVentana(9, 6, 12);
 			}
 		});
 		btnInicio.setBounds(10, 19, 69, 21);
@@ -94,7 +94,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 
 		JButton btnNotificaciones = new JButton("");
 		btnNotificaciones.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
-		btnMisIncidencias.setEnabled(false);
+		btnNotificaciones.setEnabled(false);
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(9, 9, -1);

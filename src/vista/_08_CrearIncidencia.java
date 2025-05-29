@@ -50,7 +50,7 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(8, 6, -1);
+				miControlador.cambiarVentana(8, 6, 12);
 			}
 		});
 		btnInicio.setBounds(10, 19, 69, 21);

@@ -93,6 +93,7 @@ public void actualizarTablas(){
 	((_06_PPSesionUsuario) misVistas[6]).mostrarUsuario();
 	((_07_MisIncidencias) misVistas[7]).mostrarUsuario();
 	((_08_CrearIncidencia) misVistas[8]).mostrarUsuario();
+	((_09_Notificaciones) misVistas[9]).mostrarUsuario();
 }
 
 
