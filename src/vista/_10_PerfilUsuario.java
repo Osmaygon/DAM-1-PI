@@ -255,7 +255,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 	}
 
 	public void cargarPregYResp() {
-		datosPreg = miControlador.getPreguntasAll();
+		datosPreg = miControlador.getPreguntasAll(); 
 		comboBoxPreg1.setModel(new DefaultComboBoxModel<>(datosPreg));
 		comboBoxPreg2.setModel(new DefaultComboBoxModel<>(datosPreg));
 		idpregs = miControlador.getIdPreg();
