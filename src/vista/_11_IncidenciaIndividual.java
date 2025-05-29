@@ -161,7 +161,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
                 // Comprueba si la opción seleccionada es la primera ("Tipos de estado")
                 if (comboEstado.getSelectedIndex() == 0) {
                     // Si es la primera opción, muestra un mensaje (opcional)
-                    JOptionPane.showMessageDialog(null, "Por favor, selecciona un estado válido.", "Selección Inválida", JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.showMessageDialog(_11_IncidenciaIndividual.this, "Por favor, selecciona un estado válido.", "Selección Inválida", JOptionPane.WARNING_MESSAGE);
                     // Y vuelve a seleccionar la opción que estaba antes o no hagas nada
                     // (Aquí no hacemos nada para que la selección se quede en "Tipos de estado"
                     // hasta que el usuario elija algo diferente, pero la validación se hace al enviar)
@@ -189,7 +189,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	                } else {
 	                    // El método obtenerDatosParaModificarIncidencia ya imprime un error si idIncidenciaActual es 0
 	                    // Podrías añadir un JOptionPane aquí si quieres que el usuario vea un mensaje visual.
-	                    JOptionPane.showMessageDialog(null, "No se pudo obtener el ID de la incidencia para modificar.", "Error de Datos", JOptionPane.WARNING_MESSAGE);
+	                    JOptionPane.showMessageDialog(_11_IncidenciaIndividual.this, "No se pudo obtener el ID de la incidencia para modificar.", "Error de Datos", JOptionPane.WARNING_MESSAGE);
 	                }
 	            }
 	        });
@@ -240,9 +240,10 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		
 		btnEliminar = new JButton("Eliminar");
 		btnEliminar.addActionListener(new ActionListener() {
+			
 			public void actionPerformed(ActionEvent e) {
 				int confirmacion = JOptionPane.showConfirmDialog(
-	                    null, // Componente padre para el diálogo (null para centrarlo)
+						_11_IncidenciaIndividual.this, // Componente padre para el diálogo (null para centrarlo)
 	                    "¿Está seguro de que desea eliminar la incidencia con ID: " + idIncidenciaActual + "?",
 	                    "Confirmar Eliminación",
 	                    JOptionPane.YES_NO_OPTION,

@@ -214,6 +214,13 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 			modelo.addRow(fila);
 		}
 	}
+	private void actualizarTabla() {
+	    DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+	    modelo.setRowCount(0); // Limpia la tabla
+	    for (String[] fila : miModelo.obtenerIncidenciasSesionUsuario()) {
+	        modelo.addRow(fila);
+	    }
+	}
 
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;

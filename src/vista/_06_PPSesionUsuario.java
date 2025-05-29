@@ -12,6 +12,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
@@ -121,6 +122,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 
 		lblNombreUsuario = new JLabel();
 		lblNombreUsuario.setBounds(599, 25, 104, 18);
+
 
 		contentPane.add(lblNombreUsuario);
 
@@ -266,6 +268,28 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		contentPane.add(panel);
 		panel.setLayout(null);
 		btnLike = new JButton("");
+		btnLike.addActionListener(new ActionListener() {
+			  public void actionPerformed(ActionEvent e) {
+			        int selectedRow = tableIncidencias.getSelectedRow();
+
+			        if (selectedRow >= 0) {
+			            int id = Integer.parseInt(tableIncidencias.getValueAt(selectedRow, 0).toString());
+
+			            // Llamada al modelo para aumentar el like
+			            boolean exito = miModelo.sumarLikeAIncidencia(id);
+
+			            if (exito) {
+			                // Refrescar la tabla después de actualizar
+			                actualizarTabla();
+			                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "¡Like registrado correctamente!", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+			            } else {
+			                JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "No se pudo aumentar el like en la base de datos.", "Error", JOptionPane.ERROR_MESSAGE);
+			            }
+			        } else {
+			            JOptionPane.showMessageDialog(_06_PPSesionUsuario.this, "Selecciona una fila antes de dar like.", "Aviso", JOptionPane.WARNING_MESSAGE);
+			        }
+			    }
+			});
 		btnLike.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Like.png")));
 		btnLike.setBounds(32, 115, 65, 60);
 		panel.add(btnLike);
@@ -302,6 +326,14 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	            lblNombreUsuario.setText("Bienvenido: Invitado");
 	        }
 	    
+	}
+	
+	private void actualizarTabla() {
+	    DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
+	    modelo.setRowCount(0); // Limpia la tabla
+	    for (String[] fila : miModelo.obtenerIncidenciasSesionUsuario()) {
+	        modelo.addRow(fila);
+	    }
 	}
 	// Método que carga las incidencias desde la base de datos
 	public void cargarIncidenciasDesdeBD() {

@@ -757,4 +757,17 @@ public class Modelo {
 	        }
 	        return usuarioCreador;
 	    }
+	   
+	   public boolean sumarLikeAIncidencia(int idIncidencia) {
+		    String sql = "UPDATE incidencias SET me_gusta = me_gusta + 1 WHERE id_incidencia = ?";
+
+		    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+		        stmt.setInt(1, idIncidencia);
+		        int filasAfectadas = stmt.executeUpdate();
+		        return filasAfectadas > 0;
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		        return false;
+		    }
+		}
 }
