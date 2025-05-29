@@ -1099,13 +1099,26 @@ public class Modelo {
 	 * @return
 	 */
 	public ImageIcon imagenPerfil() {
-		String ruta = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
-		File imgFile = new File(ruta);
-		if (imgFile.exists()) {
-			return new ImageIcon(ruta);
-		} else {
-			return new ImageIcon(getClass().getResource("/img/CampusUE.jpg")); // Imagen por defecto
+		String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+
+		try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+			ps.setString(1, usrActual);
+			ResultSet rs = ps.executeQuery();
+
+			if (rs.next()) {
+				byte[] imgBytes = rs.getBytes("imagen_opcio");
+				if (imgBytes != null && imgBytes.length > 0) {
+					return new ImageIcon(imgBytes);
+				} else {
+					System.err.println("No hay imagen almacenada para el usuario.");
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
 		}
+
+		// Imagen por defecto si no hay imagen en BD o hubo error
+		return new ImageIcon(getClass().getResource("/img/CampusUE.jpg"));
 	}
 
 	/**
