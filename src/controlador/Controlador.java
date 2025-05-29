@@ -12,6 +12,7 @@ import vista._00_Ayuda;
 import vista._03_InicioSesion;
 import vista._06_PPSesionUsuario;
 import vista._07_MisIncidencias;
+import vista._08_CrearIncidencia;
 import vista._09_Notificaciones;
 import vista._11_IncidenciaIndividual;
 import vista._12_PPSesionAdmin;
@@ -75,7 +76,7 @@ public class Controlador {
 		if (rol != null && !rol.isEmpty()) {
 			miVista.actualizar(rol);
 			actualizarTablas();
-			((_06_PPSesionUsuario) misVistas[6]).mostrarUsuario();
+			
 		}else {
 			miVista.actualizar("");
 		}
@@ -89,6 +90,9 @@ public void actualizarTablas(){
 	((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 	((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
 	((_00_Ayuda) misVistas[0]).cargarAyuda();
+	((_06_PPSesionUsuario) misVistas[6]).mostrarUsuario();
+	((_07_MisIncidencias) misVistas[7]).mostrarUsuario();
+	((_08_CrearIncidencia) misVistas[8]).mostrarUsuario();
 }
 
 
