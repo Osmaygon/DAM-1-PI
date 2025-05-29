@@ -231,8 +231,6 @@ public class _02_Registro extends JFrame implements Vista {
 		panel.add(btnVer_2);
 
 		comboBoxPregunta2 = new JComboBox();
-		comboBoxPregunta2.setModel(new DefaultComboBoxModel(
-				new String[] { preguntas[0], preguntas[1], preguntas[2], preguntas[3], preguntas[4] }));
 		comboBoxPregunta2.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		comboBoxPregunta2.setBounds(193, 183, 284, 20);
 		panel.add(comboBoxPregunta2);
