@@ -3,6 +3,8 @@ package modelo;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -902,38 +904,50 @@ public class Modelo {
 		return resultados.toArray(new String[0][]);
 	}
 
-	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion) {
-		String sql = "INSERT INTO incidencias (nombre, estado, edificio, piso, aula, descripcion, fecha, campus, ranking, USR, usuario_correo, me_gusta) "
-				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion, File imagenFile) {
+	    // Verificar si se ha seleccionado una imagen
+	    if (imagenFile == null) {
+	        System.err.println("ERROR: No se ha seleccionado una imagen.");
+	        return false;
+	    }
 
-		try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-			String nombre = "incidencia"; 
-			String estado = "pendiente";
-			int ranking = 0;
-			int me_gusta = 0;
-			String usr = usrActual; 
-			Date fechaHoy = Date.valueOf(LocalDate.now()); 
+	    String sql = "INSERT INTO incidencias (nombre, estado, edificio, piso, aula, descripcion, fecha, campus, ranking, USR, usuario_correo, me_gusta, foto) "
+	               + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-			ps.setString(1, nombre);
-			ps.setString(2, estado);
-			ps.setString(3, edificio);
-			ps.setString(4, piso);
-			ps.setString(5, aula);
-			ps.setString(6, descripcion);
-			ps.setDate(7, fechaHoy);
-			ps.setString(8, campus);
-			ps.setInt(9, ranking);
-			ps.setString(10, usr);
-			ps.setString(11, usr);
-			ps.setInt(12, me_gusta);
+	    try (PreparedStatement ps = conexion.prepareStatement(sql);
+	         FileInputStream fis = new FileInputStream(imagenFile)) {
 
-			int filasInsertadas = ps.executeUpdate();
-			return filasInsertadas > 0;
+	        String nombre = "incidencia"; 
+	        String estado = "pendiente";
+	        int ranking = 0;
+	        int me_gusta = 0;
+	        String usr = usrActual; 
+	        Date fechaHoy = Date.valueOf(LocalDate.now()); 
 
-		} catch (SQLException e) {
-			e.printStackTrace();
-			return false;
-		}
+	        ps.setString(1, nombre);
+	        ps.setString(2, estado);
+	        ps.setString(3, edificio);
+	        ps.setString(4, piso);
+	        ps.setString(5, aula);
+	        ps.setString(6, descripcion);
+	        ps.setDate(7, fechaHoy);
+	        ps.setString(8, campus);
+	        ps.setInt(9, ranking);
+	        ps.setString(10, usr);
+	        ps.setString(11, usr);
+	        ps.setInt(12, me_gusta);
+	        ps.setBinaryStream(13, fis, (int) imagenFile.length());
+
+	        int filasInsertadas = ps.executeUpdate();
+	        return filasInsertadas > 0;
+
+	    } catch (SQLException | IOException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
 	}
+
+	
+
 
 }

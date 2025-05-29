@@ -43,6 +43,7 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 	private JButton btnNewButton_1;
 	private JComboBox comboEdificio;
 	private JComboBox comboPiso;
+	private File imagenFile;
 
 	public _08_CrearIncidencia() {
 		setTitle("CrearIncidencia");
@@ -117,37 +118,39 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 		panel.add(txtAula);
 		txtAula.setColumns(10);
 		txtAula.addMouseListener(new java.awt.event.MouseAdapter() {
-		    @Override
-		    public void mouseClicked(java.awt.event.MouseEvent e) {
-		        if (txtAula.getText().equals("Aula (opcional)")) {
-		            txtAula.setText("");
-		        }
-		    }
+			@Override
+			public void mouseClicked(java.awt.event.MouseEvent e) {
+				if (txtAula.getText().equals("Aula (opcional)")) {
+					txtAula.setText("");
+				}
+			}
 		});
 
 		comboCampus = new JComboBox();
-		comboCampus.setModel(new DefaultComboBoxModel(new String[] {"Campus (Obligatorio)", "Campus Norte", "Campus Sur", "Campus Este", "Campus Oeste", "Campus Central"}));
+		comboCampus.setModel(new DefaultComboBoxModel(new String[] { "Campus (Obligatorio)", "Campus Norte",
+				"Campus Sur", "Campus Este", "Campus Oeste", "Campus Central" }));
 		comboCampus.setBounds(20, 24, 132, 22);
 		panel.add(comboCampus);
 		comboCampus.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
-		        String selected = (String) comboCampus.getSelectedItem();
-		        if ("Campus (Obligatorio)".equals(selected)) {
-		            // Mostrar un mensaje o resetear la selección
-		            comboCampus.setSelectedIndex(-1); // Quita la selección
-		            javax.swing.JOptionPane.showMessageDialog(null, "Por favor, selecciona un campus válido.");
-		        }
-		    }
+			public void actionPerformed(ActionEvent e) {
+				String selected = (String) comboCampus.getSelectedItem();
+				if ("Campus (Obligatorio)".equals(selected)) {
+					// Mostrar un mensaje o resetear la selección
+					comboCampus.setSelectedIndex(-1); // Quita la selección
+					javax.swing.JOptionPane.showMessageDialog(null, "Por favor, selecciona un campus válido.");
+				}
+			}
 		});
 
-
 		comboPiso = new JComboBox();
-		comboPiso.setModel(new DefaultComboBoxModel(new String[] {"Piso (opcional)", "1º Piso", "2º Piso", "3º Piso", "4º Piso", "5º Piso"}));
+		comboPiso.setModel(new DefaultComboBoxModel(
+				new String[] { "Piso (opcional)", "1º Piso", "2º Piso", "3º Piso", "4º Piso", "5º Piso" }));
 		comboPiso.setBounds(287, 24, 98, 22);
 		panel.add(comboPiso);
 
 		comboEdificio = new JComboBox();
-		comboEdificio.setModel(new DefaultComboBoxModel(new String[] {"Edificio (opcional)", "Edificio A", "Edificio B", "Edificio C", "Edificio D", "Edificio E"}));
+		comboEdificio.setModel(new DefaultComboBoxModel(new String[] { "Edificio (opcional)", "Edificio A",
+				"Edificio B", "Edificio C", "Edificio D", "Edificio E" }));
 		comboEdificio.setBounds(162, 24, 115, 22);
 		panel.add(comboEdificio);
 
@@ -156,12 +159,12 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 		txtDescripcion.setBounds(20, 56, 523, 121);
 		panel.add(txtDescripcion);
 		txtDescripcion.addMouseListener(new java.awt.event.MouseAdapter() {
-		    @Override
-		    public void mouseClicked(java.awt.event.MouseEvent e) {
-		        if (txtDescripcion.getText().equals("Descripción (Obligatorio)")) {
-		            txtDescripcion.setText("");
-		        }
-		    }
+			@Override
+			public void mouseClicked(java.awt.event.MouseEvent e) {
+				if (txtDescripcion.getText().equals("Descripción (Obligatorio)")) {
+					txtDescripcion.setText("");
+				}
+			}
 		});
 
 		JButton btnNewButton = new JButton("Imagen Previsualizada");
@@ -170,29 +173,28 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 
 		btnNewButton_1 = new JButton("Elegir archivo");
 		btnNewButton_1.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
-		        JFileChooser fileChooser = new JFileChooser();
-		        fileChooser.setDialogTitle("Seleccionar imagen PNG");
-		        
-		        // Filtro solo para archivos PNG
-		        fileChooser.setAcceptAllFileFilterUsed(false);
-		        fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Imágenes", "png", "jpg"));
+			public void actionPerformed(ActionEvent e) {
+				JFileChooser fileChooser = new JFileChooser();
+				fileChooser.setDialogTitle("Seleccionar imagen PNG o JPG");
 
-		        int result = fileChooser.showOpenDialog(null);
-		        if (result == JFileChooser.APPROVE_OPTION) {
-		            File selectedFile = fileChooser.getSelectedFile();
-		            System.out.println("Archivo seleccionado: " + selectedFile.getAbsolutePath());
+				fileChooser.setAcceptAllFileFilterUsed(false);
+				fileChooser
+						.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Imágenes", "png", "jpg"));
 
-		            // Mostrar la imagen en el botón de previsualización
-		            ImageIcon originalIcon = new ImageIcon(selectedFile.getAbsolutePath());
-		            Image scaledImage = originalIcon.getImage().getScaledInstance(
-		                btnNewButton.getWidth(), btnNewButton.getHeight(), Image.SCALE_SMOOTH);
-		            btnNewButton.setIcon(new ImageIcon(scaledImage));
-		            btnNewButton.setText("");
-		        }
-		    }
+				int result = fileChooser.showOpenDialog(null);
+				if (result == JFileChooser.APPROVE_OPTION) {
+					imagenFile = fileChooser.getSelectedFile(); // << GUARDAR AQUÍ
+
+					System.out.println("Archivo seleccionado: " + imagenFile.getAbsolutePath());
+
+					ImageIcon originalIcon = new ImageIcon(imagenFile.getAbsolutePath());
+					Image scaledImage = originalIcon.getImage().getScaledInstance(btnNewButton.getWidth(),
+							btnNewButton.getHeight(), Image.SCALE_SMOOTH);
+					btnNewButton.setIcon(new ImageIcon(scaledImage));
+					btnNewButton.setText("");
+				}
+			}
 		});
-
 
 		btnNewButton_1.setBounds(213, 222, 122, 23);
 		panel.add(btnNewButton_1);
@@ -217,7 +219,7 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 				String descripcion = txtDescripcion.getText(); // Asumiendo un JTextArea o JTextField
 
 				// Ejecutar el método
-				boolean exito = miControlador.crearIncidencia(campus, edificio, piso, aula, descripcion);
+				boolean exito = miControlador.crearIncidencia(campus, edificio, piso, aula, descripcion, imagenFile);
 
 				// Mostrar mensaje según resultado
 				if (exito) {

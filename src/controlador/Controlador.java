@@ -1,13 +1,12 @@
 //Author: Óscar Mayoral
 package controlador;
 
-import java.util.List;
+import java.io.File;
 
 import javax.swing.JFrame;
 
 import modelo.Modelo;
 import vista.Vista;
-import vista._00_Ayuda;
 import vista._03_InicioSesion;
 import vista._06_PPSesionUsuario;
 import vista._07_MisIncidencias;
@@ -135,7 +134,7 @@ public class Controlador {
 			String estado,String tabla){
 		return miModelo.incidenciasNotificadasFiltradas(campus, edificio, piso, aula, fecha, estado, tabla);
 	}
-	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion) {
-		return miModelo.crearIncidencia(campus, edificio, piso, aula, descripcion);
+	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion, File imagenFile) {
+		return miModelo.crearIncidencia(campus, edificio, piso, aula, descripcion, imagenFile);
 	}
 }
