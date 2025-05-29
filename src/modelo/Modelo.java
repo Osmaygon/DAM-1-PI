@@ -1103,7 +1103,7 @@ public class Modelo {
 		if (imgFile.exists()) {
 			return new ImageIcon(ruta);
 		} else {
-			return new ImageIcon(getClass().getResource("/img/CampusUE.jpg")); // Imagen por defecto
+			return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png")); // Imagen por defecto
 		}
 	}
 

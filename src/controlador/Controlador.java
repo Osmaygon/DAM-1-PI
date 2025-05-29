@@ -166,6 +166,7 @@ public class Controlador {
 		((_07_MisIncidencias) misVistas[7]).setFoto(foto);
 		((_08_CrearIncidencia) misVistas[8]).setFoto(foto);
 		((_09_Notificaciones) misVistas[9]).setFoto(foto);
+		((_12_PPSesionAdmin) misVistas[12]).setFoto(foto);
 	}
 
 	public String[] getPreguntasSeguridad(String usr) {
