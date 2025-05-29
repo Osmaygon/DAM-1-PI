@@ -15,6 +15,7 @@ import java.sql.Date;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -41,6 +42,7 @@ public class Modelo {
 	// intento la conexion con la base de datos
 	public Modelo() {
 		cargarBD();
+		
 	}
 
 	/**
@@ -194,7 +196,7 @@ public class Modelo {
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
-			return null;
+			return rol;
 		}
 		return rol;
 	}
@@ -300,16 +302,17 @@ public class Modelo {
 	 */
 	public List<String[]> obtenerIncidenciasSesionUsuario() {
 		List<String[]> IncidenciasSinSesion = new ArrayList<>();
-		String sql = "SELECT descripcion, fecha, me_gusta, estado FROM incidencias";
+		String sql = "SELECT id_incidencia, descripcion, fecha, me_gusta, estado FROM incidencias";
 
 		try (var stmt = conexion.prepareStatement(sql); var rs = stmt.executeQuery()) {
 
 			while (rs.next()) {
-				String[] fila = new String[4];
-				fila[0] = rs.getString("descripcion");
-				fila[1] = rs.getString("fecha");
-				fila[2] = rs.getString("me_gusta");
-				fila[3] = rs.getString("estado");
+				String[] fila = new String[5];
+				fila[0] = rs.getString("id_incidencia");
+				fila[1] = rs.getString("descripcion");
+				fila[2] = rs.getString("fecha");
+				fila[3] = rs.getString("me_gusta");
+				fila[4] = rs.getString("estado");
 				IncidenciasSinSesion.add(fila);
 			}
 
@@ -443,16 +446,17 @@ public class Modelo {
 	 */
 	public List<String[]> obtenerIncidenciasAdmin() {
 		List<String[]> IncidenciasAdmin = new ArrayList<>();
-		String sql = "SELECT USR, DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS";
+		String sql = "SELECT ID_INCIDENCIA,USR, DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS";
 		try (var stmt = conexion.prepareStatement(sql); var rs = stmt.executeQuery()) {
 
 			while (rs.next()) {
-				String[] fila = new String[5];
-				fila[0] = rs.getString("USR");
-				fila[1] = rs.getString("DESCRIPCION");
-				fila[2] = rs.getString("FECHA");
-				fila[3] = rs.getString("ME_GUSTA");
-				fila[4] = rs.getString("ESTADO");
+				String[] fila = new String[6];
+				fila[0] = rs.getString("ID_INCIDENCIA");
+				fila[1] = rs.getString("USR");
+				fila[2] = rs.getString("DESCRIPCION");
+				fila[3] = rs.getString("FECHA");
+				fila[4] = rs.getString("ME_GUSTA");
+				fila[5] = rs.getString("ESTADO");
 				IncidenciasAdmin.add(fila);
 			}
 
@@ -470,7 +474,7 @@ public class Modelo {
 	 */
 	public List<String[]> obtenerMisIncidencias() {
 		List<String[]> MisIncidencias = new ArrayList<>();
-		String sql = "SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE USR = ?";
+		String sql = "SELECT ID_INCIDENCIA,DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE USR = ?";
 
 		try (var stmt = conexion.prepareStatement(sql)) {
 
@@ -478,11 +482,12 @@ public class Modelo {
 			try (var rs = stmt.executeQuery()) {
 
 				while (rs.next()) {
-					String[] fila = new String[4];
-					fila[0] = rs.getString("DESCRIPCION");
-					fila[1] = rs.getString("FECHA");
-					fila[2] = rs.getString("ME_GUSTA");
-					fila[3] = rs.getString("ESTADO");
+					String[] fila = new String[5];
+					fila[0] = rs.getString("ID_INCIDENCIA");
+					fila[1] = rs.getString("DESCRIPCION");
+					fila[2] = rs.getString("FECHA");
+					fila[3] = rs.getString("ME_GUSTA");
+					fila[4] = rs.getString("ESTADO");
 					MisIncidencias.add(fila);
 				}
 			}
@@ -508,7 +513,7 @@ public class Modelo {
 		List<String[]> Notificaciones = new ArrayList<>();
 
 		StringBuilder sql = new StringBuilder(
-				"SELECT DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA FROM "
+				"SELECT ID_INCIDENCIA,DESCRIPCION, FECHA, ME_GUSTA, ESTADO FROM INCIDENCIAS WHERE ID_INCIDENCIA IN (SELECT INCIDENCIAS_ID_INCIDENCIA FROM "
 						+ tabla + " WHERE USUARIO_CORREO = ?)");
 
 		if (!campus.equals("Todos"))
@@ -544,11 +549,12 @@ public class Modelo {
 
 			try (var rs = stmt.executeQuery()) {
 				while (rs.next()) {
-					String[] fila = new String[4];
-					fila[0] = rs.getString("DESCRIPCION");
-					fila[1] = rs.getString("FECHA");
-					fila[2] = rs.getString("ME_GUSTA");
-					fila[3] = rs.getString("ESTADO");
+					String[] fila = new String[5];
+					fila[0] = rs.getString("ID_INCIDENCIA");
+					fila[1] = rs.getString("DESCRIPCION");
+					fila[2] = rs.getString("FECHA");
+					fila[3] = rs.getString("ME_GUSTA");
+					fila[4] = rs.getString("ESTADO");
 					Notificaciones.add(fila);
 				}
 			}
@@ -590,6 +596,122 @@ public class Modelo {
 	 * 
 	 * @return
 	 */
+	public String[] getPreguntasSeguridad(String usr) {
+		String[] preguntas = new String[2];
+		String sql = "SELECT TEXTO_SEGURIDAD FROM PREGUNTAS_SEGURIDAD WHERE ID_PREGUNTA IN (SELECT PREGUNTAS_SEGURIDAD_ID_PREGUNTA FROM RELLENAR WHERE USUARIO_CORREO = ?)";
+
+		try (var stmt = conexion.prepareStatement(sql)) {
+
+			stmt.setString(1, usr);
+			try (var rs = stmt.executeQuery()) {
+				int i = 0;
+				while (rs.next() && i < 2) {
+					preguntas[i++] = rs.getString("TEXTO_SEGURIDAD");
+				}
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return preguntas;
+	}
+
+	public String[] getRespuestas(String usr) {
+		String[] respuestas = new String[2];
+		String sql = "SELECT RESPUESTA FROM RELLENAR WHERE USUARIO_CORREO = ?";
+
+		try (var stmt = conexion.prepareStatement(sql)) {
+
+			stmt.setString(1, usr);
+			try (var rs = stmt.executeQuery()) {
+				int i = 0;
+				while (rs.next() && i < 2) {
+					respuestas[i++] = rs.getString("RESPUESTA");
+				}
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return respuestas;
+	}
+
+	public void setNewPwd(String pwd) {
+		String sql = "UPDATE USERS SET PWD = ? WHERE USR = ?";
+		String pwdHash = hashearPwd(pwd);
+		try (var ps = conexion.prepareStatement(sql)) {
+			ps.setString(1, pwdHash);
+			ps.setString(2, usrActual);
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+
+
+	public String[] obtenerIncidenciaPorID(int id) {
+	    String[] incidencia = null;
+	    String sql = "SELECT id_incidencia,descripcion, estado, campus, edificio,piso,aula,usr  FROM incidencias WHERE id_incidencia = ?";
+
+	    try (var stmt = conexion.prepareStatement(sql)) {
+	        stmt.setInt(1, id); // Inserta el ID en el placeholder "?"
+
+	        try (var rs = stmt.executeQuery()) {
+	            if (rs.next()) {
+	                incidencia = new String[8];
+	                incidencia[0] = rs.getString("descripcion");
+	                incidencia[1] = rs.getString("estado");
+	                incidencia[2] = rs.getString("campus");
+	                incidencia[3] = rs.getString("edificio");
+	                incidencia[4] = rs.getString("piso");
+	                incidencia[5] = rs.getString("aula");
+	                incidencia[6] = rs.getString("id_incidencia");
+	                incidencia[7] = rs.getString("usr");
+	            }
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return incidencia;
+	}
+	
+	public boolean eliminarIncidencia(int idIncidencia) {
+		 String sql = "DELETE FROM incidencias WHERE id_incidencia = ?";
+	        
+	        try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+	            stmt.setInt(1, idIncidencia); // Asigna el ID de la incidencia al placeholder
+
+	            int filasAfectadas = stmt.executeUpdate(); // Ejecuta la consulta DELETE
+
+	            // Si filasAfectadas es 1, significa que se eliminó una fila
+	            return filasAfectadas > 0; // Devuelve true si se eliminó al menos una fila
+	            
+	        } catch (SQLException e) {
+	            System.err.println("Error al eliminar la incidencia con ID: " + idIncidencia);
+	            e.printStackTrace(); // Imprime la traza del error para depuración
+	            return false; // Devuelve false en caso de error
+	        }
+	    }
+	
+	public boolean modificarIncidencia(int idIncidencia, String nuevaDescripcion, String nuevoEstado, String nuevoCampus,String nuevoEdificio, String nuevoPiso, String nuevoAula ) {
+	    String sql = "UPDATE INCIDENCIAS SET DESCRIPCION = ?,  estado = ?,  campus = ?,  edificio = ?,  piso = ?,  aula = ? WHERE ID_INCIDENCIA = ?";
+	    try (var ps = conexion.prepareStatement(sql)) {
+	        ps.setString(1, nuevaDescripcion);
+	        ps.setString(2, nuevoEstado);
+	        ps.setString(3, nuevoCampus);
+	        ps.setString(4, nuevoEdificio);
+	        ps.setString(5, nuevoPiso);
+	        ps.setString(6, nuevoAula);
+	        ps.setInt(7, idIncidencia);
+	        return ps.executeUpdate() > 0;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+	
 	public String[] obtenerCampus() {
 		List<String> listaCampus = new ArrayList<>();
 
@@ -744,7 +866,7 @@ public class Modelo {
 			String fecha, String estado) {
 		List<String[]> resultados = new ArrayList<>();
 
-		StringBuilder sql = new StringBuilder("SELECT descripcion, fecha, me_gusta, estado FROM incidencias WHERE 1=1");
+		StringBuilder sql = new StringBuilder("SELECT id_incidencia, descripcion, fecha, me_gusta, estado FROM incidencias WHERE 1=1");
 
 		List<String> params = new ArrayList<>();
 
@@ -780,7 +902,7 @@ public class Modelo {
 
 			ResultSet rs = stmt.executeQuery();
 			while (rs.next()) {
-				resultados.add(new String[] { rs.getString("descripcion"), rs.getString("fecha"),
+				resultados.add(new String[] {String.valueOf(rs.getInt("id_incidencia")), rs.getString("descripcion"), rs.getString("fecha"),
 						String.valueOf(rs.getInt("me_gusta")), rs.getString("estado") });
 			}
 		} catch (SQLException e) {
@@ -805,7 +927,7 @@ public class Modelo {
 		List<String[]> resultados = new ArrayList<>();
 
 		try {
-			String sql = "SELECT descripcion, fecha, me_gusta, estado FROM incidencias WHERE USR = ?";
+			String sql = "SELECT id_incidencia, descripcion, fecha, me_gusta, estado FROM incidencias WHERE USR = ?";
 
 			if (!campus.equals("Campus"))
 				sql += " AND campus = ?";
@@ -840,7 +962,7 @@ public class Modelo {
 			ResultSet rs = ps.executeQuery();
 
 			while (rs.next()) {
-				resultados.add(new String[] { rs.getString("descripcion"), rs.getString("fecha"),
+				resultados.add(new String[] {String.valueOf(rs.getInt("id_incidencia")),rs.getString("descripcion"), rs.getString("fecha"),
 						rs.getString("me_gusta"), rs.getString("estado") });
 			}
 
@@ -863,7 +985,7 @@ public class Modelo {
 			// Determinar tabla base según comboFavoritos
 			String tablaBase = tabla.equalsIgnoreCase("favoritos") ? "favoritos" : "notificar";
 
-			String sql = "SELECT i.descripcion, i.fecha, i.me_gusta, i.estado " + "FROM " + tablaBase + " n "
+			String sql = "SELECT i.id_incidencia,i.descripcion, i.fecha, i.me_gusta, i.estado " + "FROM " + tablaBase + " n "
 					+ "JOIN incidencias i ON n.incidencias_id_incidencia = i.id_incidencia "
 					+ "WHERE n.usuario_correo = ?";
 
@@ -901,7 +1023,7 @@ public class Modelo {
 			ResultSet rs = ps.executeQuery();
 
 			while (rs.next()) {
-				resultados.add(new String[] { rs.getString("descripcion"), rs.getString("fecha"),
+				resultados.add(new String[] {String.valueOf(rs.getInt("id_incidencia")), rs.getString("descripcion"), rs.getString("fecha"),
 						rs.getString("me_gusta"), rs.getString("estado") });
 			}
 
@@ -959,24 +1081,7 @@ public class Modelo {
 		}
 	}
 
-	public ImageIcon getFotoPerfil(String correo) {
-		String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
-		try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
-			stmt.setString(1, correo);
-			try (ResultSet rs = stmt.executeQuery()) {
-				if (rs.next()) {
-					byte[] bytes = rs.getBytes("imagen_opcio");
-					if (bytes != null) {
-						return new ImageIcon(bytes);
-					}
-				}
-			}
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-		return new ImageIcon(getClass().getResource("/img/CampusUE.jpg"));
-	}
-
+	
 	/**
 	 * Este método sirve para obtener la imagen del usuario, y sino tiene ponerle
 	 * una predeterminada
@@ -993,4 +1098,319 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * Obtiene los datos del perfil del usuario actual: USR, campus y PWD
+	 * (hasheado).
+	 * 
+	 * @return Un array con [USR, CAMPUS, PWD] o null si falla.
+	 */
+	public String[] obtenerDatosPerfil() {
+		String sql = "SELECT USR, CAMPUS FROM USERS WHERE USR = ?";
+		try (var stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, usrActual);
+			try (var rs = stmt.executeQuery()) {
+				if (rs.next()) {
+					String[] datos = new String[2];
+					datos[0] = rs.getString("USR");
+					datos[1] = rs.getString("CAMPUS");
+					if (datos[1] == null)
+						datos[1] = "Escriba aquí su campus.";
+					return datos;
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	/**
+	 * Actualiza los datos del perfil del usuario actual.
+	 * 
+	 * @param nuevoUsr    Nuevo nombre de usuario.
+	 * @param nuevoPwd    Nueva contraseña sin hashear.
+	 * @param nuevoCampus Nuevo campus.
+	 * @return true si la actualización fue exitosa.
+	 */
+	public boolean actualizarDatosPerfil(String nuevoUsr, String nuevoPwd, String nuevoCampus) {
+		String sql = "UPDATE USERS SET USR = ?, PWD = ?, CAMPUS = ? WHERE USR = ?";
+		String pwdHash = hashearPwd(nuevoPwd);
+		if (nuevoCampus.equals("Escriba aquí su campus."))
+			nuevoCampus = null;
+		if (nuevoPwd.equals("Contraseña - Posibilidad de ser editada")) {
+			sql = "UPDATE USERS SET USR = ?, CAMPUS = ? WHERE USR = ?";
+			try (var stmt = conexion.prepareStatement(sql)) {
+				stmt.setString(1, nuevoUsr);
+				stmt.setString(2, nuevoCampus);
+				stmt.setString(3, usrActual);
+
+				int filasActualizadas = stmt.executeUpdate();
+				if (filasActualizadas > 0) {
+					usrActual = nuevoUsr; // actualizamos el campo interno
+					return true;
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return false;
+		} else {
+
+			try (var stmt = conexion.prepareStatement(sql)) {
+				stmt.setString(1, nuevoUsr);
+				stmt.setString(2, pwdHash);
+				stmt.setString(3, nuevoCampus);
+				stmt.setString(4, usrActual);
+
+				int filasActualizadas = stmt.executeUpdate();
+				if (filasActualizadas > 0) {
+					usrActual = nuevoUsr; // actualizamos el campo interno
+					JOptionPane.showMessageDialog(null, "Perfil actualizado correctamente.");
+					return true;
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return false;
+		}
+	}
+
+	public boolean setPreguntaYRespuesta(int idPreguntaAntigua, int idPreguntaNueva, String nuevaRespuesta) {
+		String deleteSql = "DELETE FROM RELLENAR WHERE USUARIO_CORREO = ? AND PREGUNTAS_SEGURIDAD_ID_PREGUNTA = ?";
+		String insertSql = "INSERT INTO RELLENAR (USUARIO_CORREO, PREGUNTAS_SEGURIDAD_ID_PREGUNTA, RESPUESTA) VALUES (?, ?, ?)";
+
+		try (var deleteStmt = conexion.prepareStatement(deleteSql);
+				var insertStmt = conexion.prepareStatement(insertSql)) {
+			// Eliminar la pregunta anterior
+			deleteStmt.setString(1, usrActual);
+			deleteStmt.setInt(2, idPreguntaAntigua);
+			deleteStmt.executeUpdate();
+
+			// Insertar la nueva pregunta y respuesta
+			insertStmt.setString(1, usrActual);
+			insertStmt.setInt(2, idPreguntaNueva);
+			insertStmt.setString(3, nuevaRespuesta);
+			insertStmt.executeUpdate();
+
+			return true;
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public boolean setRespuestas(int pregunta, String respuesta) {
+
+		String sql = "UPDATE RELLENAR SET RESPUESTA = ? WHERE USUARIO_CORREO = ? AND PREGUNTAS_SEGURIDAD_ID_PREGUNTA = ?";
+
+		try (var stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, respuesta);
+			stmt.setString(2, usrActual);
+			stmt.setInt(3, pregunta);
+			stmt.executeUpdate();
+			return true;
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public int getIdPreguntaPorTexto(String texto) {
+		String sql = "SELECT ID_PREGUNTA FROM PREGUNTAS_SEGURIDAD WHERE TEXTO_SEGURIDAD = ?";
+		try (var stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, texto);
+			try (var rs = stmt.executeQuery()) {
+				if (rs.next()) {
+					return rs.getInt("ID_PREGUNTA");
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return -1; // no encontrado
+	}
+
+	public String[] getPreguntasAll() {
+		String[] preguntas = new String[5];
+		String sql = "SELECT texto_seguridad FROM preguntas_seguridad";
+
+		try (var stmt = conexion.prepareStatement(sql)) {
+
+			try (var rs = stmt.executeQuery()) {
+				int i = 0;
+				while (rs.next() && i < 5) {
+					preguntas[i++] = rs.getString("texto_seguridad");
+				}
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return preguntas;
+	}
+
+	public boolean actualizarFotoPerfil(File imagen, String correo) {
+		String sql = "UPDATE USERS SET imagen_opcio = ? WHERE USR = ?";
+		try (FileInputStream fis = new FileInputStream(imagen);
+				PreparedStatement stmt = conexion.prepareStatement(sql)) {
+
+			stmt.setBinaryStream(1, fis, (int) imagen.length());
+			stmt.setString(2, correo);
+			stmt.executeUpdate();
+			return true;
+		} catch (IOException | SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public ImageIcon getFotoPerfil(String correo) {
+		String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+		try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, correo);
+			try (ResultSet rs = stmt.executeQuery()) {
+				if (rs.next()) {
+					byte[] bytes = rs.getBytes("imagen_opcio");
+					if (bytes != null) {
+						return new ImageIcon(bytes);
+					}
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
+	}
+
+	public void cerrarSesion() {
+		this.usrActual = null;
+	}
+
+
+
+
+	   public String getUsuarioDeIncidencia(int idIncidencia) {
+	        String usuarioCreador = null;
+	        // Asegúrate de que 'NOMBRE_USUARIO' es la columna correcta en tu tabla INCIDENCIAS
+	        String sql = "SELECT USR FROM INCIDENCIAS WHERE ID_INCIDENCIA = ?";
+	        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+	            ps.setInt(1, idIncidencia);
+	            try (var rs = ps.executeQuery()) {
+	                if (rs.next()) {
+	                    usuarioCreador = rs.getString("USR");
+	                }
+	            }
+	        } catch (SQLException e) {
+	            e.printStackTrace();
+	            // Considera lanzar una excepción o devolver un mensaje de error más específico
+	        }
+	        return usuarioCreador;
+	    }
+	   
+	   public boolean sumarLikeAIncidencia(int idIncidencia) {
+		    String sql = "UPDATE incidencias SET me_gusta = me_gusta + 1 WHERE id_incidencia = ?";
+
+		    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+		        stmt.setInt(1, idIncidencia);
+		        int filasAfectadas = stmt.executeUpdate();
+		        return filasAfectadas > 0;
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		        return false;
+		    }
+		}
+	   public boolean sumarRankingIncidencia(int idIncidencia) {
+		    String sql = "UPDATE incidencias SET ranking = ranking + 1 WHERE id_incidencia = ?";
+
+		    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+		        stmt.setInt(1, idIncidencia);
+		        int filasAfectadas = stmt.executeUpdate();
+		        return filasAfectadas > 0;
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		        return false;
+		    }
+		}
+	   public boolean marcarFavorito(String usrActual2, int idIncidencia) {
+		    String insertSql = "INSERT INTO favoritos (usuario_correo, incidencias_id_incidencia) VALUES (?, ?)";
+		    String deleteSql = "DELETE FROM favoritos WHERE usuario_correo = ? AND incidencias_id_incidencia = ?";
+
+		    try (PreparedStatement insertStmt = conexion.prepareStatement(insertSql)) {
+		        insertStmt.setString(1, usrActual2);
+		        insertStmt.setInt(2, idIncidencia);
+		        insertStmt.executeUpdate();
+		        JOptionPane.showMessageDialog(null, "¡Se ha añadido a favoritos correctamente!", "Favorito", JOptionPane.INFORMATION_MESSAGE);
+		        return true;
+		    } catch (SQLException e) {
+		        // Código 1062 = entrada duplicada
+		        if (e.getErrorCode() == 1062) {
+		            // Mostrar confirmación al usuario
+		            int respuesta = JOptionPane.showConfirmDialog(
+		                null,
+		                "Esta incidencia ya está en favoritos. ¿Deseas quitarla?",
+		                "Confirmar eliminación",
+		                JOptionPane.YES_NO_OPTION,
+		                JOptionPane.QUESTION_MESSAGE
+		            );
+
+		            if (respuesta == JOptionPane.YES_OPTION) {
+		                try (PreparedStatement deleteStmt = conexion.prepareStatement(deleteSql)) {
+		                    deleteStmt.setString(1, usrActual2);
+		                    deleteStmt.setInt(2, idIncidencia);
+		                    deleteStmt.executeUpdate();
+		                    return true;
+		                } catch (SQLException ex) {
+		                    ex.printStackTrace(); // Error al intentar eliminar
+		                }
+		            }
+		        } else {
+		            e.printStackTrace(); // Otros errores SQL
+		        }
+		        return false;
+		    }
+		}
+
+	   
+	   public boolean notificarIncidencia(String usrActual2, int idIncidencia) {
+		    String insertSql = "INSERT INTO notificar (usuario_correo, incidencias_id_incidencia) VALUES (?, ?)";
+		    String deleteSql = "DELETE FROM notificar WHERE usuario_correo = ? AND incidencias_id_incidencia = ?";
+
+		    try (PreparedStatement insertStmt = conexion.prepareStatement(insertSql)) {
+		        insertStmt.setString(1, usrActual2);
+		        insertStmt.setInt(2, idIncidencia);
+		        insertStmt.executeUpdate();
+
+		        JOptionPane.showMessageDialog(null, "¡Incidencia notificada correctamente!", "Notificado", JOptionPane.INFORMATION_MESSAGE);
+		        return true;
+
+		    } catch (SQLException e) {
+		        if (e.getErrorCode() == 1062) {
+		            int respuesta = JOptionPane.showConfirmDialog(
+		                null,
+		                "Ya notificaste esta incidencia. ¿Deseas quitar la notificación?",
+		                "Confirmar eliminación de notificación",
+		                JOptionPane.YES_NO_OPTION,
+		                JOptionPane.QUESTION_MESSAGE
+		            );
+
+		            if (respuesta == JOptionPane.YES_OPTION) {
+		                try (PreparedStatement deleteStmt = conexion.prepareStatement(deleteSql)) {
+		                    deleteStmt.setString(1, usrActual2);
+		                    deleteStmt.setInt(2, idIncidencia);
+		                    deleteStmt.executeUpdate();
+
+		                    JOptionPane.showMessageDialog(null, "La incidencia se ha eliminado de tu lista de notificaciones correctamente.", "Notificación eliminada", JOptionPane.INFORMATION_MESSAGE);
+		                    return true;
+		                } catch (SQLException ex) {
+		                    ex.printStackTrace();
+		                }
+		            }
+		        } else {
+		            e.printStackTrace();
+		        }
+
+		      
+		        return false;
+		    }
+		}
 }

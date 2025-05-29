@@ -1,4 +1,4 @@
-// @Autor: Oscar Fernandez 
+// @Autor: Oscar Mayoral 
 package vista;
 
 import java.awt.Color;
@@ -16,6 +16,9 @@ import javax.swing.border.EmptyBorder;
 
 import controlador.Controlador;
 import modelo.Modelo;
+import javax.swing.JPasswordField;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 public class _05_NuevaContraseña extends JFrame implements Vista {
 
@@ -26,12 +29,14 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 	private JPanel contentPane;
 	private JButton btnInicio;
 	private JPanel panel;
-	private JTextField txtContraseña;
 	private JLabel lblContraseña;
 	private JLabel lblNuevaContraseña;
-	private JTextField txtRepetirContraseña;
 	private JLabel lblRepetirContraseña;
 	private JLabel lblFoto;
+	private JPasswordField pwd_1;
+	private JPasswordField pwd_2;
+	private JButton btnConfirmar;
+	private JLabel lblErrorMsg;
 
 	public _05_NuevaContraseña() {
 		setTitle("NuevaContraseña");
@@ -65,24 +70,10 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 		contentPane.add(panel);
 		panel.setLayout(null);
 
-		txtContraseña = new JTextField();
-		txtContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		txtContraseña.setText("\r\n");
-		txtContraseña.setBounds(174, 31, 303, 20);
-		panel.add(txtContraseña);
-		txtContraseña.setColumns(10);
-
 		lblContraseña = new JLabel("Contraseña:");
 		lblContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblContraseña.setBounds(35, 31, 120, 20);
 		panel.add(lblContraseña);
-
-		txtRepetirContraseña = new JTextField();
-		txtRepetirContraseña.setText("\r\n");
-		txtRepetirContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		txtRepetirContraseña.setColumns(10);
-		txtRepetirContraseña.setBounds(174, 62, 303, 20);
-		panel.add(txtRepetirContraseña);
 
 		lblRepetirContraseña = new JLabel("Repetir Contraseña:");
 		lblRepetirContraseña.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -119,19 +110,52 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 		btnVer.setBounds(487, 61, 89, 23);
 		panel.add(btnVer);
 
-		JButton btnConfirmar = new JButton("Confirmar");
+		btnConfirmar = new JButton("Confirmar");
+		btnConfirmar.setEnabled(false);
 		btnConfirmar.setBackground(new Color(255, 128, 128));
 		btnConfirmar.setOpaque(true);
 		btnConfirmar.setBorderPainted(false);
 		btnConfirmar.setForeground(new Color(0, 0, 0));
 		btnConfirmar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(5, 6, 12);
+				if(!String.valueOf(pwd_1.getPassword()).equals(String.valueOf(pwd_2.getPassword()))) {
+					lblErrorMsg.setText("Error: Las contraseñas no son iguales.");
+				}else {
+					miControlador.setNewPwd(String.valueOf(pwd_1.getPassword()));
+					miControlador.login(miControlador.getUsrActual(), String.valueOf(pwd_1.getPassword()));
+				}
 			}
 		});
 		btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnConfirmar.setBounds(433, 111, 143, 23);
 		panel.add(btnConfirmar);
+
+		pwd_1 = new JPasswordField();
+		pwd_1.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyReleased(KeyEvent e) {
+				actualizarBtnConfirmar(); 
+			}
+		});
+		pwd_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		pwd_1.setBounds(174, 31, 303, 20);
+		panel.add(pwd_1);
+
+		pwd_2 = new JPasswordField();
+		pwd_2.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyReleased(KeyEvent e) {
+				actualizarBtnConfirmar();
+			}
+		});
+		pwd_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		pwd_2.setBounds(174, 62, 303, 20);
+		panel.add(pwd_2);
+		
+		lblErrorMsg = new JLabel("");
+		lblErrorMsg.setForeground(new Color(255, 0, 0));
+		lblErrorMsg.setBounds(35, 114, 388, 20);
+		panel.add(lblErrorMsg);
 
 		lblFoto = new JLabel("");
 		lblFoto.setIcon(new ImageIcon(_05_NuevaContraseña.class.getResource("/img/CampusUE.jpg")));
@@ -148,4 +172,13 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
+
+	private void actualizarBtnConfirmar() {
+		if (String.valueOf(pwd_1.getPassword()).isEmpty() || String.valueOf(pwd_2.getPassword()).isEmpty()) {
+			btnConfirmar.setEnabled(false);
+		} else {
+			btnConfirmar.setEnabled(true);
+		}
+	}
+
 }

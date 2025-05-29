@@ -11,12 +11,15 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
 
 import controlador.Controlador;
 import modelo.Modelo;
+import javax.swing.JTextField;
+
 
 public class _11_IncidenciaIndividual extends JFrame implements Vista {
 
@@ -35,10 +38,20 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	private JPanel panel_2;
 	private JLabel lblEstado;
 	private JPanel panel;
-	private JTextArea txtrEstoEsUn;
 	private JButton btnMisIncidencias;
 	private JButton btnReportarIncidencia;
 	private JButton btnNotificaciones;
+	private JLabel lblPiso;
+	private JTextField txtCampus;
+	private JTextField txtEdificio;
+	private JTextField txtPiso;
+	private JTextField txtAula;
+	
+	 private int idIncidenciaActual;
+	 private JLabel lblIDincidencia;
+	 private JComboBox comboEstado;
+	 private JButton btnEliminar;
+	 private JButton btnModificar;
 
 	public _11_IncidenciaIndividual() {
 		setTitle("IncidenciaIndividual");
@@ -66,28 +79,57 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		panel.setBounds(100, 45, 600, 453);
 		contentPane.add(panel);
 		panel.setLayout(null);
+		
+				txtDescripcion = new JTextArea();
+				txtDescripcion.setBackground(new Color(255, 255, 255));
+				
+						txtDescripcion.setBounds(0, 315, 600, 138);
+						panel.add(txtDescripcion);
 
 		panel_1 = new JPanel();
 		panel_1.setBounds(0, 0, 459, 30);
 		panel.add(panel_1);
+		panel_1.setLayout(null);
 
 		lblCampus = new JLabel("Campus");
+		lblCampus.setBounds(36, 5, 55, 14);
 		panel_1.add(lblCampus);
 
 		lblEdificio = new JLabel("Edificio");
+		lblEdificio.setBounds(138, 5, 44, 14);
 		panel_1.add(lblEdificio);
 
-		JLabel lblPiso = new JLabel("Piso");
+		lblPiso = new JLabel("Piso");
+		lblPiso.setBounds(229, 5, 34, 14);
 		panel_1.add(lblPiso);
 
 		lblAula = new JLabel("Aula");
+		lblAula.setBounds(327, 5, 37, 14);
 		panel_1.add(lblAula);
-
-		txtDescripcion = new JTextArea();
-		txtDescripcion.setBackground(new Color(255, 255, 255));
-		txtDescripcion.setText("Muchisimo texto porque esto es una muy grande descripcion y ya");
-		txtDescripcion.setBounds(0, 315, 600, 57);
-		panel.add(txtDescripcion);
+		
+		txtCampus = new JTextField();
+		txtCampus.setBounds(84, 2, 44, 20);
+		panel_1.add(txtCampus);
+		txtCampus.setColumns(10);
+		
+		txtEdificio = new JTextField();
+		txtEdificio.setBounds(181, 2, 38, 20);
+		panel_1.add(txtEdificio);
+		txtEdificio.setColumns(10);
+		
+		txtPiso = new JTextField();
+		txtPiso.setBounds(259, 2, 44, 20);
+		panel_1.add(txtPiso);
+		txtPiso.setColumns(10);
+		
+		txtAula = new JTextField();
+		txtAula.setBounds(357, 2, 38, 20);
+		panel_1.add(txtAula);
+		txtAula.setColumns(10);
+		
+		lblIDincidencia = new JLabel("");
+		lblIDincidencia.setBounds(405, 5, 46, 14);
+		panel_1.add(lblIDincidencia);
 
 		lblIMG = new JLabel("");
 		lblIMG.setIcon(new ImageIcon(_11_IncidenciaIndividual.class.getResource("/img/rotura de ninio.png")));
@@ -101,20 +143,56 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		lblEstado = new JLabel("Estado");
 		panel_2.add(lblEstado);
 
-		txtrEstoEsUn = new JTextArea();
-		txtrEstoEsUn.setText(
-				"Esto es un justificacion escrita por un administrad. si eres administrador\r\n puedes cambiarladirectamente haciendo dobleclick en la justificacion");
-		txtrEstoEsUn.setBounds(0, 372, 600, 81);
-		panel.add(txtrEstoEsUn);
+		comboEstado = new JComboBox<>();
+        DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
+        model.addElement("Tipos de estado"); // Este será el placeholder inicial y no seleccionable
+        model.addElement("Abierta");
+        model.addElement("Cerrada");
+        model.addElement("Finalizada");
+        comboEstado.setModel(model);
+        comboEstado.setBounds(100, 509, 142, 22);
+        contentPane.add(comboEstado);
+        
+        comboEstado.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+            	 String selectedState = (String) comboEstado.getSelectedItem();
+            	 lblEstado.setText(selectedState);
+                // Comprueba si la opción seleccionada es la primera ("Tipos de estado")
+                if (comboEstado.getSelectedIndex() == 0) {
+                    // Si es la primera opción, muestra un mensaje (opcional)
+                    JOptionPane.showMessageDialog(_11_IncidenciaIndividual.this, "Por favor, selecciona un estado válido.", "Selección Inválida", JOptionPane.WARNING_MESSAGE);
+                    // Y vuelve a seleccionar la opción que estaba antes o no hagas nada
+                    // (Aquí no hacemos nada para que la selección se quede en "Tipos de estado"
+                    // hasta que el usuario elija algo diferente, pero la validación se hace al enviar)
+                }
+            }
+        });
 
-		JComboBox comboBox = new JComboBox();
-		comboBox.setModel(new DefaultComboBoxModel(new String[] { "Tipos de estado" }));
-		comboBox.setBounds(100, 509, 142, 22);
-		contentPane.add(comboBox);
+		btnModificar = new JButton("Confirmar cambios");
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				 String[] datosParaEnviar = obtenerDatosParaModificarIncidencia();
 
-		JButton btnNewButton = new JButton("Confirmar cambios");
-		btnNewButton.setBounds(558, 509, 142, 23);
-		contentPane.add(btnNewButton);
+	                if (datosParaEnviar != null) { // Asegurarse de que se obtuvieron datos válidos
+	                    //  Llamar al método del controlador para procesar la modificación
+	                    miControlador.procesarModificacionIncidencia(datosParaEnviar);
+
+	                    // El controlador ya se encarga de mostrar los JOptionPane de éxito/error
+	                    // y de actualizar las tablas si es necesario.
+	                    // Si quieres hacer algo específico en la vista después (ej. cerrar la ventana),
+	                    // puedes hacerlo aquí.
+	                } else {
+	                    // El método obtenerDatosParaModificarIncidencia ya imprime un error si idIncidenciaActual es 0
+	                    // Podrías añadir un JOptionPane aquí si quieres que el usuario vea un mensaje visual.
+	                    JOptionPane.showMessageDialog(_11_IncidenciaIndividual.this, "No se pudo obtener el ID de la incidencia para modificar.", "Error de Datos", JOptionPane.WARNING_MESSAGE);
+	                }
+	            }
+	        });
+			
+		
+		btnModificar.setBounds(509, 509, 142, 23);
+		contentPane.add(btnModificar);
 
 		btnMisIncidencias = new JButton("Mis Incidencias");
 		btnMisIncidencias.addActionListener(new ActionListener() {
@@ -155,8 +233,113 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		});
 		btnImagen.setBounds(705, 11, 69, 23);
 		contentPane.add(btnImagen);
-	}
+		
+		btnEliminar = new JButton("Eliminar");
+		btnEliminar.addActionListener(new ActionListener() {
+			
+			public void actionPerformed(ActionEvent e) {
+				int confirmacion = JOptionPane.showConfirmDialog(
+						_11_IncidenciaIndividual.this, // Componente padre para el diálogo (null para centrarlo)
+	                    "¿Está seguro de que desea eliminar la incidencia con ID: " + idIncidenciaActual + "?",
+	                    "Confirmar Eliminación",
+	                    JOptionPane.YES_NO_OPTION,
+	                    JOptionPane.WARNING_MESSAGE // Ícono de advertencia
+	                );
 
+	                // Si el usuario confirma (hace clic en "Sí")
+	                if (confirmacion == JOptionPane.YES_OPTION) {
+	                    // 2. Llamar al método del controlador para eliminar la incidencia
+	                    // Es el controlador quien tiene la lógica para comunicarse con el Modelo.
+	                    miControlador.eliminarIncidenciaPorUsuario(idIncidenciaActual);
+	                   
+	                   
+
+	                    // 3. Después de solicitar la eliminación, cerrar esta ventana de detalle
+	                    // Esto asume que la eliminación fue exitosa (el controlador se encargará de esto)
+	                     // Cierra esta ventana (_11_IncidenciaIndividual)
+	                }
+	            }
+	        });
+		
+		btnEliminar.setBounds(340, 509, 89, 22);
+		contentPane.add(btnEliminar);
+	}
+	public void mostrarDatosIncidencia(String[] datos) {
+		System.out.println("Mostrando incidencia...");
+		System.out.println("Descripción: " + txtDescripcion.getText());
+		txtDescripcion.setText(datos[0]); // Descripción
+		lblEstado.setText(datos[1]); // Estado
+		txtCampus.setText(datos[2]); // Campus
+		txtEdificio.setText(datos[3]); // Edificio
+		txtPiso.setText(datos[4]);
+		txtAula.setText(datos[5]);// Aula
+		lblIDincidencia.setText(datos[6]);
+		 idIncidenciaActual = Integer.parseInt(datos[6]);	
+		 
+		
+	}
+	
+	public String[] obtenerDatosParaModificarIncidencia() {
+	    // Es crucial tener el ID de la incidencia que estamos modificando.
+	    // Si no tenemos un ID válido, no podemos modificar.
+	    if (idIncidenciaActual == 0) { // O cualquier otro valor que indique que no hay una incidencia cargada
+	        System.err.println("Error: No hay una incidencia cargada para modificar (idIncidenciaActual es 0 o inválido).");
+	        return null; // O lanza una excepción, dependiendo de tu manejo de errores
+	    }
+
+	    String[] datosModificados = new String[7]; // Asumiendo 7 campos para modificar (ID, Descripción, Estado, Campus, Edificio, Piso, Aula)
+
+	    // Recopila los datos de los componentes de la UI
+	    datosModificados[0] = txtDescripcion.getText();  // Nueva Descripción
+	    datosModificados[1] = lblEstado.getText();       // Nuevo Estado (si es modificable por el usuario, si no, se omitiría o se manejaría diferente)
+	    datosModificados[2] = txtCampus.getText();       // Nuevo Campus
+	    datosModificados[3] = txtEdificio.getText();     // Nuevo Edificio
+	    datosModificados[4] = txtPiso.getText();         // Nuevo Piso
+	    datosModificados[5] = txtAula.getText();         // Nueva Aula
+	    datosModificados[6] = String.valueOf(idIncidenciaActual); // El ID de la incidencia que se está modificando
+
+	    return datosModificados;
+	}
+	
+	 public void mostrarDatosIncidencia(String[] datos, String usuarioCreadorIncidencia, String rolUsuarioActual, String nombreUsuarioActual) {
+	        System.out.println("Mostrando incidencia...");
+	        System.out.println(miModelo.getRol());
+	        txtDescripcion.setText(datos[0]);
+	        String estadoActual = datos[1];
+	        lblEstado.setText(estadoActual);
+
+	        
+	        // Only add "Tipos de estado" if the current state is not one of the predefined ones
+	        // or if you always want it as the first option.
+	    
+	        
+	
+
+	        txtCampus.setText(datos[2]);
+	        txtEdificio.setText(datos[3]);
+	        txtPiso.setText(datos[4]);
+	        txtAula.setText(datos[5]);
+	        lblIDincidencia.setText(datos[6]);
+	        idIncidenciaActual = Integer.parseInt(datos[6]);
+
+	        boolean esAdmin = "A".equalsIgnoreCase(rolUsuarioActual);
+	        boolean esCreador = usuarioCreadorIncidencia.equals(nombreUsuarioActual);
+
+	        boolean puedeModificarEliminar = esAdmin || esCreador;
+	        boolean modificarEstado = esAdmin;
+
+	        btnModificar.setEnabled(puedeModificarEliminar);
+	        btnEliminar.setEnabled(puedeModificarEliminar);
+	        comboEstado.setEnabled(modificarEstado);
+	        txtDescripcion.setEditable(puedeModificarEliminar);
+	        txtCampus.setEditable(puedeModificarEliminar);
+	        txtEdificio.setEditable(puedeModificarEliminar);
+	        txtPiso.setEditable(puedeModificarEliminar);
+	        txtAula.setEditable(puedeModificarEliminar);
+	        lblIDincidencia.setEnabled(false);
+	        lblEstado.setEnabled(false);
+	    }
+	
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;

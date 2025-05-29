@@ -19,6 +19,8 @@ import javax.swing.table.DefaultTableModel;
 
 import controlador.Controlador;
 import modelo.Modelo;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class _07_MisIncidencias extends JFrame implements Vista {
 
@@ -120,8 +122,36 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 		contentPane.add(scrollPane);
 
 		DefaultTableModel modeloTabla = new DefaultTableModel(
-				new String[] { "Descripcion", "Fecha", "Likes", "Estado" }, 0);
-		tableIncidencias = new JTable(modeloTabla);
+			    new String[] { "ID", "Descripcion", "Fecha", "Likes", "Estado" }, 0
+				) {
+				    @Override
+				    public boolean isCellEditable(int row, int column) {
+				        return false; // Hace que ninguna celda sea editable
+				    }
+				};
+
+				tableIncidencias = new JTable(modeloTabla);
+
+				// Oculta la columna ID (columna 0)
+				tableIncidencias.getColumnModel().getColumn(0).setMinWidth(0);
+				tableIncidencias.getColumnModel().getColumn(0).setMaxWidth(0);
+				tableIncidencias.getColumnModel().getColumn(0).setWidth(0);
+
+				// Agrega listener para doble clic
+				tableIncidencias.addMouseListener(new MouseAdapter() {
+				    @Override
+				    public void mouseClicked(MouseEvent e) {
+				        if (e.getClickCount() == 2) { // Solo responde a doble clic
+				            JTable target = (JTable) e.getSource();
+				            int selectedRow = target.getSelectedRow();
+				            if (selectedRow >= 0) {
+				                int id = Integer.parseInt(target.getValueAt(selectedRow, 0).toString());
+				                miControlador.seleccionarIncidencia(id);
+				                miControlador.cambiarVentana(7, 11, -1);
+				            }
+				        }
+				    }
+				});
 		scrollPane.setViewportView(tableIncidencias);
 
 		comboCampus = new JComboBox();

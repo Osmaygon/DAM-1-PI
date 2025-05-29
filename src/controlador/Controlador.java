@@ -2,17 +2,23 @@
 package controlador;
 
 import java.io.File;
+import java.util.List;
 
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 import modelo.Modelo;
 import vista.Vista;
+import vista._00_Ayuda;
+import vista._02_Registro;
 import vista._03_InicioSesion;
 import vista._06_PPSesionUsuario;
 import vista._07_MisIncidencias;
 import vista._08_CrearIncidencia;
 import vista._09_Notificaciones;
+import vista._10_PerfilUsuario;
+import vista._11_IncidenciaIndividual;
 import vista._12_PPSesionAdmin;
 import vista._14_PanelModificacion;
 
@@ -69,18 +75,25 @@ public class Controlador {
 	 * @param pwd
 	 */
 	public void login(String usr, String pwd) {
+		String rol = miModelo.comprobarLogin(usr, pwd);
+		miVista.actualizar(rol);
+		if (!rol.isEmpty()) {
+			actualizarTablas();
+			cargarPerfil(); // Cambiar
+		}
+
+	}
+
+	public void actualizarTablas() {
+		((_06_PPSesionUsuario) misVistas[6]).mostrarUsuario();
 		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
-		((_07_MisIncidencias) misVistas[7]).setUsrActual(usr);
+		((_07_MisIncidencias) misVistas[7]).setUsrActual(getUsrActual());
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
-		((_09_Notificaciones) misVistas[9]).setUsrActual(usr);
+		((_09_Notificaciones) misVistas[9]).setUsrActual(getUsrActual());
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
-		String rol = miModelo.comprobarLogin(usr, pwd);
-		if (rol != null && !rol.isEmpty()) {
-			miVista.actualizar(rol);
-		}
-
+		((_00_Ayuda) misVistas[0]).cargarAyuda();
 	}
 
 	/**
@@ -104,39 +117,44 @@ public class Controlador {
 	public String[] obtenerCampus() {
 		return miModelo.obtenerCampus();
 	}
-	
+
 	public String[] obtenerEdificio() {
 		return miModelo.obtenerEdificio();
 	}
-	
+
 	public String[] obtenerPiso() {
 		return miModelo.obtenerPiso();
 	}
-	
+
 	public String[] obtenerAula() {
 		return miModelo.obtenerAula();
 	}
-	
+
 	public String[] obtenerFecha() {
 		return miModelo.obtenerFecha();
 	}
-	
+
 	public String[] obtenerEstado() {
 		return miModelo.obtenerEstado();
 	}
-	public String[][] obtenerIncidenciasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
-			String estado){
+
+	public String[][] obtenerIncidenciasFiltradas(String campus, String edificio, String piso, String aula,
+			String fecha, String estado) {
 		return miModelo.obtenerIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
 	}
+
 	public String[][] misIncidenciasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
-			String estado){
+			String estado) {
 		return miModelo.misIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
 	}
-	public String[][] incidenciasNotificadasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
-			String estado,String tabla){
+
+	public String[][] incidenciasNotificadasFiltradas(String campus, String edificio, String piso, String aula,
+			String fecha, String estado, String tabla) {
 		return miModelo.incidenciasNotificadasFiltradas(campus, edificio, piso, aula, fecha, estado, tabla);
 	}
-	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion, File imagenFile) {
+
+	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion,
+			File imagenFile) {
 		return miModelo.crearIncidencia(campus, edificio, piso, aula, descripcion, imagenFile);
 	}
 
@@ -146,5 +164,189 @@ public class Controlador {
 		((_07_MisIncidencias) misVistas[7]).setFoto(foto);
 		((_08_CrearIncidencia) misVistas[8]).setFoto(foto);
 		((_09_Notificaciones) misVistas[9]).setFoto(foto);
+	}
+
+	public String[] getPreguntasSeguridad(String usr) {
+		String[] preguntas = new String[2];
+		preguntas = miModelo.getPreguntasSeguridad(usr);
+		return preguntas;
+	}
+
+	public boolean comprobarUsr(String usr) {
+		return miModelo.comprobarUsr(usr);
+	}
+
+	public boolean comprobarRespuestas(String correo, String respuesta1, String respuesta2) {
+		String[] respuestas = new String[2];
+		respuestas = miModelo.getRespuestas(correo);
+		if (respuestas[0].equalsIgnoreCase(respuesta1) && respuestas[1].equalsIgnoreCase(respuesta2)) {
+			miModelo.setUsrActual(correo);
+			return true;
+		}
+		return false;
+	}
+
+	public void setNewPwd(String pwd) {
+		miModelo.setNewPwd(pwd);
+	}
+
+	public String getUsrActual() {
+		return miModelo.getUsrActual();
+	}
+
+	public void cargarPerfil() {
+		((_10_PerfilUsuario) misVistas[10]).cargarPregYResp();
+	}
+
+	public String[] getPreguntasAll() {
+		String[] preguntas = new String[5];
+		preguntas = miModelo.getPreguntasAll();
+		return preguntas;
+	}
+
+	public void cargarPreguntas() {
+		((_02_Registro) misVistas[2]).getPreguntas();
+	}
+
+	public int[] getIdPreg() {
+		String[] preguntas = new String[2];
+		int[] idpreg = new int[2];
+		preguntas = getPreguntasSeguridad(getUsrActual());
+
+		idpreg[0] = miModelo.getIdPreguntaPorTexto(preguntas[0]) - 1;
+		idpreg[1] = miModelo.getIdPreguntaPorTexto(preguntas[1]) - 1;
+
+		return idpreg;
+	}
+
+	public void actualizarFotoPerfil(File archivoImagen, String correo) {
+		miModelo.actualizarFotoPerfil(archivoImagen, correo);
+	}
+
+	public ImageIcon getFotoPerfilActual() {
+		return miModelo.getFotoPerfil(miModelo.getUsrActual());
+	}
+
+	public void setRespuesta(int id, String resp) {
+		miModelo.setRespuestas(id, resp);
+	}
+
+	public void setPregyResp(int idPregAnt, int idPregNew, String newResp) {
+		miModelo.setPreguntaYRespuesta(idPregAnt, idPregNew, newResp);
+	}
+
+	public void seleccionarIncidencia(int idIncidencia) {
+		String[] datos = miModelo.obtenerIncidenciaPorID(idIncidencia);
+		// Necesitamos obtener el nombre del usuario que creó esta incidencia
+		String usuarioCreadorIncidencia = miModelo.getUsuarioDeIncidencia(idIncidencia);
+		// Y el rol del usuario actualmente logueado (desde el Modelo)
+		String rolUsuarioActual = miModelo.getRol();
+		// Y el nombre del usuario actualmente logueado (desde el Modelo)
+		String nombreUsuarioActual = miModelo.getUsrActual();
+
+		if (datos != null && usuarioCreadorIncidencia != null && rolUsuarioActual != null
+				&& nombreUsuarioActual != null) {
+			// Pasa todos los datos necesarios a la vista
+			((_11_IncidenciaIndividual) misVistas[11]).mostrarDatosIncidencia(datos, usuarioCreadorIncidencia,
+					rolUsuarioActual, nombreUsuarioActual // Pasar el nombre del usuario logueado también
+			);
+			((_11_IncidenciaIndividual) misVistas[11]).setVisible(true);
+		} else {
+			JOptionPane.showMessageDialog(null, "No se pudieron cargar los detalles de la incidencia.", "Error",
+					JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	public void eliminarIncidenciaPorUsuario(int idIncidenciaAeliminar) {
+		// Podrías añadir una confirmación al usuario antes de eliminar (en la vista)
+		// Ejemplo: int confirmacion = JOptionPane.showConfirmDialog(null, "¿Está seguro
+		// de eliminar esta incidencia?", "Confirmar eliminación",
+		// JOptionPane.YES_NO_OPTION);
+		// if (confirmacion == JOptionPane.YES_OPTION) {
+		String rol = miModelo.getRol();
+		boolean eliminada = miModelo.eliminarIncidencia(idIncidenciaAeliminar);
+
+		if (eliminada) {
+			System.out.println("Incidencia con ID " + idIncidenciaAeliminar + " eliminada exitosamente.");
+
+			if ("A".equals(rol)) {
+				((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
+				cambiarVentana(11, 12, 12);
+			} else {
+				((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
+				cambiarVentana(11, 6, -1);
+			}
+			// Aquí, podrías notificar a la vista para que actualice la tabla
+			// por ejemplo: miVistaPrincipal.actualizarTablaIncidencias();
+			// O mostrar un mensaje de éxito
+		} else {
+			System.out.println("No se pudo eliminar la incidencia con ID " + idIncidenciaAeliminar + ".");
+			// Mostrar un mensaje de error en la UI si el ID no existe o hubo un problema
+		}
+		// }
+	}
+
+	public boolean procesarModificacionIncidencia(String[] datosIncidencia) {
+		// 1. Validar que los datos no son nulos y tienen la longitud esperada (7
+		// elementos)
+		if (datosIncidencia == null || datosIncidencia.length != 7) {
+			System.err.println("Error del controlador: Datos de incidencia incompletos o nulos.");
+			// Podrías mostrar un JOptionPane.showMessageDialog aquí también
+			return false;
+		}
+
+		// 2. Extraer y parsear los datos a los tipos correctos
+		int idIncidencia;
+		String nuevaDescripcion = datosIncidencia[0];
+		String nuevoEstado = datosIncidencia[1];
+		String nuevoCampus = datosIncidencia[2];
+		String nuevoEdificio = datosIncidencia[3];
+		String nuevoPiso = datosIncidencia[4];
+		String nuevoAula = datosIncidencia[5];
+
+		try {
+			idIncidencia = Integer.parseInt(datosIncidencia[6]); // El ID es el último elemento
+		} catch (NumberFormatException e) {
+			System.err.println("Error del controlador: El ID de la incidencia no es un número válido.");
+			JOptionPane.showMessageDialog(null, "Error: El ID de la incidencia no es un número válido.",
+					"Error de Datos", JOptionPane.ERROR_MESSAGE);
+			e.printStackTrace();
+			return false;
+		}
+
+		// 3. (Opcional) Realizar validaciones de negocio adicionales aquí
+		// Por ejemplo, que la descripción o el estado no estén vacíos.
+		if (nuevaDescripcion.trim().isEmpty()) {
+			System.err.println("La descripción de la incidencia no puede estar vacía.");
+			JOptionPane.showMessageDialog(null, "La descripción de la incidencia no puede estar vacía.", "Validación",
+					JOptionPane.WARNING_MESSAGE);
+			return false;
+		}
+		// Si lblEstado puede ser modificado y tienes valores específicos, valida aquí
+		// if (!nuevoEstado.equals("Abierta") && !nuevoEstado.equals("Cerrada")) { ... }
+
+		// 4. Llamar al método del modelo para realizar la actualización en la base de
+		// datos
+		boolean modificacionExitosa = miModelo.modificarIncidencia(idIncidencia, nuevaDescripcion, nuevoEstado,
+				nuevoCampus, nuevoEdificio, nuevoPiso, nuevoAula);
+
+		// 5. Manejar el resultado de la operación del modelo
+		if (modificacionExitosa) {
+			System.out.println("Controlador: Incidencia " + idIncidencia + " modificada correctamente.");
+			// Opcional: Mostrar mensaje de éxito en un JOptionPane
+			JOptionPane.showMessageDialog(null, "Incidencia modificada con éxito.", "Modificación Exitosa",
+					JOptionPane.INFORMATION_MESSAGE);
+			// También podrías querer actualizar las tablas en otras vistas después de la
+			// modificación
+			actualizarTablas(); // Si esta función refresca las tablas pertinentes
+		} else {
+			System.err
+					.println("Controlador: Fallo al modificar la incidencia " + idIncidencia + " en la base de datos.");
+			// Opcional: Mostrar mensaje de error
+			JOptionPane.showMessageDialog(null, "Error al modificar la incidencia. Inténtelo de nuevo.",
+					"Error de Modificación", JOptionPane.ERROR_MESSAGE);
+		}
+
+		return modificacionExitosa;
 	}
 }

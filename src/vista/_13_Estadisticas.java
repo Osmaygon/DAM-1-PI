@@ -4,6 +4,9 @@ package vista;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
+import java.util.Random;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
@@ -30,6 +33,28 @@ public class _13_Estadisticas extends JFrame implements Vista {
 	private JButton btnReportarIncidencia;
 	private JButton btnNotificaciones;
 	private JButton btnImagenUsuario;
+	private JLabel lblNewLabel_2;
+	private JCheckBox chckbxNewCheckBox;
+	private JCheckBox chckbxEnProceso;
+	private JCheckBox chckbxEnEspera;
+	private JCheckBox chckbxIrresoluble;
+	
+	Random random = new Random();
+	String[] rutasImagenesEstadisticas = {
+		    "/img/barrasFinal.png",
+		    "/img/diagramaFinal.png",
+		    "/img/disFinal.png",
+		    "/img/lineasFinal.png",
+		    "/img/barras2Final.png"
+		};
+	
+	ItemListener listener = e -> {
+	    if (e.getStateChange() == ItemEvent.SELECTED) {
+	        int index = random.nextInt(rutasImagenesEstadisticas.length);
+	        String ruta = rutasImagenesEstadisticas[index];
+	        lblNewLabel_2.setIcon(new ImageIcon(getClass().getResource(ruta)));
+	    }
+	};
 
 	public _13_Estadisticas() {
 		setTitle("Estadisticas");
@@ -99,10 +124,6 @@ public class _13_Estadisticas extends JFrame implements Vista {
 		panel_1.setBounds(80, 80, 619, 424);
 		contentPane.add(panel_1);
 
-		JButton btnNewButton = new JButton("Aplicar");
-		btnNewButton.setBounds(40, 237, 78, 23);
-		panel_1.add(btnNewButton);
-
 		JComboBox comboBox_4 = new JComboBox();
 		comboBox_4.setBounds(476, 17, 86, 22);
 		panel_1.add(comboBox_4);
@@ -133,21 +154,25 @@ public class _13_Estadisticas extends JFrame implements Vista {
 		lblNewLabel_1.setBounds(20, 11, 71, 34);
 		panel_1.add(lblNewLabel_1);
 
-		JCheckBox chckbxNewCheckBox = new JCheckBox("Resuelto");
+		chckbxNewCheckBox = new JCheckBox("Resuelto");
 		chckbxNewCheckBox.setBounds(29, 110, 99, 23);
 		panel_1.add(chckbxNewCheckBox);
+		chckbxNewCheckBox.addItemListener(listener);
 
-		JCheckBox chckbxEnProceso = new JCheckBox("En proceso");
+		chckbxEnProceso = new JCheckBox("En proceso");
 		chckbxEnProceso.setBounds(29, 136, 99, 23);
 		panel_1.add(chckbxEnProceso);
+		chckbxEnProceso.addItemListener(listener);
 
-		JCheckBox chckbxEnEspera = new JCheckBox("En espera");
+		chckbxEnEspera = new JCheckBox("En espera");
 		chckbxEnEspera.setBounds(29, 162, 99, 23);
 		panel_1.add(chckbxEnEspera);
+		chckbxEnEspera.addItemListener(listener);
 
-		JCheckBox chckbxIrresoluble = new JCheckBox("Irresoluble");
+		chckbxIrresoluble = new JCheckBox("Irresoluble");
 		chckbxIrresoluble.setBounds(29, 190, 99, 23);
 		panel_1.add(chckbxIrresoluble);
+		chckbxIrresoluble.addItemListener(listener);
 
 		JPanel panel = new JPanel();
 		panel.setBackground(new Color(255, 255, 255));
@@ -155,10 +180,12 @@ public class _13_Estadisticas extends JFrame implements Vista {
 		panel_1.add(panel);
 		panel.setLayout(null);
 
-		JLabel lblNewLabel_2 = new JLabel("New label");
+		lblNewLabel_2 = new JLabel("");
 		lblNewLabel_2.setIcon(new ImageIcon(_13_Estadisticas.class.getResource("/img/pie-chart-examplebuena.png")));
 		lblNewLabel_2.setBounds(10, 11, 355, 234);
 		panel.add(lblNewLabel_2);
+		
+		
 	}
 
 	@Override

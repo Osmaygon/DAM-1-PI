@@ -219,6 +219,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 			// cambie de color o si hace click que le dirija a otra ventana
 			@Override
 			public void mouseClicked(MouseEvent e) {
+				miControlador.cargarPreguntas();
 				miControlador.cambiarVentana(3, 2, -1);
 			}
 
@@ -256,6 +257,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		panel.add(pwdLogin);
 
 		lblRespuesta = new JLabel("");
+		lblRespuesta.setForeground(new Color(255, 0, 0));
 		lblRespuesta.setBounds(133, 194, 233, 30);
 		panel.add(lblRespuesta);
 
@@ -324,6 +326,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	public void actualizar(String ROL) {
 
 		if (!ROL.isEmpty()) {
+			lblRespuesta.setText("");
 			intentosFallidos = 0;
 			miControlador.cambiarVentana(3, 6, 12);
 		} else {
@@ -340,6 +343,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
+
 	}
 
 	@Override

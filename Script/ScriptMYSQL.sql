@@ -65,7 +65,7 @@ CREATE TABLE favoritos (
   incidencias_id_incidencia INT NOT NULL,
   usuario_correo VARCHAR(200) NOT NULL,
   PRIMARY KEY (incidencias_id_incidencia, usuario_correo),
-  FOREIGN KEY (incidencias_id_incidencia) REFERENCES incidencias (id_incidencia),
+  FOREIGN KEY (incidencias_id_incidencia) REFERENCES incidencias (id_incidencia) ON DELETE CASCADE,
   FOREIGN KEY (usuario_correo) REFERENCES USERS (USR) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
@@ -74,7 +74,7 @@ CREATE TABLE notificar (
   incidencias_id_incidencia INT NOT NULL,
   usuario_correo VARCHAR(200) NOT NULL,
   PRIMARY KEY (incidencias_id_incidencia, usuario_correo),
-  FOREIGN KEY (incidencias_id_incidencia) REFERENCES incidencias (id_incidencia),
+  FOREIGN KEY (incidencias_id_incidencia) REFERENCES incidencias (id_incidencia) ON DELETE CASCADE,
   FOREIGN KEY (usuario_correo) REFERENCES USERS (USR) ON UPDATE CASCADE ON DELETE CASCADE
 );
 

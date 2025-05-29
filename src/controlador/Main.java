@@ -25,8 +25,8 @@ public class Main {
 	public static void main(String[] args) {
 
 		Modelo miModelo = new Modelo();
-		Vista[] misVistas = new Vista[16];
 		Controlador miControlador = new Controlador();
+		Vista[] misVistas = new Vista[16];
 
 		misVistas[0] = new _00_Ayuda();
 		misVistas[1] = new _01_PPSinSesion();
@@ -58,7 +58,9 @@ public class Main {
 //		((_01_PPSinSesion) misVistas[1]).setVisible(true);
 //		((_07_MisIncidencias) misVistas[7]).setVisible(true);
 		((_03_InicioSesion) misVistas[3]).setVisible(true);
+//		((_06_PPSesionUsuario) misVistas[6]).setVisible(true);
 //		((_12_PPSesionAdmin) misVistas[12]).setVisible(true);
+//		((_06_PPSesionUsuario) misVistas[6]).setVisible(true);
 //		((_00_Ayuda) misVistas[00]).setVisible(true);
 	}
 }
