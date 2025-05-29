@@ -196,6 +196,7 @@ public class Controlador {
 
 	public void cargarPerfil() {
 		((_10_PerfilUsuario) misVistas[10]).cargarPregYResp();
+		((_10_PerfilUsuario) misVistas[10]).cargarDatosUsuario();
 	}
 
 	public String[] getPreguntasAll() {
