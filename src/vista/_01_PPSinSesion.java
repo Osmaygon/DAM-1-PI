@@ -195,6 +195,8 @@ public class _01_PPSinSesion extends JFrame implements Vista {
 		});
 		btnEstado.setBounds(684, 237, 85, 21);
 		contentPane.add(btnEstado);
+		
+		
 	}
 
 	// Método que carga las incidencias desde la base de datos
