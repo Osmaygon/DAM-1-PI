@@ -129,7 +129,8 @@ INSERT INTO incidencias (id_incidencia, nombre, estado, edificio, foto, piso, de
 (14, 'incidencia14', 'Cerrada', 'Edificio D', NULL, '4', 'Problemas con proyector', '303', 'Solucionado', '2025-02-27', 'Campus Oeste', 4, 'user4@email.com', 'user4@email.com', 6),
 (15, 'incidencia15', 'En proceso', 'Edificio E', NULL, '5', 'Falta de ventilación', '304', 'En evaluación técnica', '2025-02-26', 'Campus Central', 6, 'user5@email.com', 'user5@email.com', 10),
 (16, 'incidencia5', 'Cerrada', 'Edificio E', NULL, '5', 'Daño estructural', '505', 'Reparado', '2025-03-07', 'Campus Central', 1, 'gabi', 'gabi', 7),
-(17, 'incidencia5', 'Cerrada', 'Edificio E', NULL, '5', 'Daño estructural', '505', 'Reparado', '2025-03-07', 'Campus Central', 1, 'gabi', 'gabi', 7);
+(17, 'incidencia5', 'Cerrada', 'Edificio E', NULL, '5', 'Daño estructural', '505', 'Reparado', '2025-03-07', 'Campus Central', 1, 'gabi', 'gabi', 7),
+(18, 'incidencia6', 'Abierta', 'Edificio B', NULL, '3', 'Daño estructural', '505', 'Reparado', '2025-05-28', 'Campus Norte', 1, 'gabi', 'gabi', 7);
 
 -- Insertar datos en la tabla favoritos
 INSERT INTO favoritos (incidencias_id_incidencia, usuario_correo) VALUES

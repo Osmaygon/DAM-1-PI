@@ -15,6 +15,7 @@ import vista._02_Registro;
 import vista._03_InicioSesion;
 import vista._06_PPSesionUsuario;
 import vista._07_MisIncidencias;
+import vista._08_CrearIncidencia;
 import vista._09_Notificaciones;
 import vista._10_PerfilUsuario;
 import vista._11_IncidenciaIndividual;
@@ -86,7 +87,9 @@ public class Controlador {
 	public void actualizarTablas() {
 		((_06_PPSesionUsuario) misVistas[6]).mostrarUsuario();
 		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
+		((_07_MisIncidencias) misVistas[7]).setUsrActual(getUsrActual());
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
+		((_09_Notificaciones) misVistas[9]).setUsrActual(getUsrActual());
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
@@ -105,8 +108,62 @@ public class Controlador {
 	public void aplicarFiltroNotificaciones(String opcionCombo) {
 
 		String tipoTabla = opcionCombo.equals("Favoritos") ? "FAVORITOS" : "NOTIFICAR";
-		List<String[]> resultados = miModelo.obtenerIncidenciasNotificaciones(tipoTabla);
-		((_09_Notificaciones) misVistas[9]).actualizarIncidenciasNotificar(resultados);
+		// List<String[]> resultados =
+		// miModelo.obtenerIncidenciasNotificaciones(tipoTabla);
+		// ((_09_Notificaciones)
+		// misVistas[9]).actualizarIncidenciasNotificar(resultados);
+	}
+
+	public String[] obtenerCampus() {
+		return miModelo.obtenerCampus();
+	}
+
+	public String[] obtenerEdificio() {
+		return miModelo.obtenerEdificio();
+	}
+
+	public String[] obtenerPiso() {
+		return miModelo.obtenerPiso();
+	}
+
+	public String[] obtenerAula() {
+		return miModelo.obtenerAula();
+	}
+
+	public String[] obtenerFecha() {
+		return miModelo.obtenerFecha();
+	}
+
+	public String[] obtenerEstado() {
+		return miModelo.obtenerEstado();
+	}
+
+	public String[][] obtenerIncidenciasFiltradas(String campus, String edificio, String piso, String aula,
+			String fecha, String estado) {
+		return miModelo.obtenerIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
+	}
+
+	public String[][] misIncidenciasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
+			String estado) {
+		return miModelo.misIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
+	}
+
+	public String[][] incidenciasNotificadasFiltradas(String campus, String edificio, String piso, String aula,
+			String fecha, String estado, String tabla) {
+		return miModelo.incidenciasNotificadasFiltradas(campus, edificio, piso, aula, fecha, estado, tabla);
+	}
+
+	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion,
+			File imagenFile) {
+		return miModelo.crearIncidencia(campus, edificio, piso, aula, descripcion, imagenFile);
+	}
+
+	public void getFotoPerfil2() {
+		ImageIcon foto = miModelo.imagenPerfil();
+		((_06_PPSesionUsuario) misVistas[6]).setFoto(foto);
+		((_07_MisIncidencias) misVistas[7]).setFoto(foto);
+		((_08_CrearIncidencia) misVistas[8]).setFoto(foto);
+		((_09_Notificaciones) misVistas[9]).setFoto(foto);
 	}
 
 	public String[] getPreguntasSeguridad(String usr) {
