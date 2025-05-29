@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import vista.Vista;
@@ -947,7 +948,23 @@ public class Modelo {
 	    }
 	}
 
-	
+	public ImageIcon getFotoPerfil(String correo) {
+	    String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+	    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+	        stmt.setString(1, correo);
+	        try (ResultSet rs = stmt.executeQuery()) {
+	            if (rs.next()) {
+	                byte[] bytes = rs.getBytes("imagen_opcio");
+	                if (bytes != null) {
+	                    return new ImageIcon(bytes);
+	                }
+	            }
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    return new ImageIcon(getClass().getResource("src/img/CampusUE.jpg"));
+	}
 
 
 }

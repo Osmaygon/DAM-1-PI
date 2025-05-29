@@ -92,9 +92,22 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 
 		JButton btnImagen = new JButton("Imagen");
 		btnImagen.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(6, 10, -1);
-			}
+		    public void actionPerformed(ActionEvent e) {
+		        // Cambiar ventana
+		        miControlador.cambiarVentana(6, 10, -1);
+
+		        // Obtener correo del usuario actual
+		        String usr = miModelo.getUsrActual(); // o this.getUsrActual() si está en la misma clase
+
+		        // Obtener la imagen desde la BD
+		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
+
+		        // Cambiar el icono del botón
+		        btnImagen.setIcon(fotoPerfil);
+
+		        // Opcional: quitar el texto si solo quieres mostrar la imagen
+		        btnImagen.setText("");
+		    }
 		});
 		btnImagen.setBounds(707, 4, 69, 60);
 		contentPane.add(btnImagen);
@@ -123,26 +136,27 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboCampus.setBounds(165, 60, 87, 21);
 		contentPane.add(comboCampus);
 		comboCampus.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
-		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
-		        cargarCampus();
-		    }
-		    
-		    private void cargarCampus() {
-			    comboCampus.removeAllItems();
-			    comboCampus.addItem("Campus");
-
-			    String[] campusArray = miControlador.obtenerCampus(); 
-
-			    for (String campus : campusArray) {
-			        comboCampus.addItem(campus);
-			    }
+			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
+				cargarCampus();
 			}
 
-		    public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
+			private void cargarCampus() {
+				comboCampus.removeAllItems();
+				comboCampus.addItem("Campus");
 
-		    public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
+				String[] campusArray = miControlador.obtenerCampus();
+
+				for (String campus : campusArray) {
+					comboCampus.addItem(campus);
+				}
+			}
+
+			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {
+			}
+
+			public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {
+			}
 		});
-
 
 		comboEdificio = new JComboBox();
 		comboEdificio.setModel(new DefaultComboBoxModel(new String[] { "Edificio" }));
@@ -150,24 +164,26 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboEdificio.setBounds(165, 91, 87, 21);
 		contentPane.add(comboEdificio);
 		comboEdificio.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
-		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
-		        cargarEdificio();
-		    }
-
-		    private void cargarEdificio() {
-		    	comboEdificio.removeAllItems();
-			    comboEdificio.addItem("Edificio");
-
-			    String[] edificioArray = miControlador.obtenerEdificio(); 
-
-			    for (String edificio : edificioArray) {
-			        comboEdificio.addItem(edificio);
-			    }
+			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
+				cargarEdificio();
 			}
 
-			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
+			private void cargarEdificio() {
+				comboEdificio.removeAllItems();
+				comboEdificio.addItem("Edificio");
 
-		    public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
+				String[] edificioArray = miControlador.obtenerEdificio();
+
+				for (String edificio : edificioArray) {
+					comboEdificio.addItem(edificio);
+				}
+			}
+
+			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {
+			}
+
+			public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {
+			}
 		});
 
 		comboPiso = new JComboBox();
@@ -176,24 +192,26 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboPiso.setBounds(262, 60, 87, 21);
 		contentPane.add(comboPiso);
 		comboPiso.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
-		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
-		        cargarPiso();
-		    }
-
-		    private void cargarPiso() {
-		    	comboPiso.removeAllItems();
-			    comboPiso.addItem("Piso");
-
-			    String[] PisoArray = miControlador.obtenerPiso(); 
-
-			    for (String Piso : PisoArray) {
-			        comboPiso.addItem(Piso);
-			    }
+			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
+				cargarPiso();
 			}
 
-			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
+			private void cargarPiso() {
+				comboPiso.removeAllItems();
+				comboPiso.addItem("Piso");
 
-		    public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
+				String[] PisoArray = miControlador.obtenerPiso();
+
+				for (String Piso : PisoArray) {
+					comboPiso.addItem(Piso);
+				}
+			}
+
+			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {
+			}
+
+			public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {
+			}
 		});
 
 		comboAula = new JComboBox();
@@ -202,24 +220,26 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboAula.setBounds(262, 91, 87, 21);
 		contentPane.add(comboAula);
 		comboAula.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
-		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
-		        cargarAula();
-		    }
-
-		    private void cargarAula() {
-		    	comboAula.removeAllItems();
-			    comboAula.addItem("Aula");
-
-			    String[] AulaArray = miControlador.obtenerAula(); 
-
-			    for (String Aula : AulaArray) {
-			        comboAula.addItem(Aula);
-			    }
+			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
+				cargarAula();
 			}
 
-			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
+			private void cargarAula() {
+				comboAula.removeAllItems();
+				comboAula.addItem("Aula");
 
-		    public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
+				String[] AulaArray = miControlador.obtenerAula();
+
+				for (String Aula : AulaArray) {
+					comboAula.addItem(Aula);
+				}
+			}
+
+			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {
+			}
+
+			public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {
+			}
 		});
 
 		comboFecha = new JComboBox();
@@ -228,24 +248,26 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboFecha.setBounds(359, 60, 87, 21);
 		contentPane.add(comboFecha);
 		comboFecha.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
-		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
-		        cargarFecha();
-		    }
-
-		    private void cargarFecha() {
-		    	comboFecha.removeAllItems();
-			    comboFecha.addItem("Fecha");
-
-			    String[] FechaArray = miControlador.obtenerFecha(); 
-
-			    for (String Fecha : FechaArray) {
-			        comboFecha.addItem(Fecha);
-			    }
+			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
+				cargarFecha();
 			}
 
-			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
+			private void cargarFecha() {
+				comboFecha.removeAllItems();
+				comboFecha.addItem("Fecha");
 
-		    public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
+				String[] FechaArray = miControlador.obtenerFecha();
+
+				for (String Fecha : FechaArray) {
+					comboFecha.addItem(Fecha);
+				}
+			}
+
+			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {
+			}
+
+			public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {
+			}
 		});
 
 		comboEstado = new JComboBox();
@@ -254,24 +276,26 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		comboEstado.setBounds(359, 91, 87, 21);
 		contentPane.add(comboEstado);
 		comboEstado.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
-		    public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
-		        cargarEstado();
-		    }
-
-		    private void cargarEstado() {
-		    	comboEstado.removeAllItems();
-			    comboEstado.addItem("Estado");
-
-			    String[] EstadoArray = miControlador.obtenerEstado(); 
-
-			    for (String Estado : EstadoArray) {
-			        comboEstado.addItem(Estado);
-			    }
+			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
+				cargarEstado();
 			}
 
-			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {}
+			private void cargarEstado() {
+				comboEstado.removeAllItems();
+				comboEstado.addItem("Estado");
 
-		    public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {}
+				String[] EstadoArray = miControlador.obtenerEstado();
+
+				for (String Estado : EstadoArray) {
+					comboEstado.addItem(Estado);
+				}
+			}
+
+			public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent e) {
+			}
+
+			public void popupMenuCanceled(javax.swing.event.PopupMenuEvent e) {
+			}
 		});
 
 		btnAplicar = new JButton("Aplicar");
@@ -286,7 +310,8 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				String fecha = comboFecha.getSelectedItem().toString();
 				String estado = comboEstado.getSelectedItem().toString();
 
-				String[][] incidencias = miControlador.obtenerIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
+				String[][] incidencias = miControlador.obtenerIncidenciasFiltradas(campus, edificio, piso, aula, fecha,
+						estado);
 
 				DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
 				modelo.setRowCount(0); // Limpiar la tabla antes de rellenar
@@ -296,7 +321,6 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				}
 			}
 		});
-
 
 		lblFiltros = new JLabel("Filtros");
 		lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
@@ -342,8 +366,5 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
-	
-	
-
 
 }
