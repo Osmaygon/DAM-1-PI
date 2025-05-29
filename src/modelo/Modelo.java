@@ -963,8 +963,10 @@ public class Modelo {
 	    } catch (SQLException e) {
 	        e.printStackTrace();
 	    }
-	    return new ImageIcon(getClass().getResource("src/img/CampusUE.jpg"));
+	    return new ImageIcon(getClass().getResource("/img/CampusUE.jpg"));
 	}
+	
+	
 
 
 }

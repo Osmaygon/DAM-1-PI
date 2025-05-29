@@ -7,6 +7,7 @@ import java.awt.event.ActionListener;
 import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -44,6 +45,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 	private JButton btnFav;
 	private JButton btnNotificar;
 	private JButton btnEstado;
+	private JButton btnImagen;
 
 	public _09_Notificaciones() {
 		setTitle("Notificaciones");
@@ -92,10 +94,18 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		btnNotificaciones.setBounds(400, 23, 120, 23);
 		contentPane.add(btnNotificaciones);
 
-		JButton btnImagen = new JButton("Imagen");
+		btnImagen = new JButton("Imagen");
 		btnImagen.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(9, 10, -1);
+				String usr = miModelo.getUsrActual();
+		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
+
+		        btnImagen.setIcon(fotoPerfil);
+		        btnImagen.setText(""); // Oculta texto
+
+		        btnImagen.revalidate();
+		        btnImagen.repaint();
 			}
 		});
 		btnImagen.setBounds(707, 4, 69, 60);

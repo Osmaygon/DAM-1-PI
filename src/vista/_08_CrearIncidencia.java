@@ -95,6 +95,14 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 		btnImagenUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(8, 10, -1);
+				String usr = miModelo.getUsrActual();
+		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
+
+		        btnImagenUsuario.setIcon(fotoPerfil);
+		        btnImagenUsuario.setText(""); // Oculta texto
+
+		        btnImagenUsuario.revalidate();
+		        btnImagenUsuario.repaint();
 			}
 		});
 		btnImagenUsuario.setIcon(

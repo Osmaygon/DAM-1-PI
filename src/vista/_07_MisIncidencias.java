@@ -6,6 +6,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -92,10 +93,20 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 
 		JButton btnImagen = new JButton("Imagen");
 		btnImagen.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(7, 10, -1);
-			}
+		    public void actionPerformed(ActionEvent e) {
+		    	miControlador.cambiarVentana(7, 10, -1);
+
+		        String usr = miModelo.getUsrActual();
+		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
+
+		        btnImagen.setIcon(fotoPerfil);
+		        btnImagen.setText(""); // Oculta texto
+
+		        btnImagen.revalidate();
+		        btnImagen.repaint();
+		    }
 		});
+
 		btnImagen.setBounds(707, 4, 69, 60);
 		contentPane.add(btnImagen);
 

@@ -93,22 +93,19 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		JButton btnImagen = new JButton("Imagen");
 		btnImagen.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
-		        // Cambiar ventana
 		        miControlador.cambiarVentana(6, 10, -1);
 
-		        // Obtener correo del usuario actual
-		        String usr = miModelo.getUsrActual(); // o this.getUsrActual() si está en la misma clase
-
-		        // Obtener la imagen desde la BD
+		        String usr = miModelo.getUsrActual();
 		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
 
-		        // Cambiar el icono del botón
 		        btnImagen.setIcon(fotoPerfil);
+		        btnImagen.setText(""); // Oculta texto
 
-		        // Opcional: quitar el texto si solo quieres mostrar la imagen
-		        btnImagen.setText("");
+		        btnImagen.revalidate();
+		        btnImagen.repaint();
 		    }
 		});
+
 		btnImagen.setBounds(707, 4, 69, 60);
 		contentPane.add(btnImagen);
 
