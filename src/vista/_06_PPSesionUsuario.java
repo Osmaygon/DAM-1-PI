@@ -43,6 +43,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	private JComboBox comboEstado;
 	private JComboBox comboEdificio;
 	private JButton btnInicio;
+	private JButton btnImagen;
 
 	public _06_PPSesionUsuario() {
 		setTitle("PaginaPrincipalSesionUsuario");
@@ -90,7 +91,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		btnNotificaciones.setBounds(400, 23, 120, 23);
 		contentPane.add(btnNotificaciones);
 
-		JButton btnImagen = new JButton("Imagen");
+		btnImagen = new JButton("Imagen");
 		btnImagen.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
 		        miControlador.cambiarVentana(6, 10, -1);
@@ -362,6 +363,10 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	@Override
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
+	}
+	
+	public void setFoto(ImageIcon foto) {
+		btnImagen.setIcon(foto);
 	}
 
 }

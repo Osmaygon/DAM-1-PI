@@ -43,6 +43,7 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 	private JButton btnFav;
 	private JButton btnNotificar;
 	private JButton btnEstado;
+	private JButton btnImagen;
 
 	public _07_MisIncidencias() {
 		setTitle("MisIncidencias");
@@ -91,7 +92,7 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 		btnNotificaciones.setBounds(400, 23, 120, 23);
 		contentPane.add(btnNotificaciones);
 
-		JButton btnImagen = new JButton("Imagen");
+		btnImagen = new JButton("Imagen");
 		btnImagen.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
 		    	miControlador.cambiarVentana(7, 10, -1);
@@ -358,6 +359,10 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 	
 	public void setUsrActual(String usuario) {
 	    miModelo.setUsrActual(usuario);
+	}
+	
+	public void setFoto(ImageIcon foto) {
+		btnImagen.setIcon(foto);
 	}
 
 }

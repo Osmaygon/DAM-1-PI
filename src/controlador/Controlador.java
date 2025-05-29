@@ -11,6 +11,7 @@ import vista.Vista;
 import vista._03_InicioSesion;
 import vista._06_PPSesionUsuario;
 import vista._07_MisIncidencias;
+import vista._08_CrearIncidencia;
 import vista._09_Notificaciones;
 import vista._12_PPSesionAdmin;
 import vista._14_PanelModificacion;
@@ -137,5 +138,13 @@ public class Controlador {
 	}
 	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion, File imagenFile) {
 		return miModelo.crearIncidencia(campus, edificio, piso, aula, descripcion, imagenFile);
+	}
+
+	public void getFotoPerfil2() {
+		ImageIcon foto = miModelo.imagenPerfil();
+		((_06_PPSesionUsuario) misVistas[6]).setFoto(foto);
+		((_07_MisIncidencias) misVistas[7]).setFoto(foto);
+		((_08_CrearIncidencia) misVistas[8]).setFoto(foto);
+		((_09_Notificaciones) misVistas[9]).setFoto(foto);
 	}
 }

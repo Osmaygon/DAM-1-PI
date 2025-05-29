@@ -790,6 +790,16 @@ public class Modelo {
 		return resultados.toArray(new String[0][0]);
 	}
 
+	/**
+	 * Metodo que sirve para hacer el filtro de misIncidencias
+	 * @param campus
+	 * @param edificio
+	 * @param piso
+	 * @param aula
+	 * @param fecha
+	 * @param estado
+	 * @return
+	 */
 	public String[][] misIncidenciasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
 			String estado) {
 		List<String[]> resultados = new ArrayList<>();
@@ -905,68 +915,82 @@ public class Modelo {
 		return resultados.toArray(new String[0][]);
 	}
 
-	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion, File imagenFile) {
-	    // Verificar si se ha seleccionado una imagen
-	    if (imagenFile == null) {
-	        System.err.println("ERROR: No se ha seleccionado una imagen.");
-	        return false;
-	    }
+	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion,
+			File imagenFile) {
+		// Verificar si se ha seleccionado una imagen
+		if (imagenFile == null) {
+			System.err.println("ERROR: No se ha seleccionado una imagen.");
+			return false;
+		}
 
-	    String sql = "INSERT INTO incidencias (nombre, estado, edificio, piso, aula, descripcion, fecha, campus, ranking, USR, usuario_correo, me_gusta, foto) "
-	               + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+		String sql = "INSERT INTO incidencias (nombre, estado, edificio, piso, aula, descripcion, fecha, campus, ranking, USR, usuario_correo, me_gusta, foto) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-	    try (PreparedStatement ps = conexion.prepareStatement(sql);
-	         FileInputStream fis = new FileInputStream(imagenFile)) {
+		try (PreparedStatement ps = conexion.prepareStatement(sql);
+				FileInputStream fis = new FileInputStream(imagenFile)) {
 
-	        String nombre = "incidencia"; 
-	        String estado = "pendiente";
-	        int ranking = 0;
-	        int me_gusta = 0;
-	        String usr = usrActual; 
-	        Date fechaHoy = Date.valueOf(LocalDate.now()); 
+			String nombre = "incidencia";
+			String estado = "pendiente";
+			int ranking = 0;
+			int me_gusta = 0;
+			String usr = usrActual;
+			Date fechaHoy = Date.valueOf(LocalDate.now());
 
-	        ps.setString(1, nombre);
-	        ps.setString(2, estado);
-	        ps.setString(3, edificio);
-	        ps.setString(4, piso);
-	        ps.setString(5, aula);
-	        ps.setString(6, descripcion);
-	        ps.setDate(7, fechaHoy);
-	        ps.setString(8, campus);
-	        ps.setInt(9, ranking);
-	        ps.setString(10, usr);
-	        ps.setString(11, usr);
-	        ps.setInt(12, me_gusta);
-	        ps.setBinaryStream(13, fis, (int) imagenFile.length());
+			ps.setString(1, nombre);
+			ps.setString(2, estado);
+			ps.setString(3, edificio);
+			ps.setString(4, piso);
+			ps.setString(5, aula);
+			ps.setString(6, descripcion);
+			ps.setDate(7, fechaHoy);
+			ps.setString(8, campus);
+			ps.setInt(9, ranking);
+			ps.setString(10, usr);
+			ps.setString(11, usr);
+			ps.setInt(12, me_gusta);
+			ps.setBinaryStream(13, fis, (int) imagenFile.length());
 
-	        int filasInsertadas = ps.executeUpdate();
-	        return filasInsertadas > 0;
+			int filasInsertadas = ps.executeUpdate();
+			return filasInsertadas > 0;
 
-	    } catch (SQLException | IOException e) {
-	        e.printStackTrace();
-	        return false;
-	    }
+		} catch (SQLException | IOException e) {
+			e.printStackTrace();
+			return false;
+		}
 	}
 
 	public ImageIcon getFotoPerfil(String correo) {
-	    String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
-	    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
-	        stmt.setString(1, correo);
-	        try (ResultSet rs = stmt.executeQuery()) {
-	            if (rs.next()) {
-	                byte[] bytes = rs.getBytes("imagen_opcio");
-	                if (bytes != null) {
-	                    return new ImageIcon(bytes);
-	                }
-	            }
-	        }
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
-	    return new ImageIcon(getClass().getResource("/img/CampusUE.jpg"));
+		String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+		try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, correo);
+			try (ResultSet rs = stmt.executeQuery()) {
+				if (rs.next()) {
+					byte[] bytes = rs.getBytes("imagen_opcio");
+					if (bytes != null) {
+						return new ImageIcon(bytes);
+					}
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return new ImageIcon(getClass().getResource("/img/CampusUE.jpg"));
 	}
-	
-	
 
+	/**
+	 * Este método sirve para obtener la imagen del usuario, y sino tiene ponerle
+	 * una predeterminada
+	 * 
+	 * @return
+	 */
+	public ImageIcon imagenPerfil() {
+		String ruta = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+		File imgFile = new File(ruta);
+		if (imgFile.exists()) {
+			return new ImageIcon(ruta);
+		} else {
+			return new ImageIcon(getClass().getResource("/img/CampusUE.jpg")); // Imagen por defecto
+		}
+	}
 
 }

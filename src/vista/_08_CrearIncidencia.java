@@ -44,6 +44,7 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 	private JComboBox comboEdificio;
 	private JComboBox comboPiso;
 	private File imagenFile;
+	private JButton btnNewButton;
 
 	public _08_CrearIncidencia() {
 		setTitle("CrearIncidencia");
@@ -95,14 +96,6 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 		btnImagenUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(8, 10, -1);
-				String usr = miModelo.getUsrActual();
-		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
-
-		        btnImagenUsuario.setIcon(fotoPerfil);
-		        btnImagenUsuario.setText(""); // Oculta texto
-
-		        btnImagenUsuario.revalidate();
-		        btnImagenUsuario.repaint();
 			}
 		});
 		btnImagenUsuario.setIcon(
@@ -121,22 +114,23 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 		panel.setLayout(null);
 
 		txtAula = new JTextField();
-		txtAula.setText("Aula (opcional)");
+		txtAula.setText("Aula");
 		txtAula.setBounds(395, 25, 144, 20);
 		panel.add(txtAula);
 		txtAula.setColumns(10);
 		txtAula.addMouseListener(new java.awt.event.MouseAdapter() {
 			@Override
 			public void mouseClicked(java.awt.event.MouseEvent e) {
-				if (txtAula.getText().equals("Aula (opcional)")) {
+				if (txtAula.getText().equals("Aula")) {
 					txtAula.setText("");
+				}else if(txtAula.getText().equals("")) {
+					txtAula.setText("Aula");
 				}
 			}
 		});
 
 		comboCampus = new JComboBox();
-		comboCampus.setModel(new DefaultComboBoxModel(new String[] { "Campus (Obligatorio)", "Campus Norte",
-				"Campus Sur", "Campus Este", "Campus Oeste", "Campus Central" }));
+		comboCampus.setModel(new DefaultComboBoxModel(new String[] {"Campus ", "Campus Norte", "Campus Sur", "Campus Este", "Campus Oeste", "Campus Central"}));
 		comboCampus.setBounds(20, 24, 132, 22);
 		panel.add(comboCampus);
 		comboCampus.addActionListener(new ActionListener() {
@@ -151,31 +145,31 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 		});
 
 		comboPiso = new JComboBox();
-		comboPiso.setModel(new DefaultComboBoxModel(
-				new String[] { "Piso (opcional)", "1º Piso", "2º Piso", "3º Piso", "4º Piso", "5º Piso" }));
+		comboPiso.setModel(new DefaultComboBoxModel(new String[] {"Piso", "1", "2", "3", "4", "5"}));
 		comboPiso.setBounds(287, 24, 98, 22);
 		panel.add(comboPiso);
 
 		comboEdificio = new JComboBox();
-		comboEdificio.setModel(new DefaultComboBoxModel(new String[] { "Edificio (opcional)", "Edificio A",
-				"Edificio B", "Edificio C", "Edificio D", "Edificio E" }));
+		comboEdificio.setModel(new DefaultComboBoxModel(new String[] {"Edificio", "Edificio A", "Edificio B", "Edificio C", "Edificio D", "Edificio E"}));
 		comboEdificio.setBounds(162, 24, 115, 22);
 		panel.add(comboEdificio);
 
 		txtDescripcion = new JTextArea();
-		txtDescripcion.setText("Descripción (Obligatorio)");
-		txtDescripcion.setBounds(20, 56, 523, 121);
+		txtDescripcion.setText("Descripción");
+		txtDescripcion.setBounds(20, 57, 523, 121);
 		panel.add(txtDescripcion);
 		txtDescripcion.addMouseListener(new java.awt.event.MouseAdapter() {
 			@Override
 			public void mouseClicked(java.awt.event.MouseEvent e) {
-				if (txtDescripcion.getText().equals("Descripción (Obligatorio)")) {
+				if (txtDescripcion.getText().equals("Descripción")) {
 					txtDescripcion.setText("");
+				}else if (txtDescripcion.getText().equals("")){
+					txtDescripcion.setText("Descripción");
 				}
 			}
 		});
 
-		JButton btnNewButton = new JButton("Imagen Previsualizada");
+		btnNewButton = new JButton("Imagen Previsualizada");
 		btnNewButton.setBounds(40, 205, 144, 108);
 		panel.add(btnNewButton);
 
@@ -228,10 +222,19 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 
 				// Ejecutar el método
 				boolean exito = miControlador.crearIncidencia(campus, edificio, piso, aula, descripcion, imagenFile);
-
+				
 				// Mostrar mensaje según resultado
 				if (exito) {
 					JOptionPane.showMessageDialog(null, "Incidencia registrada correctamente.");
+					comboCampus.setSelectedIndex(0);
+		            comboEdificio.setSelectedIndex(0);
+		            comboPiso.setSelectedIndex(0);
+		            txtAula.setText("Aula");
+		            txtDescripcion.setText("Descripción");
+		            imagenFile = null;
+		            btnNewButton.setIcon(null);
+		            btnNewButton.setText("Foto");
+					miControlador.cambiarVentana(8, 6, 12);
 				} else {
 					JOptionPane.showMessageDialog(null, "Error al registrar la incidencia.");
 				}
@@ -250,4 +253,10 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
+	
+	public void setFoto(ImageIcon foto) {
+		btnImagenUsuario.setIcon(foto);
+	}
+	
+	
 }

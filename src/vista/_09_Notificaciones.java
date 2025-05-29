@@ -392,4 +392,8 @@ public class _09_Notificaciones extends JFrame implements Vista {
 	public void setUsrActual(String usuario) {
 		miModelo.setUsrActual(usuario);
 	}
+	
+	public void setFoto(ImageIcon foto) {
+		btnImagen.setIcon(foto);
+	}
 }
