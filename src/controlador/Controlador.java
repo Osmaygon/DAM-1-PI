@@ -79,10 +79,10 @@ public class Controlador {
 		if (!rol.isEmpty()) {
 			actualizarTablas();
 			cargarPerfil(); // Cambiar
-		}
+			
 
 	}
-
+	}
 	public void actualizarTablas() {
 		((_06_PPSesionUsuario) misVistas[6]).mostrarUsuario();
 		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
@@ -94,6 +94,8 @@ public class Controlador {
 		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
 		((_00_Ayuda) misVistas[0]).cargarAyuda();
 	}
+
+
 
 	/**
 	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción
@@ -195,6 +197,7 @@ public class Controlador {
 
 	public void cargarPerfil() {
 		((_10_PerfilUsuario) misVistas[10]).cargarPregYResp();
+		((_10_PerfilUsuario) misVistas[10]).cargarDatosUsuario();
 	}
 
 	public String[] getPreguntasAll() {

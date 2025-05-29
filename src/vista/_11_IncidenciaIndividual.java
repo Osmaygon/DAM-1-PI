@@ -2,9 +2,14 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.util.Base64;
 
+import javax.imageio.ImageIO;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -64,13 +69,14 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
-		btnInicio = new JButton("Inicio");
+		btnInicio = new JButton("");
+		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(11, 6, 12);
 			}
 		});
-		btnInicio.setBounds(10, 11, 142, 23);
+		btnInicio.setBounds(10, 19, 69, 21);
 		contentPane.add(btnInicio);
 
 		panel = new JPanel();
@@ -132,7 +138,8 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		panel_1.add(lblIDincidencia);
 
 		lblIMG = new JLabel("");
-		lblIMG.setIcon(new ImageIcon(_11_IncidenciaIndividual.class.getResource("/img/rotura de ninio.png")));
+		lblIMG.setIcon(null);
+		lblIMG.setIcon(new ImageIcon(_11_IncidenciaIndividual.class.getResource("")));
 		lblIMG.setBounds(93, 31, 395, 284);
 		panel.add(lblIMG);
 
@@ -194,31 +201,34 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		btnModificar.setBounds(509, 509, 142, 23);
 		contentPane.add(btnModificar);
 
-		btnMisIncidencias = new JButton("Mis Incidencias");
+		JButton btnMisIncidencias = new JButton("");
+		btnMisIncidencias.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/MisIncidencia.png")));
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(11, 7, -1);
 			}
 		});
-		btnMisIncidencias.setBounds(162, 11, 120, 23);
+		btnMisIncidencias.setBounds(99, 19, 153, 21);
 		contentPane.add(btnMisIncidencias);
-
-		btnReportarIncidencia = new JButton("Reportar");
+		
+		JButton btnReportarIncidencia = new JButton("");
+		btnReportarIncidencia.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(11, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(292, 11, 120, 23);
+		btnReportarIncidencia.setBounds(262, 19, 119, 21);
 		contentPane.add(btnReportarIncidencia);
-
-		btnNotificaciones = new JButton("Notificaciones");
+		
+		JButton btnNotificaciones = new JButton("");
+		btnNotificaciones.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(11, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(422, 11, 120, 23);
+		btnNotificaciones.setBounds(391, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
 
 		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
@@ -264,20 +274,9 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		btnEliminar.setBounds(340, 509, 89, 22);
 		contentPane.add(btnEliminar);
 	}
-	public void mostrarDatosIncidencia(String[] datos) {
-		System.out.println("Mostrando incidencia...");
-		System.out.println("Descripción: " + txtDescripcion.getText());
-		txtDescripcion.setText(datos[0]); // Descripción
-		lblEstado.setText(datos[1]); // Estado
-		txtCampus.setText(datos[2]); // Campus
-		txtEdificio.setText(datos[3]); // Edificio
-		txtPiso.setText(datos[4]);
-		txtAula.setText(datos[5]);// Aula
-		lblIDincidencia.setText(datos[6]);
-		 idIncidenciaActual = Integer.parseInt(datos[6]);	
-		 
+
 		
-	}
+	
 	
 	public String[] obtenerDatosParaModificarIncidencia() {
 	    // Es crucial tener el ID de la incidencia que estamos modificando.
@@ -309,9 +308,23 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	        lblEstado.setText(estadoActual);
 
 	        
-	        // Only add "Tipos de estado" if the current state is not one of the predefined ones
-	        // or if you always want it as the first option.
-	    
+	      
+	        try {
+		        if (datos[8] != null && !datos[8].isEmpty()) {
+		            byte[] imageBytes = Base64.getDecoder().decode(datos[8]);
+		            ByteArrayInputStream bais = new ByteArrayInputStream(imageBytes);
+		            BufferedImage bufferedImage = ImageIO.read(bais);
+
+		            // Escalado opcional (para ajustar la imagen al JLabel)
+		            Image scaledImage = bufferedImage.getScaledInstance(lblIMG.getWidth(), lblIMG.getHeight(), Image.SCALE_SMOOTH);
+		            lblIMG.setIcon(new ImageIcon(scaledImage));
+		        } else {
+		            lblIMG.setIcon(null); // Limpia si no hay imagen
+		        }
+		    } catch (Exception e) {
+		        e.printStackTrace();
+		        lblIMG.setIcon(null); // En caso de error, limpiar el icono
+		    }
 	        
 	
 

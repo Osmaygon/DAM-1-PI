@@ -2,7 +2,10 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -62,14 +65,26 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	private JLabel lblNombreUsuario;
 
 	public _06_PPSesionUsuario() {
-		setTitle("PaginaPrincipalSesionUsuario");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 800, 600);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+	    setTitle("PaginaPrincipalSesionUsuario");
+	    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	    setBounds(100, 100, 800, 600);
 
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
+	    // Carga la imagen de fondo
+	    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo.png")); // cambia la ruta
+	    Image imagenFondo = fondoIcon.getImage();
+
+	    // JPanel anónimo con imagen de fondo
+	    JPanel contentPane = new JPanel() {
+	        @Override
+	        protected void paintComponent(Graphics g) {
+	            super.paintComponent(g);
+	            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+	        }
+	    };
+
+	    contentPane.setLayout(null);
+	    contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+	    setContentPane(contentPane);
 
 		btnInicio = new JButton("");
 		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
@@ -137,8 +152,18 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 
 		scrollPane = new JScrollPane();
 		scrollPane.setBounds(0, 134, 650, 427);
-		contentPane.add(scrollPane);
+		
+		scrollPane.setOpaque(false);
+		scrollPane.getViewport().setOpaque(false);
+		scrollPane.setBorder(null);
 
+		JPanel contenidoScroll = new JPanel();
+		contenidoScroll.setOpaque(false); // muy importante
+		contenidoScroll.setLayout(null); // o el layout que necesites
+		contenidoScroll.setPreferredSize(new Dimension(800, 1000)); // tamaño mayor si necesitas scroll
+
+		scrollPane.setViewportView(contenidoScroll);
+		contentPane.add(scrollPane);
 		/*
 		 * Creamos un JTable que define cuatro columnas. Esta tabla se asigna a un
 		 * scroll, lo que permite desplazarse para ver toda la información. Finalmente
@@ -379,11 +404,11 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 
 		separator_1 = new JSeparator();
 		separator_1.setOrientation(SwingConstants.VERTICAL);
-		separator_1.setBounds(649, 62, 10, 499);
+		separator_1.setBounds(649, 134, 10, 427);
 		contentPane.add(separator_1);
 
 		JPanel panel = new JPanel();
-		panel.setBounds(649, 61, 135, 500);
+		panel.setBounds(649, 134, 135, 427);
 		contentPane.add(panel);
 		panel.setLayout(null);
 		btnLike = new JButton("");
@@ -413,7 +438,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 			}
 		});
 		btnLike.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Like.png")));
-		btnLike.setBounds(32, 115, 65, 60);
+		btnLike.setBounds(32, 41, 65, 60);
 		panel.add(btnLike);
 		btnLike.setBackground(new Color(240, 240, 240));
 
@@ -431,7 +456,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				}
 			}
 		});
-		btnFav.setBounds(32, 205, 65, 60);
+		btnFav.setBounds(32, 126, 65, 60);
 		panel.add(btnFav);
 		btnFav.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Favorito.png")));
 		btnNotificar = new JButton("");
@@ -452,7 +477,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 			}
 		});
 		btnNotificar.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificar.png")));
-		btnNotificar.setBounds(32, 295, 65, 60);
+		btnNotificar.setBounds(32, 210, 65, 60);
 		panel.add(btnNotificar);
 
 		btnEstado = new JButton("");
@@ -484,7 +509,9 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 			}
 		});
 
-		btnEstado.setBounds(32, 386, 65, 60);
+			
+		
+		btnEstado.setBounds(32, 299, 65, 60);
 		panel.add(btnEstado);
 		btnEstado.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Estado.png")));
 	}

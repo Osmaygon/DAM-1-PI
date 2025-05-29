@@ -56,42 +56,48 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
-
-		btnInicio = new JButton("Inicio");
+		btnInicio = new JButton("");
+		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
+		
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(10, 6, 12);
 			}
 		});
-		btnInicio.setBounds(10, 23, 120, 23);
+		btnInicio.setBounds(10, 19, 69, 21);
 		contentPane.add(btnInicio);
 
-		btnMisIncidencias = new JButton("Mis Incidencias");
+		JButton btnMisIncidencias = new JButton("");
+		btnMisIncidencias.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/MisIncidencia.png")));
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(10, 7, -1);
 			}
 		});
-		btnMisIncidencias.setBounds(140, 23, 120, 23);
+		btnMisIncidencias.setBounds(99, 19, 153, 21);
 		contentPane.add(btnMisIncidencias);
 
-		btnReportarIncidencia = new JButton("Reportar");
+
+		JButton btnReportarIncidencia = new JButton("");
+		btnReportarIncidencia.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(10, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(270, 23, 120, 23);
+		btnReportarIncidencia.setBounds(262, 19, 119, 21);
 		contentPane.add(btnReportarIncidencia);
 
-		btnNotificaciones = new JButton("Notificaciones");
+		JButton btnNotificaciones = new JButton("");
+		btnNotificaciones.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(10, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(400, 23, 120, 23);
+		btnNotificaciones.setBounds(391, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
+
 
 		txtNombreDePerfil = new JTextField();
 		txtNombreDePerfil.setText("Nombre de Perfil - Predefinido (Correo electrónico)");
