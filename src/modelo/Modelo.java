@@ -1099,13 +1099,27 @@ public class Modelo {
 	 * @return
 	 */
 	public ImageIcon imagenPerfil() {
-		String ruta = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
-		File imgFile = new File(ruta);
-		if (imgFile.exists()) {
-			return new ImageIcon(ruta);
-		} else {
-			return new ImageIcon(getClass().getResource("/img/CampusUE.jpg")); // Imagen por defecto
+
+		String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+
+		try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+			ps.setString(1, usrActual);
+			ResultSet rs = ps.executeQuery();
+
+			if (rs.next()) {
+				byte[] imgBytes = rs.getBytes("imagen_opcio");
+				if (imgBytes != null && imgBytes.length > 0) {
+					return new ImageIcon(imgBytes);
+				} else {
+					System.err.println("No hay imagen almacenada para el usuario.");
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
 		}
+
+		// Imagen por defecto si no hay imagen en BD o hubo error
+		return new ImageIcon(getClass().getResource("/img/CampusUE.jpg"));
 	}
 
 	/**
@@ -1441,6 +1455,57 @@ public class Modelo {
 
 		}
 		return existe;
+	}
+	
+	public String[][] obtenerIncidenciasFiltradasAdmin(String campus, String edificio, String piso, String aula,
+			String fecha, String estado) {
+		List<String[]> resultados = new ArrayList<>();
+
+		StringBuilder sql = new StringBuilder(
+				"SELECT id_incidencia, nombre, descripcion, fecha, me_gusta, estado FROM incidencias WHERE 1=1");
+
+		List<String> params = new ArrayList<>();
+
+		if (!"Campus".equals(campus)) {
+			sql.append(" AND campus = ?");
+			params.add(campus);
+		}
+		if (!"Edificio".equals(edificio)) {
+			sql.append(" AND edificio = ?");
+			params.add(edificio);
+		}
+		if (!"Piso".equals(piso)) {
+			sql.append(" AND piso = ?");
+			params.add(piso);
+		}
+		if (!"Aula".equals(aula)) {
+			sql.append(" AND aula = ?");
+			params.add(aula);
+		}
+		if (!"Fecha".equals(fecha)) {
+			sql.append(" AND fecha = ?");
+			params.add(fecha);
+		}
+		if (!"Estado".equals(estado)) {
+			sql.append(" AND estado = ?");
+			params.add(estado);
+		}
+
+		try (PreparedStatement stmt = conexion.prepareStatement(sql.toString())) {
+			for (int i = 0; i < params.size(); i++) {
+				stmt.setString(i + 1, params.get(i));
+			}
+
+			ResultSet rs = stmt.executeQuery();
+			while (rs.next()) {
+				resultados.add(new String[] { String.valueOf(rs.getInt("id_incidencia")), rs.getString("nombre"),rs.getString("descripcion"),
+						rs.getString("fecha"), String.valueOf(rs.getInt("me_gusta")), rs.getString("estado") });
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return resultados.toArray(new String[0][0]);
 	}
 
 }
