@@ -50,7 +50,6 @@ public class Controlador {
 	 * @param hasta Es la ventana a la que se dirige un usuario
 	 * @param adm   Es la ventana optativa a la que se dirige un administrador
 	 */
-
 	public void cambiarVentana(int desde, int hasta, int adm) {
 		if (adm == -1) {
 			((JFrame) misVistas[desde]).setVisible(false);
@@ -84,6 +83,9 @@ public class Controlador {
 		}
 	}
 
+	/**
+	 * metodo que es llamdo para cargar los datos de las tablas
+	 */
 	public void actualizarTablas() {
 		((_06_PPSesionUsuario) misVistas[6]).mostrarUsuario();
 		((_07_MisIncidencias) misVistas[7]).mostrarUsuario();
@@ -114,56 +116,105 @@ public class Controlador {
 	public void aplicarFiltroNotificaciones(String opcionCombo) {
 
 		String tipoTabla = opcionCombo.equals("Favoritos") ? "FAVORITOS" : "NOTIFICAR";
-		// List<String[]> resultados =
-		// miModelo.obtenerIncidenciasNotificaciones(tipoTabla);
-		// ((_09_Notificaciones)
-		// misVistas[9]).actualizarIncidenciasNotificar(resultados);
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[] obtenerCampus() {
 		return miModelo.obtenerCampus();
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[] obtenerEdificio() {
 		return miModelo.obtenerEdificio();
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[] obtenerPiso() {
 		return miModelo.obtenerPiso();
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[] obtenerAula() {
 		return miModelo.obtenerAula();
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[] obtenerFecha() {
 		return miModelo.obtenerFecha();
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[] obtenerEstado() {
 		return miModelo.obtenerEstado();
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[][] obtenerIncidenciasFiltradas(String campus, String edificio, String piso, String aula,
 			String fecha, String estado) {
 		return miModelo.obtenerIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[][] misIncidenciasFiltradas(String campus, String edificio, String piso, String aula, String fecha,
 			String estado) {
 		return miModelo.misIncidenciasFiltradas(campus, edificio, piso, aula, fecha, estado);
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[][] incidenciasNotificadasFiltradas(String campus, String edificio, String piso, String aula,
 			String fecha, String estado, String tabla) {
 		return miModelo.incidenciasNotificadasFiltradas(campus, edificio, piso, aula, fecha, estado, tabla);
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion,
 			File imagenFile) {
 		return miModelo.crearIncidencia(campus, edificio, piso, aula, descripcion, imagenFile);
 	}
 
+	/**
+	 * metodo para cargar las imagenes de los botones de los perfiles
+	 */
 	public void getFotoPerfil2() {
 		ImageIcon foto = miModelo.imagenPerfil();
 		((_06_PPSesionUsuario) misVistas[6]).setFoto(foto);
@@ -173,16 +224,35 @@ public class Controlador {
 		((_12_PPSesionAdmin) misVistas[12]).setFoto(foto);
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[] getPreguntasSeguridad(String usr) {
 		String[] preguntas = new String[2];
 		preguntas = miModelo.getPreguntasSeguridad(usr);
 		return preguntas;
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public boolean comprobarUsr(String usr) {
 		return miModelo.comprobarUsr(usr);
 	}
 
+	/**
+	 * metodo que comprueba si las respuestas metidas por parametros son iguales a
+	 * las guardadas en la BD
+	 * 
+	 * @param correo
+	 * @param respuesta1
+	 * @param respuesta2
+	 * @return
+	 */
 	public boolean comprobarRespuestas(String correo, String respuesta1, String respuesta2) {
 		String[] respuestas = new String[2];
 		respuestas = miModelo.getRespuestas(correo);
@@ -193,29 +263,54 @@ public class Controlador {
 		return false;
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 */
 	public void setNewPwd(String pwd) {
 		miModelo.setNewPwd(pwd);
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String getUsrActual() {
 		return miModelo.getUsrActual();
 	}
 
+	/**
+	 * metodo para cargar los datos del perfil actual
+	 */
 	public void cargarPerfil() {
 		((_10_PerfilUsuario) misVistas[10]).cargarPregYResp();
 		((_10_PerfilUsuario) misVistas[10]).cargarDatosUsuario();
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[] getPreguntasAll() {
 		String[] preguntas = new String[5];
 		preguntas = miModelo.getPreguntasAll();
 		return preguntas;
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 */
 	public void cargarPreguntas() {
 		((_02_Registro) misVistas[2]).getPreguntas();
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public int[] getIdPreg() {
 		String[] preguntas = new String[2];
 		int[] idpreg = new int[2];
@@ -227,22 +322,41 @@ public class Controlador {
 		return idpreg;
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 */
 	public void actualizarFotoPerfil(File archivoImagen, String correo) {
 		miModelo.actualizarFotoPerfil(archivoImagen, correo);
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public ImageIcon getFotoPerfilActual() {
 		return miModelo.getFotoPerfil(miModelo.getUsrActual());
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 */
 	public void setRespuesta(int id, String resp) {
 		miModelo.setRespuestas(id, resp);
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 */
 	public void setPregyResp(int idPregAnt, int idPregNew, String newResp) {
 		miModelo.setPreguntaYRespuesta(idPregAnt, idPregNew, newResp);
 	}
 
+	/**
+	 * metodo que se ejecuta para cambiar de vista a la incidencia marcada
+	 * 
+	 * @param idIncidencia incidencia que se vera individualmente
+	 */
 	public void seleccionarIncidencia(int idIncidencia) {
 		String[] datos = miModelo.obtenerIncidenciaPorID(idIncidencia);
 		// Necesitamos obtener el nombre del usuario que creó esta incidencia
@@ -265,12 +379,13 @@ public class Controlador {
 		}
 	}
 
+	/**
+	 * metodo para borrar incidencias del creador de la ella misma o si el rol es
+	 * administrador
+	 * 
+	 * @param idIncidenciaAeliminar
+	 */
 	public void eliminarIncidenciaPorUsuario(int idIncidenciaAeliminar) {
-		// Podrías añadir una confirmación al usuario antes de eliminar (en la vista)
-		// Ejemplo: int confirmacion = JOptionPane.showConfirmDialog(null, "¿Está seguro
-		// de eliminar esta incidencia?", "Confirmar eliminación",
-		// JOptionPane.YES_NO_OPTION);
-		// if (confirmacion == JOptionPane.YES_OPTION) {
 		String rol = miModelo.getRol();
 		boolean eliminada = miModelo.eliminarIncidencia(idIncidenciaAeliminar);
 
@@ -284,18 +399,20 @@ public class Controlador {
 				((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
 				cambiarVentana(11, 6, -1);
 			}
-			// Aquí, podrías notificar a la vista para que actualice la tabla
-			// por ejemplo: miVistaPrincipal.actualizarTablaIncidencias();
-			// O mostrar un mensaje de éxito
 		} else {
 			System.out.println("No se pudo eliminar la incidencia con ID " + idIncidenciaAeliminar + ".");
-			// Mostrar un mensaje de error en la UI si el ID no existe o hubo un problema
 		}
-		// }
 	}
 
+	/**
+	 * metodo llamado al haber modificado o presionado el boton de modificar en una
+	 * incidencia individual siendo admin o el mismo creador de la incidencia
+	 * 
+	 * @param datosIncidencia
+	 * @return
+	 */
 	public boolean procesarModificacionIncidencia(String[] datosIncidencia) {
-		// 1. Validar que los datos no son nulos y tienen la longitud esperada (7
+		// Validar que los datos no son nulos y tienen la longitud esperada (7
 		// elementos)
 		if (datosIncidencia == null || datosIncidencia.length != 7) {
 			System.err.println("Error del controlador: Datos de incidencia incompletos o nulos.");
@@ -303,7 +420,7 @@ public class Controlador {
 			return false;
 		}
 
-		// 2. Extraer y parsear los datos a los tipos correctos
+		// Extraer y parsear los datos a los tipos correctos
 		int idIncidencia;
 		String nuevaDescripcion = datosIncidencia[0];
 		String nuevoEstado = datosIncidencia[1];
@@ -322,35 +439,29 @@ public class Controlador {
 			return false;
 		}
 
-		// 3. (Opcional) Realizar validaciones de negocio adicionales aquí
-		// Por ejemplo, que la descripción o el estado no estén vacíos.
+		// (Opcional) Realizar validaciones de negocio adicionales aquí
 		if (nuevaDescripcion.trim().isEmpty()) {
 			System.err.println("La descripción de la incidencia no puede estar vacía.");
 			JOptionPane.showMessageDialog(null, "La descripción de la incidencia no puede estar vacía.", "Validación",
 					JOptionPane.WARNING_MESSAGE);
 			return false;
 		}
-		// Si lblEstado puede ser modificado y tienes valores específicos, valida aquí
-		// if (!nuevoEstado.equals("Abierta") && !nuevoEstado.equals("Cerrada")) { ... }
 
-		// 4. Llamar al método del modelo para realizar la actualización en la base de
+		// Llamar al método del modelo para realizar la actualización en la base de
 		// datos
 		boolean modificacionExitosa = miModelo.modificarIncidencia(idIncidencia, nuevaDescripcion, nuevoEstado,
 				nuevoCampus, nuevoEdificio, nuevoPiso, nuevoAula);
 
-		// 5. Manejar el resultado de la operación del modelo
+		// Manejar el resultado de la operación del modelo
 		if (modificacionExitosa) {
 			System.out.println("Controlador: Incidencia " + idIncidencia + " modificada correctamente.");
 			// Opcional: Mostrar mensaje de éxito en un JOptionPane
 			JOptionPane.showMessageDialog(null, "Incidencia modificada con éxito.", "Modificación Exitosa",
 					JOptionPane.INFORMATION_MESSAGE);
-			// También podrías querer actualizar las tablas en otras vistas después de la
-			// modificación
 			actualizarTablas(); // Si esta función refresca las tablas pertinentes
 		} else {
 			System.err
 					.println("Controlador: Fallo al modificar la incidencia " + idIncidencia + " en la base de datos.");
-			// Opcional: Mostrar mensaje de error
 			JOptionPane.showMessageDialog(null, "Error al modificar la incidencia. Inténtelo de nuevo.",
 					"Error de Modificación", JOptionPane.ERROR_MESSAGE);
 		}
@@ -358,16 +469,26 @@ public class Controlador {
 		return modificacionExitosa;
 	}
 
+	/**
+	 * metodo que valida si el correo es un correo o no
+	 * 
+	 * @param correo
+	 * @return
+	 */
 	public boolean esCorreoValido(String correo) {
 		String regex = "^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
 		return correo.matches(regex);
 	}
 
+	/**
+	 * metodo que sirve para comunicarse con el modelo desde la vista
+	 * 
+	 * @return
+	 */
 	public String[][] obtenerIncidenciasFiltradasAdmin(String campus, String edificio, String piso, String aula,
 			String fecha, String estado) {
-		
+
 		return miModelo.obtenerIncidenciasFiltradasAdmin(campus, edificio, piso, aula, fecha, estado);
 	}
 
-	
 }
