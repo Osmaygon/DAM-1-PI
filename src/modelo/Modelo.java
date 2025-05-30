@@ -1169,24 +1169,30 @@ public class Modelo {
 
 		String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
 
-		try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-			ps.setString(1, usrActual);
-			ResultSet rs = ps.executeQuery();
-
-			if (rs.next()) {
-				byte[] imgBytes = rs.getBytes("imagen_opcio");
-				if (imgBytes != null && imgBytes.length > 0) {
-					return new ImageIcon(imgBytes);
-				} else {
-					System.err.println("No hay imagen almacenada para el usuario.");
+		try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, usrActual);
+			try (ResultSet rs = stmt.executeQuery()) {
+				if (rs.next()) {
+					byte[] bytes = rs.getBytes("imagen_opcio");
+					if (bytes != null) {
+						// Leer imagen desde los bytes
+						BufferedImage img = ImageIO.read(new ByteArrayInputStream(bytes));
+						if (img != null) {
+							// Escalarla al tamaño deseado del botón
+							int width = 69;
+							int height = 60;
+							Image scaledImg = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+							return new ImageIcon(scaledImg);
+						}
+					}
 				}
 			}
-		} catch (SQLException e) {
+		} catch (SQLException | IOException e) {
 			e.printStackTrace();
 		}
 
-		// Imagen por defecto si no hay imagen en BD o hubo error
-		return new ImageIcon(getClass().getResource("/img/CampusUE.jpg"));
+		// Imagen por defecto (también la puedes escalar si hace falta)
+		return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
 	}
 
 	/**
@@ -1672,7 +1678,7 @@ public class Modelo {
 
 			ResultSet rs = stmt.executeQuery();
 			while (rs.next()) {
-				resultados.add(new String[] { String.valueOf(rs.getInt("id_incidencia")), rs.getString("nombre"),
+				resultados.add(new String[] { String.valueOf(rs.getInt("id_incidencia")), rs.getString("USR"),
 						rs.getString("descripcion"), rs.getString("fecha"), String.valueOf(rs.getInt("me_gusta")),
 						rs.getString("estado") });
 			}

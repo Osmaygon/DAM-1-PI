@@ -56,6 +56,7 @@ public class Main {
 		}
 // parseo mi vista para que no produzca un error
 		((_01_PPSinSesion) misVistas[1]).setVisible(true);
+//		((_05_NuevaContraseña) misVistas[5]).setVisible(true);
 //		((_07_MisIncidencias) misVistas[7]).setVisible(true);
 //		((_03_InicioSesion) misVistas[3]).setVisible(true);
 //		((_06_PPSesionUsuario) misVistas[6]).setVisible(true);
