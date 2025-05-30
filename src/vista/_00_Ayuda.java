@@ -3,6 +3,8 @@ package vista;
 
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -30,7 +32,6 @@ public class _00_Ayuda extends JFrame implements Vista {
 	private JPanel contentPane;
 	private JButton btnInicio;
 	private JTextField txtBuscador;
-	private JButton btnImagenUsuario;
 	private JButton btnNotificaciones;
 	private JButton btnReportarIncidencia;
 	private JButton btnMisIncidencias;
@@ -39,15 +40,28 @@ public class _00_Ayuda extends JFrame implements Vista {
 
 	public _00_Ayuda() {
 		setTitle("Ayuda");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 800, 600);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+	    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	    setBounds(100, 100, 800, 600);
 
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
+	    // Carga la imagen de fondo
+	    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
+	    Image imagenFondo = fondoIcon.getImage();
 
-		btnInicio = new JButton("Inicio");
+	    // JPanel anónimo con imagen de fondo
+	    JPanel contentPane = new JPanel() {
+	        @Override
+	        protected void paintComponent(Graphics g) {
+	            super.paintComponent(g);
+	            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+	        }
+	    };
+
+	    contentPane.setLayout(null);
+	    contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+	    setContentPane(contentPane);
+
+	    btnInicio = new JButton("");
+		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (miControlador.getUsrActual() != null) {
@@ -57,10 +71,11 @@ public class _00_Ayuda extends JFrame implements Vista {
 				}
 			}
 		});
-		btnInicio.setBounds(10, 23, 120, 23);
+		btnInicio.setBounds(80, 19, 69, 21);
 		contentPane.add(btnInicio);
 
-		JButton btnMisIncidencias = new JButton("Mis Incidencias");
+		JButton btnMisIncidencias = new JButton("");
+		btnMisIncidencias.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/MisIncidencia.png")));
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (miControlador.getUsrActual() != null) {
@@ -70,10 +85,11 @@ public class _00_Ayuda extends JFrame implements Vista {
 				}
 			}
 		});
-		btnMisIncidencias.setBounds(140, 23, 120, 23);
+		btnMisIncidencias.setBounds(189, 19, 153, 21);
 		contentPane.add(btnMisIncidencias);
 
-		JButton btnReportarIncidencia = new JButton("Reportar");
+		JButton btnReportarIncidencia = new JButton("");
+		btnReportarIncidencia.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (miControlador.getUsrActual() != null) {
@@ -83,10 +99,11 @@ public class _00_Ayuda extends JFrame implements Vista {
 				}
 			}
 		});
-		btnReportarIncidencia.setBounds(270, 23, 120, 23);
+		btnReportarIncidencia.setBounds(386, 19, 113, 21);
 		contentPane.add(btnReportarIncidencia);
 
-		JButton btnNotificaciones = new JButton("Notificaciones");
+		JButton btnNotificaciones = new JButton("");
+		btnNotificaciones.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (miControlador.getUsrActual() != null) {
@@ -96,26 +113,8 @@ public class _00_Ayuda extends JFrame implements Vista {
 				}
 			}
 		});
-		btnNotificaciones.setBounds(400, 23, 120, 23);
+		btnNotificaciones.setBounds(537, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
-
-		btnImagenUsuario = new JButton("");
-		btnImagenUsuario.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				if (miControlador.getUsrActual() != null) {
-					miControlador.cambiarVentana(0, 10, -1);
-				} else {
-					miControlador.cambiarVentana(0, 3, -1);
-				}
-			}
-		});
-		btnImagenUsuario.setIcon(new ImageIcon(_00_Ayuda.class.getResource("/img/istockphoto-1223671392-612x612.png")));
-		btnImagenUsuario.setBounds(697, 4, 54, 60);
-		contentPane.add(btnImagenUsuario);
-
-		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(569, 25, 104, 18);
-		contentPane.add(lblNewLabel);
 
 		JPanel panel = new JPanel();
 		panel.setLayout(null);
