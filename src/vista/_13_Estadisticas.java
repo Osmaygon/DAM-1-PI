@@ -41,50 +41,45 @@ public class _13_Estadisticas extends JFrame implements Vista {
 	private JCheckBox chckbxEnProceso;
 	private JCheckBox chckbxEnEspera;
 	private JCheckBox chckbxIrresoluble;
-	
+
 	Random random = new Random();
-	String[] rutasImagenesEstadisticas = {
-		    "/img/barrasFinal.png",
-		    "/img/diagramaFinal.png",
-		    "/img/disFinal.png",
-		    "/img/lineasFinal.png",
-		    "/img/barras2Final.png"
-		};
-	
+	String[] rutasImagenesEstadisticas = { "/img/barrasFinal.png", "/img/diagramaFinal.png", "/img/disFinal.png",
+			"/img/lineasFinal.png", "/img/barras2Final.png" };
+
 	ItemListener listener = e -> {
-	    if (e.getStateChange() == ItemEvent.SELECTED) {
-	        int index = random.nextInt(rutasImagenesEstadisticas.length);
-	        String ruta = rutasImagenesEstadisticas[index];
-	        lblNewLabel_2.setIcon(new ImageIcon(getClass().getResource(ruta)));
-	    }
+		if (e.getStateChange() == ItemEvent.SELECTED) {
+			int index = random.nextInt(rutasImagenesEstadisticas.length);
+			String ruta = rutasImagenesEstadisticas[index];
+			lblNewLabel_2.setIcon(new ImageIcon(getClass().getResource(ruta)));
+		}
 	};
 	private JLabel lblNombreUsuario;
 
 	public _13_Estadisticas() {
 		setTitle("Estadisticas");
-		  setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		    setBounds(100, 100, 800, 600);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 800, 600);
 
-		    // Carga la imagen de fondo
-		    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
-		    Image imagenFondo = fondoIcon.getImage();
+		// Carga la imagen de fondo
+		ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
+		Image imagenFondo = fondoIcon.getImage();
 
-		    // JPanel anónimo con imagen de fondo
-		    JPanel contentPane = new JPanel() {
-		        @Override
-		        protected void paintComponent(Graphics g) {
-		            super.paintComponent(g);
-		            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
-		        }
-		    };
+		// JPanel anónimo con imagen de fondo
+		JPanel contentPane = new JPanel() {
+			@Override
+			protected void paintComponent(Graphics g) {
+				super.paintComponent(g);
+				g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+			}
+		};
 
-		    contentPane.setLayout(null);
-		    contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		    setContentPane(contentPane);
+		contentPane.setLayout(null);
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
 
 		btnInicio = new JButton("");
 		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
-		
+
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(13, 6, 12);
@@ -115,7 +110,7 @@ public class _13_Estadisticas extends JFrame implements Vista {
 
 		JButton btnNotificaciones = new JButton("");
 		btnNotificaciones.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
-		
+
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(13, 9, -1);
@@ -134,13 +129,13 @@ public class _13_Estadisticas extends JFrame implements Vista {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(9, 10, -1);
 				String usr = miModelo.getUsrActual();
-		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
+				ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
 
-		        btnImagenUsuario.setIcon(fotoPerfil);
-		        btnImagenUsuario.setText(""); // Oculta texto
+				btnImagenUsuario.setIcon(fotoPerfil);
+				btnImagenUsuario.setText(""); // Oculta texto
 
-		        btnImagenUsuario.revalidate();
-		        btnImagenUsuario.repaint();
+				btnImagenUsuario.revalidate();
+				btnImagenUsuario.repaint();
 			}
 		});
 		btnImagenUsuario.setBounds(707, 4, 69, 60);
@@ -213,22 +208,25 @@ public class _13_Estadisticas extends JFrame implements Vista {
 		lblNewLabel_2.setIcon(new ImageIcon(_13_Estadisticas.class.getResource("/img/pie-chart-examplebuena.png")));
 		lblNewLabel_2.setBounds(10, 11, 355, 234);
 		panel.add(lblNewLabel_2);
-		
-		
-	}
-	public void mostrarUsuario() {
-	    // Es crucial ejecutar las actualizaciones de la UI en el EDT
-	   
-	        // Obtenemos el nombre de usuario del modelo
-	        String nombreUsuario = miModelo.getUsrActual();
 
-	        // Comprobamos si no es nulo y si no está vacío (esto es más robusto)
-	        if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
-	            lblNombreUsuario.setText( nombreUsuario); // Puedes añadir un prefijo
-	        } 
-	        
-	    
 	}
+
+	/**
+	 * metodo para mostrar los datos del usuario
+	 */
+	public void mostrarUsuario() {
+		// Es crucial ejecutar las actualizaciones de la UI en el EDT
+
+		// Obtenemos el nombre de usuario del modelo
+		String nombreUsuario = miModelo.getUsrActual();
+
+		// Comprobamos si no es nulo y si no está vacío (esto es más robusto)
+		if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
+			lblNombreUsuario.setText(nombreUsuario); // Puedes añadir un prefijo
+		}
+
+	}
+
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;

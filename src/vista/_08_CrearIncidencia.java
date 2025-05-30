@@ -277,6 +277,9 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 
 		contentPane.add(lblNombreUsuario);
 	}
+	/**
+	 * metodo para mostrar el usuario en el lblnombre usuario en la esquina superior
+	 */
 	public void mostrarUsuario() {
 	    // Es crucial ejecutar las actualizaciones de la UI en el EDT
 	   
