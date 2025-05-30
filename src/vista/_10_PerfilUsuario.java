@@ -195,6 +195,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 									"Error al actualizar las preguntas: Preguntas repetidas.");
 						}
 						if (isDatoActualizado) {
+							miControlador.getFotoPerfil2();
 							JOptionPane.showMessageDialog(null, "Datos actualizados correctamente.");
 						}
 					}
