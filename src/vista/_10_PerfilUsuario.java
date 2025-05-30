@@ -88,6 +88,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(10, 8, -1);
 			}
 		});
+		
 		btnReportarIncidencia_1.setBounds(262, 19, 119, 21);
 		contentPane.add(btnReportarIncidencia_1);
 
@@ -113,6 +114,16 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		txtCampusMatriculado.setColumns(10);
 		txtCampusMatriculado.setBounds(221, 244, 331, 20);
 		contentPane.add(txtCampusMatriculado);
+		txtCampusMatriculado.addMouseListener(new java.awt.event.MouseAdapter() {
+			@Override
+			public void mouseClicked(java.awt.event.MouseEvent e) {
+				if (txtCampusMatriculado.getText().equals("Escriba aquí su campus.")) {
+					txtCampusMatriculado.setText("");
+				}else if(txtCampusMatriculado.getText().equals("")) {
+					txtCampusMatriculado.setText("Escriba aquí su campus.");
+				}
+			}
+		});
 
 		btnFotoPerfil = new JButton("");
 		btnFotoPerfil.setIcon(new ImageIcon(_10_PerfilUsuario.class.getResource("/img/imgPerfilUsuGrande.png")));
@@ -195,6 +206,16 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		txtContraseaPosibilidad.setColumns(10);
 		txtContraseaPosibilidad.setBounds(221, 275, 331, 20);
 		contentPane.add(txtContraseaPosibilidad);
+		txtContraseaPosibilidad.addMouseListener(new java.awt.event.MouseAdapter() {
+			@Override
+			public void mouseClicked(java.awt.event.MouseEvent e) {
+				if (txtContraseaPosibilidad.getText().equals("Contraseña - Posibilidad de ser editada")) {
+					txtContraseaPosibilidad.setText("");
+				}else if(txtContraseaPosibilidad.getText().equals("")) {
+					txtContraseaPosibilidad.setText("Contraseña - Posibilidad de ser editada");
+				}
+			}
+		});
 
 		txtRespuestaEditable1 = new JTextField();
 		txtRespuestaEditable1.setText("Respuesta (1) Editable");
