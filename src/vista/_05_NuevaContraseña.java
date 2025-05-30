@@ -118,9 +118,9 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 		btnConfirmar.setForeground(new Color(0, 0, 0));
 		btnConfirmar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if(!String.valueOf(pwd_1.getPassword()).equals(String.valueOf(pwd_2.getPassword()))) {
+				if (!String.valueOf(pwd_1.getPassword()).equals(String.valueOf(pwd_2.getPassword()))) {
 					lblErrorMsg.setText("Error: Las contraseñas no son iguales.");
-				}else {
+				} else {
 					miControlador.setNewPwd(String.valueOf(pwd_1.getPassword()));
 					miControlador.login(miControlador.getUsrActual(), String.valueOf(pwd_1.getPassword()));
 				}
@@ -134,7 +134,7 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 		pwd_1.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyReleased(KeyEvent e) {
-				actualizarBtnConfirmar(); 
+				actualizarBtnConfirmar();
 			}
 		});
 		pwd_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -151,7 +151,7 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 		pwd_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		pwd_2.setBounds(174, 62, 303, 20);
 		panel.add(pwd_2);
-		
+
 		lblErrorMsg = new JLabel("");
 		lblErrorMsg.setForeground(new Color(255, 0, 0));
 		lblErrorMsg.setBounds(35, 114, 388, 20);
@@ -173,6 +173,9 @@ public class _05_NuevaContraseña extends JFrame implements Vista {
 		this.miControlador = miControlador;
 	}
 
+	/**
+	 * actualiza el boton de confirmar solo si estan rellenos los campos
+	 */
 	private void actualizarBtnConfirmar() {
 		if (String.valueOf(pwd_1.getPassword()).isEmpty() || String.valueOf(pwd_2.getPassword()).isEmpty()) {
 			btnConfirmar.setEnabled(false);
