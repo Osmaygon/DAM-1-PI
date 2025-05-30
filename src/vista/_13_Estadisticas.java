@@ -236,4 +236,9 @@ public class _13_Estadisticas extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
+
+	public void setFoto(ImageIcon foto) {
+		btnImagenUsuario.setIcon(foto);
+
+	}
 }
