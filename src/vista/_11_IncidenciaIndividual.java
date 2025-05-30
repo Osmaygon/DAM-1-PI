@@ -2,6 +2,7 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -24,6 +25,7 @@ import javax.swing.border.EmptyBorder;
 import controlador.Controlador;
 import modelo.Modelo;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 
 
 public class _11_IncidenciaIndividual extends JFrame implements Vista {
@@ -34,8 +36,6 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JButton btnInicio;
-	private JLabel lblEdificio;
-	private JLabel lblCampus;
 	private JPanel panel_1;
 	private JLabel lblIMG;
 	private JTextArea txtDescripcion;
@@ -57,18 +57,31 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	 private JComboBox comboEstado;
 	 private JButton btnEliminar;
 	 private JButton btnModificar;
+	 private JButton btnImagen;
+	 private JLabel lblNombreUsuario;
 
 	public _11_IncidenciaIndividual() {
 		setTitle("IncidenciaIndividual");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 800, 600);
-		contentPane = new JPanel();
-		contentPane.setBackground(new Color(255, 255, 255));
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		 setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		    setBounds(100, 100, 800, 600);
 
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
+		    // Carga la imagen de fondo
+		    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
+		    Image imagenFondo = fondoIcon.getImage();
 
+		    // JPanel anónimo con imagen de fondo
+		    JPanel contentPane = new JPanel() {
+		        @Override
+		        protected void paintComponent(Graphics g) {
+		            super.paintComponent(g);
+		            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+		        }
+		    };
+
+		    contentPane.setLayout(null);
+		    contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		    setContentPane(contentPane);
+		    
 		btnInicio = new JButton("");
 		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
 		btnInicio.addActionListener(new ActionListener() {
@@ -82,7 +95,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		panel = new JPanel();
 		panel.setForeground(new Color(0, 0, 0));
 		panel.setBackground(new Color(192, 192, 192));
-		panel.setBounds(100, 45, 600, 453);
+		panel.setBounds(100, 80, 600, 418);
 		contentPane.add(panel);
 		panel.setLayout(null);
 		
@@ -97,14 +110,6 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		panel.add(panel_1);
 		panel_1.setLayout(null);
 
-		lblCampus = new JLabel("Campus");
-		lblCampus.setBounds(36, 5, 55, 14);
-		panel_1.add(lblCampus);
-
-		lblEdificio = new JLabel("Edificio");
-		lblEdificio.setBounds(138, 5, 44, 14);
-		panel_1.add(lblEdificio);
-
 		lblPiso = new JLabel("Piso");
 		lblPiso.setBounds(229, 5, 34, 14);
 		panel_1.add(lblPiso);
@@ -114,12 +119,12 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 		panel_1.add(lblAula);
 		
 		txtCampus = new JTextField();
-		txtCampus.setBounds(84, 2, 44, 20);
+		txtCampus.setBounds(30, 2, 98, 20);
 		panel_1.add(txtCampus);
 		txtCampus.setColumns(10);
 		
 		txtEdificio = new JTextField();
-		txtEdificio.setBounds(181, 2, 38, 20);
+		txtEdificio.setBounds(138, 2, 81, 20);
 		panel_1.add(txtEdificio);
 		txtEdificio.setColumns(10);
 		
@@ -198,7 +203,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	        });
 			
 		
-		btnModificar.setBounds(509, 509, 142, 23);
+		btnModificar.setBounds(524, 509, 176, 23);
 		contentPane.add(btnModificar);
 
 		JButton btnMisIncidencias = new JButton("");
@@ -218,7 +223,7 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 				miControlador.cambiarVentana(11, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(262, 19, 119, 21);
+		btnReportarIncidencia.setBounds(269, 19, 112, 21);
 		contentPane.add(btnReportarIncidencia);
 		
 		JButton btnNotificaciones = new JButton("");
@@ -228,20 +233,22 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 				miControlador.cambiarVentana(11, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(391, 19, 162, 21);
+		btnNotificaciones.setBounds(401, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
 
-		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(580, 13, 120, 18);
-		contentPane.add(lblNewLabel);
+		lblNombreUsuario = new JLabel("");
+		lblNombreUsuario.setBounds(563, 25, 140, 18);
+		lblNombreUsuario.setHorizontalAlignment(SwingConstants.CENTER);
+		contentPane.add(lblNombreUsuario);
 
-		JButton btnImagen = new JButton("Imagen");
+		btnImagen = new JButton("");
 		btnImagen.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(11, 10, -1);
+			
 			}
 		});
-		btnImagen.setBounds(705, 11, 69, 23);
+		btnImagen.setBounds(707, 4, 69, 60);
 		contentPane.add(btnImagen);
 		
 		btnEliminar = new JButton("Eliminar");
@@ -352,7 +359,18 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	        lblIDincidencia.setEnabled(false);
 	        lblEstado.setEnabled(false);
 	    }
-	
+		public void mostrarUsuario() {
+		    // Es crucial ejecutar las actualizaciones de la UI en el EDT
+		   
+		        // Obtenemos el nombre de usuario del modelo
+		        String nombreUsuario = miModelo.getUsrActual();
+
+		        // Comprobamos si no es nulo y si no está vacío (esto es más robusto)
+		        if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
+		            lblNombreUsuario.setText(nombreUsuario); // Puedes añadir un prefijo
+		        } 
+		    
+		}
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
@@ -361,5 +379,13 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	@Override
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
+	}
+
+
+
+
+	public void setFoto(ImageIcon foto) {
+		btnImagen.setIcon(foto);
+		
 	}
 }
