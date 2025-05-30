@@ -550,6 +550,9 @@ public class _07_MisIncidencias extends JFrame implements Vista {
 			modelo.addRow(fila);
 		}
 	}
+	/**
+	 * metodo para mostrar el usuario en el lblnombre usuario en la esquina superior
+	 */
 	public void mostrarUsuario() {
 	    // Es crucial ejecutar las actualizaciones de la UI en el EDT
 	   

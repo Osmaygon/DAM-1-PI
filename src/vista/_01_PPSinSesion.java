@@ -52,13 +52,13 @@ public class _01_PPSinSesion extends JFrame implements Vista {
 
 		// Crear el JPanel con imagen de fondo directamente
 		contentPane = new JPanel() {
-		    private Image fondo = new ImageIcon(getClass().getResource("/img/fondo1.png")).getImage();
+			private Image fondo = new ImageIcon(getClass().getResource("/img/fondo1.png")).getImage();
 
-		    @Override
-		    protected void paintComponent(Graphics g) {
-		        super.paintComponent(g);
-		        g.drawImage(fondo, 0, 0, getWidth(), getHeight(), this);
-		    }
+			@Override
+			protected void paintComponent(Graphics g) {
+				super.paintComponent(g);
+				g.drawImage(fondo, 0, 0, getWidth(), getHeight(), this);
+			}
 		};
 
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -84,7 +84,8 @@ public class _01_PPSinSesion extends JFrame implements Vista {
 			}
 		});
 		btnMisIncidencias.setBounds(99, 19, 153, 21);
-		contentPane.add(btnMisIncidencias);;
+		contentPane.add(btnMisIncidencias);
+		;
 
 		JButton btnReportarIncidencia = new JButton("");
 		btnReportarIncidencia.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
@@ -94,7 +95,8 @@ public class _01_PPSinSesion extends JFrame implements Vista {
 			}
 		});
 		btnReportarIncidencia.setBounds(262, 19, 112, 21);
-		contentPane.add(btnReportarIncidencia);;
+		contentPane.add(btnReportarIncidencia);
+		;
 
 		JButton btnNotificaciones = new JButton("");
 		btnNotificaciones.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
@@ -116,40 +118,40 @@ public class _01_PPSinSesion extends JFrame implements Vista {
 		 * se muestran los datos de la tabla incidencias de la base de datos
 		 */
 		DefaultTableModel modeloTabla = new DefaultTableModel(
-			    new String[] { "Descripcion", "Fecha", "Likes", "Estado" }, 0) {
-			    @Override
-			    public boolean isCellEditable(int row, int column) {
-			        return false; // Ninguna celda editable
-			    }
-			};
-
-			tableIncidencias = new JTable(modeloTabla);
-
-			// Fondo general transparente (solo detrás de la tabla)
-			tableIncidencias.setOpaque(false);
-			tableIncidencias.setBackground(new Color(0, 0, 0, 0));
-			tableIncidencias.getTableHeader().setOpaque(false);
-			scrollPane.setOpaque(false);
-			scrollPane.getViewport().setOpaque(false);
-
-			// 🔽 Renderer personalizado para que las filas tengan fondo blanco
-			DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
-			renderer.setOpaque(true); 
-			renderer.setBackground(Color.WHITE);
-
-			for (int i = 0; i < tableIncidencias.getColumnCount(); i++) {
-			    tableIncidencias.getColumnModel().getColumn(i).setCellRenderer(renderer);
+				new String[] { "Descripcion", "Fecha", "Likes", "Estado" }, 0) {
+			@Override
+			public boolean isCellEditable(int row, int column) {
+				return false; // Ninguna celda editable
 			}
+		};
 
-			// Listener de doble clic
-			tableIncidencias.addMouseListener(new MouseAdapter() {
-			    @Override
-			    public void mouseClicked(MouseEvent e) {
-			        miControlador.cambiarVentana(1, 3, -1);
-			    }
-			});
+		tableIncidencias = new JTable(modeloTabla);
 
-			scrollPane.setViewportView(tableIncidencias);
+		// Fondo general transparente (solo detrás de la tabla)
+		tableIncidencias.setOpaque(false);
+		tableIncidencias.setBackground(new Color(0, 0, 0, 0));
+		tableIncidencias.getTableHeader().setOpaque(false);
+		scrollPane.setOpaque(false);
+		scrollPane.getViewport().setOpaque(false);
+
+		// 🔽 Renderer personalizado para que las filas tengan fondo blanco
+		DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
+		renderer.setOpaque(true);
+		renderer.setBackground(Color.WHITE);
+
+		for (int i = 0; i < tableIncidencias.getColumnCount(); i++) {
+			tableIncidencias.getColumnModel().getColumn(i).setCellRenderer(renderer);
+		}
+
+		// Listener de doble clic
+		tableIncidencias.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				miControlador.cambiarVentana(1, 3, -1);
+			}
+		});
+
+		scrollPane.setViewportView(tableIncidencias);
 
 		comboCampus = new JComboBox();
 		comboCampus.setModel(new DefaultComboBoxModel(new String[] { "Campus" }));
@@ -195,11 +197,11 @@ public class _01_PPSinSesion extends JFrame implements Vista {
 		lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
 		lblFiltros.setBounds(10, 70, 106, 48);
 		contentPane.add(lblFiltros);
-		
-		
-	} 
+	}
 
-	// Método que carga las incidencias desde la base de datos
+	/**
+	 * Método que carga las incidencias desde la base de datos
+	 */
 	private void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
 		for (String[] fila : miModelo.obtenerIncidenciasSinSesion()) {

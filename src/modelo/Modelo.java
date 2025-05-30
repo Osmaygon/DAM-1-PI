@@ -620,6 +620,12 @@ public class Modelo {
 		return preguntas;
 	}
 
+	/**
+	 * metodo para recoger las respuestas de un unico usuario
+	 * 
+	 * @param usr
+	 * @return
+	 */
 	public String[] getRespuestas(String usr) {
 		String[] respuestas = new String[2];
 		String sql = "SELECT RESPUESTA FROM RELLENAR WHERE USUARIO_CORREO = ?";
@@ -640,6 +646,11 @@ public class Modelo {
 		return respuestas;
 	}
 
+	/**
+	 * metodo para cambiar la contraseña de un usuario
+	 * 
+	 * @param pwd
+	 */
 	public void setNewPwd(String pwd) {
 		String sql = "UPDATE USERS SET PWD = ? WHERE USR = ?";
 		String pwdHash = hashearPwd(pwd);
@@ -652,6 +663,12 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * metodo para recibir todos los datos de una incidencia atraves de un id
+	 * 
+	 * @param id
+	 * @return
+	 */
 	public String[] obtenerIncidenciaPorID(int id) {
 		String[] incidencia = null;
 		String sql = "SELECT id_incidencia,descripcion, estado, campus, edificio,piso,aula,usr,foto  FROM incidencias WHERE id_incidencia = ?";
@@ -676,7 +693,6 @@ public class Modelo {
 					} else {
 						incidencia[8] = null;
 					}
-				
 
 				}
 			}
@@ -688,6 +704,12 @@ public class Modelo {
 		return incidencia;
 	}
 
+	/**
+	 * metodo para borrar una incidencia atraves de su id
+	 * 
+	 * @param idIncidencia
+	 * @return
+	 */
 	public boolean eliminarIncidencia(int idIncidencia) {
 		String sql = "DELETE FROM incidencias WHERE id_incidencia = ?";
 
@@ -706,6 +728,19 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * metodo que actualizar una incidencia y todos sus datos atraves de el id de la
+	 * incidencia
+	 * 
+	 * @param idIncidencia
+	 * @param nuevaDescripcion
+	 * @param nuevoEstado
+	 * @param nuevoCampus
+	 * @param nuevoEdificio
+	 * @param nuevoPiso
+	 * @param nuevoAula
+	 * @return
+	 */
 	public boolean modificarIncidencia(int idIncidencia, String nuevaDescripcion, String nuevoEstado,
 			String nuevoCampus, String nuevoEdificio, String nuevoPiso, String nuevoAula) {
 		String sql = "UPDATE INCIDENCIAS SET DESCRIPCION = ?,  estado = ?,  campus = ?,  edificio = ?,  piso = ?,  aula = ? WHERE ID_INCIDENCIA = ?";
@@ -724,6 +759,11 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * metdo para recoger los campus existentes en las incidencias
+	 * 
+	 * @return
+	 */
 	public String[] obtenerCampus() {
 		List<String> listaCampus = new ArrayList<>();
 
@@ -990,6 +1030,19 @@ public class Modelo {
 		return resultados.toArray(new String[0][]);
 	}
 
+	/**
+	 * metodo usado para recibir los datos de las incidencias con los filtros
+	 * activos
+	 * 
+	 * @param campus
+	 * @param edificio
+	 * @param piso
+	 * @param aula
+	 * @param fecha
+	 * @param estado
+	 * @param tabla
+	 * @return
+	 */
 	public String[][] incidenciasNotificadasFiltradas(String campus, String edificio, String piso, String aula,
 			String fecha, String estado, String tabla) {
 
@@ -1051,6 +1104,17 @@ public class Modelo {
 		return resultados.toArray(new String[0][]);
 	}
 
+	/**
+	 * metodo que crea la incidencia con todos los datos por parametros
+	 * 
+	 * @param campus
+	 * @param edificio
+	 * @param piso
+	 * @param aula
+	 * @param descripcion
+	 * @param imagenFile
+	 * @return
+	 */
 	public boolean crearIncidencia(String campus, String edificio, String piso, String aula, String descripcion,
 			File imagenFile) {
 		// Verificar si se ha seleccionado una imagen
@@ -1177,7 +1241,7 @@ public class Modelo {
 
 				int filasActualizadas = stmt.executeUpdate();
 				if (filasActualizadas > 0) {
-					usrActual = nuevoUsr; // actualizamos el campo interno
+					usrActual = nuevoUsr; // actualizamos el usuario actual
 					return true;
 				}
 			} catch (SQLException e) {
@@ -1205,6 +1269,16 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * metodo para actualizar las preguntas y las respuestas de la tabla rellenar,
+	 * borrando la antigua y creando una nueva para evitar conflictos con las PK y
+	 * FK
+	 * 
+	 * @param idPreguntaAntigua
+	 * @param idPreguntaNueva
+	 * @param nuevaRespuesta
+	 * @return
+	 */
 	public boolean setPreguntaYRespuesta(int idPreguntaAntigua, int idPreguntaNueva, String nuevaRespuesta) {
 		String deleteSql = "DELETE FROM RELLENAR WHERE USUARIO_CORREO = ? AND PREGUNTAS_SEGURIDAD_ID_PREGUNTA = ?";
 		String insertSql = "INSERT INTO RELLENAR (USUARIO_CORREO, PREGUNTAS_SEGURIDAD_ID_PREGUNTA, RESPUESTA) VALUES (?, ?, ?)";
@@ -1229,6 +1303,14 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * metodo que se ejecuta solo cuando queremos cambiar las respuesta y no la
+	 * pregunta y la respuesta
+	 * 
+	 * @param pregunta
+	 * @param respuesta
+	 * @return
+	 */
 	public boolean setRespuestas(int pregunta, String respuesta) {
 
 		String sql = "UPDATE RELLENAR SET RESPUESTA = ? WHERE USUARIO_CORREO = ? AND PREGUNTAS_SEGURIDAD_ID_PREGUNTA = ?";
@@ -1245,6 +1327,12 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * metodo que devuelve el id de la pregunta atraves de su textos
+	 * 
+	 * @param texto
+	 * @return
+	 */
 	public int getIdPreguntaPorTexto(String texto) {
 		String sql = "SELECT ID_PREGUNTA FROM PREGUNTAS_SEGURIDAD WHERE TEXTO_SEGURIDAD = ?";
 		try (var stmt = conexion.prepareStatement(sql)) {
@@ -1260,6 +1348,11 @@ public class Modelo {
 		return -1; // no encontrado
 	}
 
+	/**
+	 * metodo que devuelve todas las preguntas guardadas en la DB
+	 * 
+	 * @return
+	 */
 	public String[] getPreguntasAll() {
 		String[] preguntas = new String[5];
 		String sql = "SELECT texto_seguridad FROM preguntas_seguridad";
@@ -1280,6 +1373,14 @@ public class Modelo {
 		return preguntas;
 	}
 
+	/**
+	 * metodo que se usa al recoger la foto de perfil de un usuario para enseñarla
+	 * en el perfil
+	 * 
+	 * @param imagen
+	 * @param correo
+	 * @return
+	 */
 	public boolean actualizarFotoPerfil(File imagen, String correo) {
 		String sql = "UPDATE USERS SET imagen_opcio = ? WHERE USR = ?";
 		try (FileInputStream fis = new FileInputStream(imagen);
@@ -1295,38 +1396,54 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * metodo que recoge la foto de perfil para incluirla en el boton de perfil de
+	 * cada ventana
+	 * 
+	 * @param correo
+	 * @return
+	 */
 	public ImageIcon getFotoPerfil(String correo) {
-	    String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
-	    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
-	        stmt.setString(1, correo);
-	        try (ResultSet rs = stmt.executeQuery()) {
-	            if (rs.next()) {
-	                byte[] bytes = rs.getBytes("imagen_opcio");
-	                if (bytes != null) {
-	                    // Leer imagen desde los bytes
-	                    BufferedImage img = ImageIO.read(new ByteArrayInputStream(bytes));
-	                    if (img != null) {
-	                        // Escalarla al tamaño deseado del botón
-	                        int width = 69;
-	                        int height = 60;
-	                        Image scaledImg = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
-	                        return new ImageIcon(scaledImg);
-	                    }
-	                }
-	            }
-	        }
-	    } catch (SQLException | IOException e) {
-	        e.printStackTrace();
-	    }
+		String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+		try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+			stmt.setString(1, correo);
+			try (ResultSet rs = stmt.executeQuery()) {
+				if (rs.next()) {
+					byte[] bytes = rs.getBytes("imagen_opcio");
+					if (bytes != null) {
+						// Leer imagen desde los bytes
+						BufferedImage img = ImageIO.read(new ByteArrayInputStream(bytes));
+						if (img != null) {
+							// Escalarla al tamaño deseado del botón
+							int width = 69;
+							int height = 60;
+							Image scaledImg = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+							return new ImageIcon(scaledImg);
+						}
+					}
+				}
+			}
+		} catch (SQLException | IOException e) {
+			e.printStackTrace();
+		}
 
-	    // Imagen por defecto (también la puedes escalar si hace falta)
-	    return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
+		// Imagen por defecto (también la puedes escalar si hace falta)
+		return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
 	}
 
+	/**
+	 * metodo para borrar el usuario activo o actual al cerrar sesion
+	 */
 	public void cerrarSesion() {
 		this.usrActual = null;
 	}
 
+	/**
+	 * Recoge el usuario de una unica incidencia atraves del id de la incidencia
+	 * 
+	 * @param idIncidencia
+	 * @return
+	 */
 	public String getUsuarioDeIncidencia(int idIncidencia) {
 		String usuarioCreador = null;
 		// Asegúrate de que 'NOMBRE_USUARIO' es la columna correcta en tu tabla
@@ -1346,6 +1463,12 @@ public class Modelo {
 		return usuarioCreador;
 	}
 
+	/**
+	 * metodo que suma likes a las incidencias
+	 * 
+	 * @param idIncidencia
+	 * @return
+	 */
 	public boolean sumarLikeAIncidencia(int idIncidencia) {
 		String sql = "UPDATE incidencias SET me_gusta = me_gusta + 1 WHERE id_incidencia = ?";
 
@@ -1359,6 +1482,12 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * metodo para sumar 1 al ranking
+	 * 
+	 * @param idIncidencia
+	 * @return
+	 */
 	public boolean sumarRankingIncidencia(int idIncidencia) {
 		String sql = "UPDATE incidencias SET ranking = ranking + 1 WHERE id_incidencia = ?";
 
@@ -1372,6 +1501,13 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * metodo para marcar en favoritos una incidencia y que se guarde con el usuario
+	 * 
+	 * @param usrActual2
+	 * @param idIncidencia
+	 * @return
+	 */
 	public boolean marcarFavorito(String usrActual2, int idIncidencia) {
 		String insertSql = "INSERT INTO favoritos (usuario_correo, incidencias_id_incidencia) VALUES (?, ?)";
 		String deleteSql = "DELETE FROM favoritos WHERE usuario_correo = ? AND incidencias_id_incidencia = ?";
@@ -1408,6 +1544,13 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * metodo para añadir a notidicar la incidencia seleccionada
+	 * 
+	 * @param usrActual2
+	 * @param idIncidencia
+	 * @return
+	 */
 	public boolean notificarIncidencia(String usrActual2, int idIncidencia) {
 		String insertSql = "INSERT INTO notificar (usuario_correo, incidencias_id_incidencia) VALUES (?, ?)";
 		String deleteSql = "DELETE FROM notificar WHERE usuario_correo = ? AND incidencias_id_incidencia = ?";
@@ -1450,6 +1593,12 @@ public class Modelo {
 		}
 	}
 
+	/**
+	 * metodo que comprueba si el usuario introducido por parametros existe o no
+	 * 
+	 * @param usr
+	 * @return
+	 */
 	public boolean obtenerUsuario(String usr) {
 		boolean existe = false;
 		if (!usr.equalsIgnoreCase(usrActual)) {
@@ -1469,7 +1618,19 @@ public class Modelo {
 		}
 		return existe;
 	}
-	
+
+	/**
+	 * metodo que da la informacion de la tabla del administrador con capacidad de
+	 * añadir los filtros
+	 * 
+	 * @param campus
+	 * @param edificio
+	 * @param piso
+	 * @param aula
+	 * @param fecha
+	 * @param estado
+	 * @return
+	 */
 	public String[][] obtenerIncidenciasFiltradasAdmin(String campus, String edificio, String piso, String aula,
 			String fecha, String estado) {
 		List<String[]> resultados = new ArrayList<>();
@@ -1511,8 +1672,9 @@ public class Modelo {
 
 			ResultSet rs = stmt.executeQuery();
 			while (rs.next()) {
-				resultados.add(new String[] { String.valueOf(rs.getInt("id_incidencia")), rs.getString("usr"),rs.getString("descripcion"),
-						rs.getString("fecha"), String.valueOf(rs.getInt("me_gusta")), rs.getString("estado") });
+				resultados.add(new String[] { String.valueOf(rs.getInt("id_incidencia")), rs.getString("nombre"),
+						rs.getString("descripcion"), rs.getString("fecha"), String.valueOf(rs.getInt("me_gusta")),
+						rs.getString("estado") });
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
