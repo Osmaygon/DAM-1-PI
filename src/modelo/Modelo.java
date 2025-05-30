@@ -673,7 +673,7 @@ public class Modelo {
 					} else {
 						incidencia[8] = null;
 					}
-					incidencia[8] = rs.getString("foto");
+				
 
 				}
 			}
