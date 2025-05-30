@@ -341,7 +341,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 				String fecha = comboFecha.getSelectedItem().toString();
 				String estado = comboEstado.getSelectedItem().toString();
 
-				String[][] incidencias = miControlador.obtenerIncidenciasFiltradas(campus, edificio, piso, aula, fecha,
+				String[][] incidencias = miControlador.obtenerIncidenciasFiltradasAdmin(campus, edificio, piso, aula, fecha,
 						estado);
 
 				DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();

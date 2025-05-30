@@ -79,10 +79,10 @@ public class Controlador {
 		if (!rol.isEmpty()) {
 			actualizarTablas();
 			cargarPerfil(); // Cambiar
-			
 
+		}
 	}
-	}
+
 	public void actualizarTablas() {
 		((_06_PPSesionUsuario) misVistas[6]).mostrarUsuario();
 		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
@@ -92,11 +92,9 @@ public class Controlador {
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
-		
+
 		((_00_Ayuda) misVistas[0]).cargarAyuda();
 	}
-
-
 
 	/**
 	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción
@@ -358,4 +356,12 @@ public class Controlador {
 		String regex = "^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
 		return correo.matches(regex);
 	}
+
+	public String[][] obtenerIncidenciasFiltradasAdmin(String campus, String edificio, String piso, String aula,
+			String fecha, String estado) {
+		
+		return miModelo.obtenerIncidenciasFiltradasAdmin(campus, edificio, piso, aula, fecha, estado);
+	}
+
+	
 }

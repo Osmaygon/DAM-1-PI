@@ -1456,5 +1456,56 @@ public class Modelo {
 		}
 		return existe;
 	}
+	
+	public String[][] obtenerIncidenciasFiltradasAdmin(String campus, String edificio, String piso, String aula,
+			String fecha, String estado) {
+		List<String[]> resultados = new ArrayList<>();
+
+		StringBuilder sql = new StringBuilder(
+				"SELECT id_incidencia, nombre, descripcion, fecha, me_gusta, estado FROM incidencias WHERE 1=1");
+
+		List<String> params = new ArrayList<>();
+
+		if (!"Campus".equals(campus)) {
+			sql.append(" AND campus = ?");
+			params.add(campus);
+		}
+		if (!"Edificio".equals(edificio)) {
+			sql.append(" AND edificio = ?");
+			params.add(edificio);
+		}
+		if (!"Piso".equals(piso)) {
+			sql.append(" AND piso = ?");
+			params.add(piso);
+		}
+		if (!"Aula".equals(aula)) {
+			sql.append(" AND aula = ?");
+			params.add(aula);
+		}
+		if (!"Fecha".equals(fecha)) {
+			sql.append(" AND fecha = ?");
+			params.add(fecha);
+		}
+		if (!"Estado".equals(estado)) {
+			sql.append(" AND estado = ?");
+			params.add(estado);
+		}
+
+		try (PreparedStatement stmt = conexion.prepareStatement(sql.toString())) {
+			for (int i = 0; i < params.size(); i++) {
+				stmt.setString(i + 1, params.get(i));
+			}
+
+			ResultSet rs = stmt.executeQuery();
+			while (rs.next()) {
+				resultados.add(new String[] { String.valueOf(rs.getInt("id_incidencia")), rs.getString("nombre"),rs.getString("descripcion"),
+						rs.getString("fecha"), String.valueOf(rs.getInt("me_gusta")), rs.getString("estado") });
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return resultados.toArray(new String[0][0]);
+	}
 
 }
