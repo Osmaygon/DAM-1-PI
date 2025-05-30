@@ -362,4 +362,12 @@ public class _11_IncidenciaIndividual extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
+
+
+
+
+	public void setFoto(ImageIcon foto) {
+		// TODO Auto-generated method stub
+		
+	}
 }
