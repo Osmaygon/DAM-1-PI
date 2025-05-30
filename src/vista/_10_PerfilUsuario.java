@@ -2,6 +2,7 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -52,13 +53,26 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 
 	public _10_PerfilUsuario() {
 		setTitle("PerfilUsuario");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 800, 600);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		  setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		    setBounds(100, 100, 800, 600);
 
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
+		    // Carga la imagen de fondo
+		    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
+		    Image imagenFondo = fondoIcon.getImage();
+
+		    // JPanel anónimo con imagen de fondo
+		    JPanel contentPane = new JPanel() {
+		        @Override
+		        protected void paintComponent(Graphics g) {
+		            super.paintComponent(g);
+		            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+		        }
+		    };
+
+		    contentPane.setLayout(null);
+		    contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		    setContentPane(contentPane);
+		
 		btnInicio = new JButton("");
 		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
 		
@@ -67,7 +81,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(10, 6, 12);
 			}
 		});
-		btnInicio.setBounds(10, 19, 69, 21);
+		btnInicio.setBounds(80, 19, 69, 21);
 		contentPane.add(btnInicio);
 
 		btnMisIncidencias_1 = new JButton("");
@@ -77,7 +91,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(10, 7, -1);
 			}
 		});
-		btnMisIncidencias_1.setBounds(99, 19, 153, 21);
+		btnMisIncidencias_1.setBounds(165, 19, 153, 21);
 		contentPane.add(btnMisIncidencias_1);
 
 
@@ -88,7 +102,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(10, 8, -1);
 			}
 		});
-		btnReportarIncidencia_1.setBounds(262, 19, 119, 21);
+		btnReportarIncidencia_1.setBounds(340, 19, 112, 21);
 		contentPane.add(btnReportarIncidencia_1);
 
 		btnNotificaciones_1 = new JButton("");
@@ -98,7 +112,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(10, 9, -1);
 			}
 		});
-		btnNotificaciones_1.setBounds(391, 19, 162, 21);
+		btnNotificaciones_1.setBounds(469, 19, 162, 21);
 		contentPane.add(btnNotificaciones_1);
 
 
@@ -230,7 +244,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(10, 1, -1);
 			}
 		});
-		btnCerrarSesion.setBounds(656, 23, 120, 23);
+		btnCerrarSesion.setBounds(654, 19, 120, 23);
 		contentPane.add(btnCerrarSesion);
 	}
 

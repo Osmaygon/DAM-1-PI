@@ -91,6 +91,7 @@ public class Controlador {
 		((_09_Notificaciones) misVistas[9]).mostrarUsuario();
 		((_12_PPSesionAdmin) misVistas[12]).mostrarUsuario();
 		((_13_Estadisticas) misVistas[13]).mostrarUsuario();
+		((_11_IncidenciaIndividual) misVistas[11]).mostrarUsuario();
 		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
 		((_07_MisIncidencias) misVistas[7]).setUsrActual(getUsrActual());
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
@@ -98,7 +99,6 @@ public class Controlador {
 		((_09_Notificaciones) misVistas[9]).cargarIncidenciasDesdeBD();
 		((_12_PPSesionAdmin) misVistas[12]).cargarIncidenciasDesdeBD();
 		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
-
 		((_00_Ayuda) misVistas[0]).cargarAyuda();
 	}
 
