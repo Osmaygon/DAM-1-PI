@@ -3,6 +3,8 @@ package vista;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -19,6 +21,7 @@ import javax.swing.JSeparator;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 import controlador.Controlador;
@@ -60,13 +63,25 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 
 	public _12_PPSesionAdmin() {
 		setTitle("PaginaPrincipalSesionAdmin");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 800, 600);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		   setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		    setBounds(100, 100, 800, 600);
 
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
+		    // Carga la imagen de fondo
+		    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
+		    Image imagenFondo = fondoIcon.getImage();
+
+		    // JPanel anónimo con imagen de fondo
+		    JPanel contentPane = new JPanel() {
+		        @Override
+		        protected void paintComponent(Graphics g) {
+		            super.paintComponent(g);
+		            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+		        }
+		    };
+
+		    contentPane.setLayout(null);
+		    contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		    setContentPane(contentPane);
 
 		btnInicio = new JButton("");
 		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
@@ -98,7 +113,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 				miControlador.cambiarVentana(12, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(262, 19, 119, 21);
+		btnReportarIncidencia.setBounds(269, 19, 112, 21);
 		contentPane.add(btnReportarIncidencia);
 
 		JButton btnNotificaciones = new JButton("");
@@ -108,7 +123,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 				miControlador.cambiarVentana(12, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(391, 19, 162, 21);
+		btnNotificaciones.setBounds(400, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
 
 
@@ -118,14 +133,16 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 				miControlador.cambiarVentana(12, 10, -1);
 			}
 		});
-		btnImagen.setBounds(707, 4, 69, 60);
+		btnImagen.setBounds(707, 0, 69, 60);
 		contentPane.add(btnImagen);
 
 		lblNombreUsuario = new JLabel("");
-		lblNombreUsuario.setBounds(599, 25, 104, 18);
+		lblNombreUsuario.setBounds(563, 25, 140, 18);
+		lblNombreUsuario.setHorizontalAlignment(SwingConstants.CENTER);
 		contentPane.add(lblNombreUsuario);
 
 		scrollPane = new JScrollPane();
+		scrollPane.setOpaque(false);
 		scrollPane.setBounds(0, 134, 650, 427);
 		contentPane.add(scrollPane);
 
@@ -139,6 +156,18 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 				};
 
 				tableIncidencias = new JTable(modeloTabla);
+				tableIncidencias.setOpaque(false);
+				tableIncidencias.setBackground(new Color(0, 0, 0, 0));
+				tableIncidencias.getTableHeader().setOpaque(false);
+				scrollPane.setOpaque(false);
+				scrollPane.getViewport().setOpaque(false);
+				DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
+				renderer.setOpaque(true); 
+				renderer.setBackground(Color.WHITE);
+
+				for (int i = 0; i < tableIncidencias.getColumnCount(); i++) {
+				    tableIncidencias.getColumnModel().getColumn(i).setCellRenderer(renderer);
+				}
 
 				// Oculta la columna ID (columna 0)
 				tableIncidencias.getColumnModel().getColumn(0).setMinWidth(0);
@@ -370,6 +399,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		
 		JPanel panel = new JPanel();
 		panel.setBounds(649, 134, 135, 427);
+		panel.setOpaque(false);
 		contentPane.add(panel);
 		panel.setLayout(null);
 		btnLike = new JButton("");
@@ -477,7 +507,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 				miControlador.cambiarVentana(12, 13, -1);
 			}
 		});
-		btnEstadisticas.setBounds(563, 90, 131, 21);
+		btnEstadisticas.setBounds(649, 102, 131, 21);
 		contentPane.add(btnEstadisticas);
 
 		btnPanelUsr = new JButton("Panel de usuarios");
@@ -486,7 +516,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 				miControlador.cambiarVentana(12, 14, -1);
 			}
 		});
-		btnPanelUsr.setBounds(563, 59, 131, 21);
+		btnPanelUsr.setBounds(649, 70, 131, 21);
 		contentPane.add(btnPanelUsr);
 	}
 
@@ -498,7 +528,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 
 		// Comprobamos si no es nulo y si no está vacío (esto es más robusto)
 		if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
-			lblNombreUsuario.setText("Bienvenido: " + nombreUsuario.toUpperCase()); // Puedes añadir un prefijo
+			lblNombreUsuario.setText(nombreUsuario); // Puedes añadir un prefijo
 		}
   
 	}
