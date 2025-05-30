@@ -112,7 +112,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		contentPane.add(btnNotificaciones);
 
 
-		btnImagen = new JButton("Imagen");
+		btnImagen = new JButton("");
 		btnImagen.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(12, 10, -1);
@@ -121,7 +121,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		btnImagen.setBounds(707, 4, 69, 60);
 		contentPane.add(btnImagen);
 
-		lblNombreUsuario = new JLabel("Nombre de Usuario");
+		lblNombreUsuario = new JLabel("");
 		lblNombreUsuario.setBounds(599, 25, 104, 18);
 		contentPane.add(lblNombreUsuario);
 

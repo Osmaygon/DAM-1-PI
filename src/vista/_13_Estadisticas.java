@@ -55,6 +55,7 @@ public class _13_Estadisticas extends JFrame implements Vista {
 	        lblNewLabel_2.setIcon(new ImageIcon(getClass().getResource(ruta)));
 	    }
 	};
+	private JLabel lblNombreUsuario;
 
 	public _13_Estadisticas() {
 		setTitle("Estadisticas");
@@ -66,45 +67,51 @@ public class _13_Estadisticas extends JFrame implements Vista {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
-		btnInicio = new JButton("Inicio");
+		btnInicio = new JButton("");
+		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
+		
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(13, 12, -1);
+				miControlador.cambiarVentana(9, 6, 12);
 			}
 		});
-		btnInicio.setBounds(10, 23, 120, 23);
+		btnInicio.setBounds(10, 19, 69, 21);
 		contentPane.add(btnInicio);
 
-		btnMisIncidencias = new JButton("Mis Incidencias");
+		JButton btnMisIncidencias = new JButton("");
+		btnMisIncidencias.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/MisIncidencia.png")));
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(13, 7, -1);
+				miControlador.cambiarVentana(9, 7, -1);
 			}
 		});
-		btnMisIncidencias.setBounds(140, 23, 120, 23);
+		btnMisIncidencias.setBounds(99, 19, 153, 21);
 		contentPane.add(btnMisIncidencias);
 
-		btnReportarIncidencia = new JButton("Reportar");
+		JButton btnReportarIncidencia = new JButton("");
+		btnReportarIncidencia.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(13, 8, -1);
+				miControlador.cambiarVentana(9, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(270, 23, 120, 23);
+		btnReportarIncidencia.setBounds(262, 19, 106, 21);
 		contentPane.add(btnReportarIncidencia);
 
-		btnNotificaciones = new JButton("Notificaciones");
+		JButton btnNotificaciones = new JButton("");
+		btnNotificaciones.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
+		
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(13, 9, -1);
+				miControlador.cambiarVentana(9, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(400, 23, 120, 23);
+		btnNotificaciones.setBounds(391, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
 
-		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(569, 25, 104, 18);
-		contentPane.add(lblNewLabel);
+		lblNombreUsuario = new JLabel("");
+		lblNombreUsuario.setBounds(569, 25, 104, 18);
+		contentPane.add(lblNombreUsuario);
 
 		btnImagenUsuario = new JButton("");
 		btnImagenUsuario.addActionListener(new ActionListener() {
@@ -187,7 +194,22 @@ public class _13_Estadisticas extends JFrame implements Vista {
 		
 		
 	}
+	public void mostrarUsuario() {
+	    // Es crucial ejecutar las actualizaciones de la UI en el EDT
+	   
+	        // Obtenemos el nombre de usuario del modelo
+	        String nombreUsuario = miModelo.getUsrActual();
 
+	        // Comprobamos si no es nulo y si no está vacío (esto es más robusto)
+	        if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
+	            lblNombreUsuario.setText("Bienvenido: " + nombreUsuario.toUpperCase()); // Puedes añadir un prefijo
+	        } else {
+	            // Opcional: ¿Qué hacer si no hay usuario logueado o es una cadena vacía?
+	            // Por ejemplo, resetear el texto o mostrar un mensaje por defecto.
+	            lblNombreUsuario.setText("Bienvenido: Invitado");
+	        }
+	    
+	}
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;

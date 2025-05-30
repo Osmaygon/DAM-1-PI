@@ -105,10 +105,23 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 				
 			}
 		});
-		btnImagenUsuario.setIcon(
-				new ImageIcon(_08_CrearIncidencia.class.getResource("/img/istockphoto-1223671392-612x612.png")));
-		btnImagenUsuario.setBounds(697, 4, 54, 60);
+		btnImagenUsuario = new JButton("Imagen");
+		btnImagenUsuario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(8, 10, -1);
+				String usr = miModelo.getUsrActual();
+		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
+
+		        btnImagenUsuario.setIcon(fotoPerfil);
+		        btnImagenUsuario.setText(""); // Oculta texto
+
+		        btnImagenUsuario.revalidate();
+		        btnImagenUsuario.repaint();
+			}
+		});
+		btnImagenUsuario.setBounds(707, 4, 69, 60);
 		contentPane.add(btnImagenUsuario);
+
 
 		lblNombreUsuario = new JLabel("");
 		lblNombreUsuario.setBounds(569, 25, 104, 18);

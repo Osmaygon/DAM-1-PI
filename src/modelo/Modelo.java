@@ -1,8 +1,11 @@
 //Author: Víctor Fernández
 package modelo;
 
+import java.awt.Image;
+import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileReader;
@@ -15,7 +18,6 @@ import java.sql.Date;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -24,6 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
@@ -1293,21 +1296,31 @@ public class Modelo {
 	}
 
 	public ImageIcon getFotoPerfil(String correo) {
-		String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
-		try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
-			stmt.setString(1, correo);
-			try (ResultSet rs = stmt.executeQuery()) {
-				if (rs.next()) {
-					byte[] bytes = rs.getBytes("imagen_opcio");
-					if (bytes != null) {
-						return new ImageIcon(bytes);
-					}
-				}
-			}
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-		return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
+	    String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+	    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+	        stmt.setString(1, correo);
+	        try (ResultSet rs = stmt.executeQuery()) {
+	            if (rs.next()) {
+	                byte[] bytes = rs.getBytes("imagen_opcio");
+	                if (bytes != null) {
+	                    // Leer imagen desde los bytes
+	                    BufferedImage img = ImageIO.read(new ByteArrayInputStream(bytes));
+	                    if (img != null) {
+	                        // Escalarla al tamaño deseado del botón
+	                        int width = 69;
+	                        int height = 60;
+	                        Image scaledImg = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+	                        return new ImageIcon(scaledImg);
+	                    }
+	                }
+	            }
+	        }
+	    } catch (SQLException | IOException e) {
+	        e.printStackTrace();
+	    }
+
+	    // Imagen por defecto (también la puedes escalar si hace falta)
+	    return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
 	}
 
 	public void cerrarSesion() {

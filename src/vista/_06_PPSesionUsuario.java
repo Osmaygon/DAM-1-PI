@@ -131,14 +131,6 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		    public void actionPerformed(ActionEvent e) {
 		        miControlador.cambiarVentana(6, 10, -1);
 
-		        String usr = miModelo.getUsrActual();
-		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
-
-		        btnImagen.setIcon(fotoPerfil);
-		        btnImagen.setText(""); // Oculta texto
-
-		        btnImagen.revalidate();
-		        btnImagen.repaint();
 		    }
 		});
 
@@ -528,6 +520,15 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		}
   
 	}
+//	public void actualizarFotoPerfil() {
+//		btnImagen.setIcon(null);
+//	    String usr = miModelo.getUsrActual();
+//	    ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
+//	    btnImagen.setIcon(fotoPerfil);
+//	    btnImagen.setText("");
+//	    btnImagen.revalidate();
+//	    btnImagen.repaint();
+//	}
 
 	// Método que carga las incidencias desde la base de datos
 	public void cargarIncidenciasDesdeBD() {
