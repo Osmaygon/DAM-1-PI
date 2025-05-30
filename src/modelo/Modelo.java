@@ -1475,7 +1475,7 @@ public class Modelo {
 		List<String[]> resultados = new ArrayList<>();
 
 		StringBuilder sql = new StringBuilder(
-				"SELECT id_incidencia, nombre, descripcion, fecha, me_gusta, estado FROM incidencias WHERE 1=1");
+				"SELECT id_incidencia, USR, descripcion, fecha, me_gusta, estado FROM incidencias WHERE 1=1");
 
 		List<String> params = new ArrayList<>();
 
@@ -1511,7 +1511,7 @@ public class Modelo {
 
 			ResultSet rs = stmt.executeQuery();
 			while (rs.next()) {
-				resultados.add(new String[] { String.valueOf(rs.getInt("id_incidencia")), rs.getString("nombre"),rs.getString("descripcion"),
+				resultados.add(new String[] { String.valueOf(rs.getInt("id_incidencia")), rs.getString("usr"),rs.getString("descripcion"),
 						rs.getString("fecha"), String.valueOf(rs.getInt("me_gusta")), rs.getString("estado") });
 			}
 		} catch (SQLException e) {
