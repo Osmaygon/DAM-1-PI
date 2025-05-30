@@ -2,6 +2,7 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -54,20 +55,33 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		setTitle("PerfilUsuario");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 800, 600);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
-		setContentPane(contentPane);
+		// Carga la imagen de fondo
+		ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
+		Image imagenFondo = fondoIcon.getImage();
+
+		// JPanel anónimo con imagen de fondo
+		JPanel contentPane = new JPanel() {
+			@Override
+			protected void paintComponent(Graphics g) {
+				super.paintComponent(g);
+				g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+			}
+		};
+
 		contentPane.setLayout(null);
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+
 		btnInicio = new JButton("");
 		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
-		
+
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(10, 6, 12);
 			}
 		});
-		btnInicio.setBounds(10, 19, 69, 21);
+		btnInicio.setBounds(80, 19, 69, 21);
 		contentPane.add(btnInicio);
 
 		btnMisIncidencias_1 = new JButton("");
@@ -77,9 +91,8 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(10, 7, -1);
 			}
 		});
-		btnMisIncidencias_1.setBounds(99, 19, 153, 21);
+		btnMisIncidencias_1.setBounds(165, 19, 153, 21);
 		contentPane.add(btnMisIncidencias_1);
-
 
 		btnReportarIncidencia_1 = new JButton("");
 		btnReportarIncidencia_1.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
@@ -89,7 +102,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 			}
 		});
 		
-		btnReportarIncidencia_1.setBounds(262, 19, 119, 21);
+		btnReportarIncidencia_1.setBounds(340, 19, 112, 21);
 		contentPane.add(btnReportarIncidencia_1);
 
 		btnNotificaciones_1 = new JButton("");
@@ -99,9 +112,8 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(10, 9, -1);
 			}
 		});
-		btnNotificaciones_1.setBounds(391, 19, 162, 21);
+		btnNotificaciones_1.setBounds(469, 19, 162, 21);
 		contentPane.add(btnNotificaciones_1);
-
 
 		txtNombreDePerfil = new JTextField();
 		txtNombreDePerfil.setText("Nombre de Perfil - Predefinido (Correo electrónico)");
@@ -157,7 +169,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				String usr = txtNombreDePerfil.getText();
 				String campus = txtCampusMatriculado.getText();
 				String pwd = txtContraseaPosibilidad.getText();
-
+				// comprueba si el correo es valido
 				if (!miControlador.esCorreoValido(usr)) {
 					JOptionPane.showMessageDialog(null,
 							"Correo electrónico incorrecto, introduzca un correo válido para cambiar su nombre de perfil.");
@@ -170,17 +182,20 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 					String resp2 = txtRespuestaEditable2.getText();
 					int id1 = comboBoxPreg1.getSelectedIndex();
 					int id2 = comboBoxPreg2.getSelectedIndex();
-
+					// comprueba si el perfil ha sido actualizado
 					if (isActualizadoperfil) {
-
+						// comprueba si las preguntas son diferentes, si son iguales salta un error
 						if (id1 != id2) {
 							idPregBD = miControlador.getIdPreg();
+							// comprueba si las preguntas son diferentes a las de dentro dela DB si son
+							// diferente llama un metodo en especifico si no solo actualiza la respuesta
 							if (idPregBD[0] != id1) {
 								miControlador.setPregyResp(idPregBD[0] + 1, id1 + 1, resp1);
 							} else {
 								miControlador.setRespuesta(id1 + 1, resp1);
 							}
-
+							// comprueba si las preguntas son diferentes a las de dentro dela DB si son
+							// diferente llama un metodo en especifico si no solo actualiza la respuesta
 							if (idPregBD[1] != id2) {
 								miControlador.setPregyResp(idPregBD[1] + 1, id2 + 1, resp2);
 							} else {
@@ -192,6 +207,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 									"Error al actualizar las preguntas: Preguntas repetidas.");
 						}
 						if (isDatoActualizado) {
+							miControlador.getFotoPerfil2();
 							JOptionPane.showMessageDialog(null, "Datos actualizados correctamente.");
 						}
 					}
@@ -251,7 +267,7 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(10, 1, -1);
 			}
 		});
-		btnCerrarSesion.setBounds(656, 23, 120, 23);
+		btnCerrarSesion.setBounds(654, 19, 120, 23);
 		contentPane.add(btnCerrarSesion);
 	}
 
@@ -265,6 +281,9 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		this.miControlador = miControlador;
 	}
 
+	/**
+	 * metodo para mostrar los datos del usuario
+	 */
 	public void cargarDatosUsuario() {
 		datos = miModelo.obtenerDatosPerfil(); // usr, campus
 		txtNombreDePerfil.setText(datos[0]);
@@ -278,8 +297,11 @@ public class _10_PerfilUsuario extends JFrame implements Vista {
 		}
 	}
 
+	/**
+	 * metodo para mostrar los datos de las preguntas del usuariuo actual
+	 */
 	public void cargarPregYResp() {
-		datosPreg = miControlador.getPreguntasAll(); 
+		datosPreg = miControlador.getPreguntasAll();
 		comboBoxPreg1.setModel(new DefaultComboBoxModel<>(datosPreg));
 		comboBoxPreg2.setModel(new DefaultComboBoxModel<>(datosPreg));
 		idpregs = miControlador.getIdPreg();

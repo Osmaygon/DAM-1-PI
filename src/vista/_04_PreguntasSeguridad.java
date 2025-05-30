@@ -123,6 +123,7 @@ public class _04_PreguntasSeguridad extends JFrame implements Vista {
 		btnAyuda = new JButton("Ayuda");
 		btnAyuda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				miControlador.actualizarTablas();
 				miControlador.cambiarVentana(4, 0, -1);
 			}
 		});

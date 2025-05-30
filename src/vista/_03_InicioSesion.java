@@ -179,7 +179,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		btnIniciarSesion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String correo = txtCorreo.getText();
-				if(!miControlador.esCorreoValido(correo)) {
+				if (!miControlador.esCorreoValido(correo)) {
 					lblRespuesta.setText("Correo electrónico erróneo.");
 				} else {
 					miControlador.login(txtCorreo.getText(), String.valueOf(pwdLogin.getPassword()));
@@ -187,7 +187,6 @@ public class _03_InicioSesion extends JFrame implements Vista {
 				}
 			}
 
-			
 		});
 		btnIniciarSesion.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnIniciarSesion.setBounds(184, 250, 143, 23);
@@ -344,7 +343,7 @@ public class _03_InicioSesion extends JFrame implements Vista {
 		}
 
 	}
-	
+
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;
@@ -355,9 +354,13 @@ public class _03_InicioSesion extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
-	
+
+	/**
+	 * metodo que llama a otro metodo solo cuando pulsas el boton de iniciar sesion
+	 * se ejecuta este metodo
+	 */
 	public void foto() {
 		miControlador.getFotoPerfil2();
 	}
-	
+
 }

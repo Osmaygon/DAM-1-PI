@@ -69,7 +69,6 @@ public class _02_Registro extends JFrame implements Vista {
 	private JButton btnVerCerrado2;
 	private JButton btnVerAbierto1;
 	private JButton btnVerAbierto2;
-	
 
 	/**
 	 * metodo para actualizar el boton de registrarse para que salga en enabled
@@ -116,8 +115,7 @@ public class _02_Registro extends JFrame implements Vista {
 				miControlador.cambiarVentana(2, 1, -1);
 			}
 		});
-		
-		
+
 		btnInicio.setBounds(10, 11, 142, 23);
 		contentPane.add(btnInicio);
 
@@ -243,7 +241,6 @@ public class _02_Registro extends JFrame implements Vista {
 		btnVerCerrado2.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnVerCerrado2.setBounds(487, 90, 89, 33);
 		panel.add(btnVerCerrado2);
-		
 
 		comboBoxPregunta2 = new JComboBox();
 		comboBoxPregunta2.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -411,7 +408,7 @@ public class _02_Registro extends JFrame implements Vista {
 		lblError.setBounds(174, 259, 245, 23);
 		lblError.setHorizontalAlignment(SwingConstants.CENTER);
 		panel.add(lblError);
-		
+
 		btnVerAbierto1 = new JButton("");
 		btnVerAbierto1.setBounds(487, 59, 89, 30);
 		panel.add(btnVerAbierto1);
@@ -426,7 +423,7 @@ public class _02_Registro extends JFrame implements Vista {
 		btnVerAbierto1.setForeground(new Color(255, 255, 255));
 		btnVerAbierto1.setBackground(Color.WHITE);
 		btnVerAbierto1.setBorderPainted(false);
-		
+
 		btnVerAbierto2 = new JButton("");
 		btnVerAbierto2.setBounds(487, 93, 89, 30);
 		panel.add(btnVerAbierto2);
@@ -441,8 +438,7 @@ public class _02_Registro extends JFrame implements Vista {
 				btnVerCerrado2.setVisible(true);
 			}
 		});
-		
-		
+
 		btnVerAbierto2.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/Ver2.jpg")));
 		btnVerAbierto1.setVisible(false);
 
@@ -450,8 +446,7 @@ public class _02_Registro extends JFrame implements Vista {
 		lblFoto.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/CampusUE.jpg")));
 		lblFoto.setBounds(0, 0, 800, 600);
 		contentPane.add(lblFoto);
-		
-		
+
 	}
 
 	@Override
@@ -469,6 +464,9 @@ public class _02_Registro extends JFrame implements Vista {
 		actualizarPreguntasComboBox();
 	}
 
+	/**
+	 * metodo que actualiza los combobox con la DB
+	 */
 	public void actualizarPreguntasComboBox() {
 		comboBoxPregunta1.setModel(new DefaultComboBoxModel<>(preguntas));
 		comboBoxPregunta2.setModel(new DefaultComboBoxModel<>(preguntas));

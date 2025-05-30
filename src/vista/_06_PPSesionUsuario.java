@@ -26,6 +26,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.SwingConstants;
 
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 import controlador.Controlador;
@@ -65,26 +66,26 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	private JLabel lblNombreUsuario;
 
 	public _06_PPSesionUsuario() {
-	    setTitle("PaginaPrincipalSesionUsuario");
-	    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-	    setBounds(100, 100, 800, 600);
+		setTitle("PaginaPrincipalSesionUsuario");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 800, 600);
 
-	    // Carga la imagen de fondo
-	    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo.png")); // cambia la ruta
-	    Image imagenFondo = fondoIcon.getImage();
+		// Carga la imagen de fondo
+		ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
+		Image imagenFondo = fondoIcon.getImage();
 
-	    // JPanel anónimo con imagen de fondo
-	    JPanel contentPane = new JPanel() {
-	        @Override
-	        protected void paintComponent(Graphics g) {
-	            super.paintComponent(g);
-	            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
-	        }
-	    };
+		// JPanel anónimo con imagen de fondo
+		JPanel contentPane = new JPanel() {
+			@Override
+			protected void paintComponent(Graphics g) {
+				super.paintComponent(g);
+				g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+			}
+		};
 
-	    contentPane.setLayout(null);
-	    contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-	    setContentPane(contentPane);
+		contentPane.setLayout(null);
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
 
 		btnInicio = new JButton("");
 		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
@@ -113,7 +114,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(6, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(262, 19, 119, 21);
+		btnReportarIncidencia.setBounds(270, 19, 113, 21);
 		contentPane.add(btnReportarIncidencia);
 
 		JButton btnNotificaciones = new JButton("");
@@ -123,36 +124,28 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(6, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(391, 19, 162, 21);
+		btnNotificaciones.setBounds(401, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
 
-		btnImagen = new JButton("Imagen");
+		btnImagen = new JButton("");
 		btnImagen.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
-		        miControlador.cambiarVentana(6, 10, -1);
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(6, 10, -1);
 
-		        String usr = miModelo.getUsrActual();
-		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
-
-		        btnImagen.setIcon(fotoPerfil);
-		        btnImagen.setText(""); // Oculta texto
-
-		        btnImagen.revalidate();
-		        btnImagen.repaint();
-		    }
+			}
 		});
 
 		btnImagen.setBounds(707, 0, 69, 60);
 		contentPane.add(btnImagen);
 
 		lblNombreUsuario = new JLabel();
-		lblNombreUsuario.setBounds(599, 25, 104, 18);
-
+		lblNombreUsuario.setBounds(563, 25, 140, 18);
+		lblNombreUsuario.setHorizontalAlignment(SwingConstants.CENTER);
 		contentPane.add(lblNombreUsuario);
 
 		scrollPane = new JScrollPane();
 		scrollPane.setBounds(0, 134, 650, 427);
-		
+
 		scrollPane.setOpaque(false);
 		scrollPane.getViewport().setOpaque(false);
 		scrollPane.setBorder(null);
@@ -178,6 +171,18 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		};
 
 		tableIncidencias = new JTable(modeloTabla);
+		tableIncidencias.setOpaque(false);
+		tableIncidencias.setBackground(new Color(0, 0, 0, 0));
+		tableIncidencias.getTableHeader().setOpaque(false);
+		scrollPane.setOpaque(false);
+		scrollPane.getViewport().setOpaque(false);
+		DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
+		renderer.setOpaque(true);
+		renderer.setBackground(Color.WHITE);
+
+		for (int i = 0; i < tableIncidencias.getColumnCount(); i++) {
+			tableIncidencias.getColumnModel().getColumn(i).setCellRenderer(renderer);
+		}
 
 		// Oculta la columna ID (columna 0)
 		tableIncidencias.getColumnModel().getColumn(0).setMinWidth(0);
@@ -211,6 +216,9 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				cargarCampus();
 			}
 
+			/**
+			 * metodo para cargar el campus en los filtros
+			 */
 			private void cargarCampus() {
 				comboCampus.removeAllItems();
 				comboCampus.addItem("Campus");
@@ -239,6 +247,9 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				cargarEdificio();
 			}
 
+			/**
+			 * metodo para cargar el edificio en los filtros
+			 */
 			private void cargarEdificio() {
 				comboEdificio.removeAllItems();
 				comboEdificio.addItem("Edificio");
@@ -267,6 +278,9 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				cargarPiso();
 			}
 
+			/**
+			 * metodo para cargar el piso en los filtros
+			 */
 			private void cargarPiso() {
 				comboPiso.removeAllItems();
 				comboPiso.addItem("Piso");
@@ -295,6 +309,9 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				cargarAula();
 			}
 
+			/**
+			 * metodo para cargar el aula en los filtros
+			 */
 			private void cargarAula() {
 				comboAula.removeAllItems();
 				comboAula.addItem("Aula");
@@ -323,6 +340,9 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				cargarFecha();
 			}
 
+			/**
+			 * metodo para cargar la fecha en los filtros
+			 */
 			private void cargarFecha() {
 				comboFecha.removeAllItems();
 				comboFecha.addItem("Fecha");
@@ -351,6 +371,9 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				cargarEstado();
 			}
 
+			/**
+			 * metodo para cargar el estado en los filtros
+			 */
 			private void cargarEstado() {
 				comboEstado.removeAllItems();
 				comboEstado.addItem("Estado");
@@ -409,6 +432,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 
 		JPanel panel = new JPanel();
 		panel.setBounds(649, 134, 135, 427);
+		panel.setOpaque(false);
 		contentPane.add(panel);
 		panel.setLayout(null);
 		btnLike = new JButton("");
@@ -509,14 +533,15 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 			}
 		});
 
-			
-		
 		btnEstado.setBounds(32, 299, 65, 60);
 		panel.add(btnEstado);
 		btnEstado.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Estado.png")));
 	}
 
-	public void mostrarUsuario() { 
+	/**
+	 * metodo para mostrar el usuario en el lblnombre usuario en la esquina superior
+	 */
+	public void mostrarUsuario() {
 		// Es crucial ejecutar las actualizaciones de la UI en el EDT
 
 		// Obtenemos el nombre de usuario del modelo
@@ -524,10 +549,19 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 
 		// Comprobamos si no es nulo y si no está vacío (esto es más robusto)
 		if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
-			lblNombreUsuario.setText("Bienvenido: " + nombreUsuario.toUpperCase()); // Puedes añadir un prefijo
+			lblNombreUsuario.setText(nombreUsuario); // Puedes añadir un prefijo
 		}
-  
+
 	}
+//	public void actualizarFotoPerfil() {
+//		btnImagen.setIcon(null);
+//	    String usr = miModelo.getUsrActual();
+//	    ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
+//	    btnImagen.setIcon(fotoPerfil);
+//	    btnImagen.setText("");
+//	    btnImagen.revalidate();
+//	    btnImagen.repaint();
+//	}
 
 	// Método que carga las incidencias desde la base de datos
 	public void cargarIncidenciasDesdeBD() {
@@ -547,7 +581,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	public void setControlador(Controlador miControlador) {
 		this.miControlador = miControlador;
 	}
-	
+
 	public void setFoto(ImageIcon foto) {
 		btnImagen.setIcon(foto);
 	}
