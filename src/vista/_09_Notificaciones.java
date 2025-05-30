@@ -3,6 +3,8 @@ package vista;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
@@ -16,8 +18,11 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JSeparator;
 import javax.swing.JTable;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 import controlador.Controlador;
@@ -51,16 +56,31 @@ public class _09_Notificaciones extends JFrame implements Vista {
 	private JButton btnEstado;
 	private JButton btnImagen;
 	private JLabel lblNombreUsuario;
+	private JSeparator separator;
+	private JSeparator separator_1;
+	private JSeparator separator_2;
 
 	public _09_Notificaciones() {
 		setTitle("Notificaciones");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 800, 600);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		 setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		    setBounds(100, 100, 800, 600);
 
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
+		    // Carga la imagen de fondo
+		    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
+		    Image imagenFondo = fondoIcon.getImage();
+
+		    // JPanel anónimo con imagen de fondo
+		    JPanel contentPane = new JPanel() {
+		        @Override
+		        protected void paintComponent(Graphics g) {
+		            super.paintComponent(g);
+		            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+		        }
+		    };
+
+		    contentPane.setLayout(null);
+		    contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		    setContentPane(contentPane);
 		btnInicio = new JButton("");
 		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
 		
@@ -81,7 +101,15 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		});
 		btnMisIncidencias.setBounds(99, 19, 153, 21);
 		contentPane.add(btnMisIncidencias);
-
+		
+		separator = new JSeparator();
+		separator.setBounds(0, 62, 784, 2);
+		contentPane.add(separator);
+		
+		separator_1 = new JSeparator();
+		separator_1.setOrientation(SwingConstants.VERTICAL);
+		separator_1.setBounds(649, 134, 10, 427);
+		contentPane.add(separator_1);
 
 		JButton btnReportarIncidencia = new JButton("");
 		btnReportarIncidencia.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
@@ -90,7 +118,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 				miControlador.cambiarVentana(9, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(262, 19, 119, 21);
+		btnReportarIncidencia.setBounds(275, 19, 106, 21);
 		contentPane.add(btnReportarIncidencia);
 
 		JButton btnNotificaciones = new JButton("");
@@ -101,10 +129,10 @@ public class _09_Notificaciones extends JFrame implements Vista {
 				miControlador.cambiarVentana(9, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(391, 19, 162, 21);
+		btnNotificaciones.setBounds(400, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
 
-		btnImagen = new JButton("Imagen");
+		btnImagen = new JButton("");
 		btnImagen.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(9, 10, -1);
@@ -118,17 +146,17 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		        btnImagen.repaint();
 			}
 		});
-		btnImagen.setBounds(707, 4, 69, 60);
+		btnImagen.setBounds(707, 0, 69, 60);
 		contentPane.add(btnImagen);
 
 		lblNombreUsuario = new JLabel();
-		lblNombreUsuario.setBounds(599, 25, 104, 18);
-
+		lblNombreUsuario.setBounds(563, 25, 140, 18);
+		lblNombreUsuario.setHorizontalAlignment(SwingConstants.CENTER);
 
 		contentPane.add(lblNombreUsuario);
 
 		scrollPane = new JScrollPane();
-		scrollPane.setBounds(24, 122, 650, 441);
+		scrollPane.setBounds(0, 134, 650, 427);
 		contentPane.add(scrollPane);
 
 		DefaultTableModel modeloTabla = new DefaultTableModel(
@@ -139,7 +167,19 @@ public class _09_Notificaciones extends JFrame implements Vista {
 				        return false; // Hace que ninguna celda sea editable
 				    }
 				};
+				tableIncidencias = new JTable(modeloTabla);
+				tableIncidencias.setOpaque(false);
+				tableIncidencias.setBackground(new Color(0, 0, 0, 0));
+				tableIncidencias.getTableHeader().setOpaque(false);
+				scrollPane.setOpaque(false);
+				scrollPane.getViewport().setOpaque(false);
+				DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
+				renderer.setOpaque(true); 
+				renderer.setBackground(Color.WHITE);
 
+				for (int i = 0; i < tableIncidencias.getColumnCount(); i++) {
+				    tableIncidencias.getColumnModel().getColumn(i).setCellRenderer(renderer);
+				}
 				tableIncidencias = new JTable(modeloTabla);
 
 				// Oculta la columna ID (columna 0)
@@ -167,7 +207,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		comboCampus = new JComboBox();
 		comboCampus.setModel(new DefaultComboBoxModel(new String[] { "Campus" }));
 		comboCampus.setToolTipText("Campus");
-		comboCampus.setBounds(165, 60, 87, 21);
+		comboCampus.setBounds(140, 70, 87, 21);
 		contentPane.add(comboCampus);
 		comboCampus.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
 			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
@@ -195,7 +235,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		comboEdificio = new JComboBox();
 		comboEdificio.setModel(new DefaultComboBoxModel(new String[] { "Edificio" }));
 		comboEdificio.setToolTipText("Campus");
-		comboEdificio.setBounds(165, 91, 87, 21);
+		comboEdificio.setBounds(140, 102, 87, 21);
 		contentPane.add(comboEdificio);
 		comboEdificio.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
 			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
@@ -223,7 +263,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		comboPiso = new JComboBox();
 		comboPiso.setModel(new DefaultComboBoxModel(new String[] { "Piso" }));
 		comboPiso.setToolTipText("Campus");
-		comboPiso.setBounds(262, 60, 87, 21);
+		comboPiso.setBounds(270, 70, 87, 21);
 		contentPane.add(comboPiso);
 		comboPiso.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
 			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
@@ -251,7 +291,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		comboAula = new JComboBox();
 		comboAula.setModel(new DefaultComboBoxModel(new String[] { "Aula" }));
 		comboAula.setToolTipText("Campus");
-		comboAula.setBounds(262, 91, 87, 21);
+		comboAula.setBounds(270, 102, 87, 21);
 		contentPane.add(comboAula);
 		comboAula.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
 			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
@@ -279,7 +319,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		comboFecha = new JComboBox();
 		comboFecha.setModel(new DefaultComboBoxModel(new String[] { "Fecha" }));
 		comboFecha.setToolTipText("Campus");
-		comboFecha.setBounds(359, 60, 87, 21);
+		comboFecha.setBounds(400, 70, 87, 21);
 		contentPane.add(comboFecha);
 		comboFecha.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
 			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
@@ -307,7 +347,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		comboEstado = new JComboBox();
 		comboEstado.setModel(new DefaultComboBoxModel(new String[] { "Estado" }));
 		comboEstado.setToolTipText("Campus");
-		comboEstado.setBounds(359, 91, 87, 21);
+		comboEstado.setBounds(400, 102, 87, 21);
 		contentPane.add(comboEstado);
 		comboEstado.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
 			public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent e) {
@@ -355,22 +395,23 @@ public class _09_Notificaciones extends JFrame implements Vista {
 			}
 		});
 		JPanel panel = new JPanel();
-		panel.setBounds(649, 61, 135, 500);
+		panel.setBounds(649, 134, 135, 427);
+		panel.setOpaque(false);
 		contentPane.add(panel);
 		panel.setLayout(null);
 		
-		btnAplicar.setBounds(456, 91, 85, 21);
+		btnAplicar.setBounds(649, 75, 104, 41);
 		contentPane.add(btnAplicar);
 
 		comboFavoritos = new JComboBox();
 		comboFavoritos.setModel(new DefaultComboBoxModel(new String[] { "Notificar", "Favoritos" }));
 		comboFavoritos.setToolTipText("Campus");
-		comboFavoritos.setBounds(456, 60, 87, 21);
+		comboFavoritos.setBounds(517, 70, 87, 21);
 		contentPane.add(comboFavoritos);
 
 		lblFiltros = new JLabel("Filtros");
 		lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
-		lblFiltros.setBounds(43, 56, 106, 48);
+		lblFiltros.setBounds(10, 70, 106, 48);
 		contentPane.add(lblFiltros);
 
 		btnLike = new JButton("");
@@ -397,7 +438,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 			    }
 			});
 		btnLike.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Like.png")));
-		btnLike.setBounds(32, 115, 65, 60);
+		btnLike.setBounds(32, 45, 65, 60);
 		panel.add(btnLike);
 		btnLike.setBackground(new Color(240, 240, 240));
 		btnFav = new JButton("");
@@ -426,7 +467,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		        }
 		    }
 		});
-		btnFav.setBounds(32, 205, 65, 60);
+		btnFav.setBounds(32, 133, 65, 60);
 		panel.add(btnFav);
 		btnFav.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Favorito.png")));
 		
@@ -453,7 +494,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		    }
 		});
 		btnNotificar.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificar.png")));
-		btnNotificar.setBounds(32, 295, 65, 60);
+		btnNotificar.setBounds(32, 217, 65, 60);
 		panel.add(btnNotificar);
 
 		btnEstado = new JButton("");
@@ -481,7 +522,7 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		});
 			
 		
-		btnEstado.setBounds(32, 386, 65, 60);
+		btnEstado.setBounds(32, 309, 65, 60);
 		panel.add(btnEstado);
 		btnEstado.setIcon(new ImageIcon(_01_PPSinSesion.class.getResource("/img/Estado.png")));
 	}
@@ -523,12 +564,8 @@ public class _09_Notificaciones extends JFrame implements Vista {
 
 	        // Comprobamos si no es nulo y si no está vacío (esto es más robusto)
 	        if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
-	            lblNombreUsuario.setText("Bienvenido: " + nombreUsuario.toUpperCase()); // Puedes añadir un prefijo
-	        } else {
-	            // Opcional: ¿Qué hacer si no hay usuario logueado o es una cadena vacía?
-	            // Por ejemplo, resetear el texto o mostrar un mensaje por defecto.
-	            lblNombreUsuario.setText("Bienvenido: Invitado");
-	        }
+	            lblNombreUsuario.setText(nombreUsuario); // Puedes añadir un prefijo
+	        } 
 	    
 	}
 	@Override

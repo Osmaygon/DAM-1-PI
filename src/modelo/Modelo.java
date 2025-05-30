@@ -1,8 +1,11 @@
 //Author: Víctor Fernández
 package modelo;
 
+import java.awt.Image;
+import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileReader;
@@ -15,7 +18,6 @@ import java.sql.Date;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -24,6 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
@@ -673,7 +676,7 @@ public class Modelo {
 					} else {
 						incidencia[8] = null;
 					}
-					incidencia[8] = rs.getString("foto");
+				
 
 				}
 			}
@@ -1099,13 +1102,27 @@ public class Modelo {
 	 * @return
 	 */
 	public ImageIcon imagenPerfil() {
-		String ruta = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
-		File imgFile = new File(ruta);
-		if (imgFile.exists()) {
-			return new ImageIcon(ruta);
-		} else {
-			return new ImageIcon(getClass().getResource("/img/CampusUE.jpg")); // Imagen por defecto
+
+		String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+
+		try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+			ps.setString(1, usrActual);
+			ResultSet rs = ps.executeQuery();
+
+			if (rs.next()) {
+				byte[] imgBytes = rs.getBytes("imagen_opcio");
+				if (imgBytes != null && imgBytes.length > 0) {
+					return new ImageIcon(imgBytes);
+				} else {
+					System.err.println("No hay imagen almacenada para el usuario.");
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
 		}
+
+		// Imagen por defecto si no hay imagen en BD o hubo error
+		return new ImageIcon(getClass().getResource("/img/CampusUE.jpg"));
 	}
 
 	/**
@@ -1279,21 +1296,31 @@ public class Modelo {
 	}
 
 	public ImageIcon getFotoPerfil(String correo) {
-		String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
-		try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
-			stmt.setString(1, correo);
-			try (ResultSet rs = stmt.executeQuery()) {
-				if (rs.next()) {
-					byte[] bytes = rs.getBytes("imagen_opcio");
-					if (bytes != null) {
-						return new ImageIcon(bytes);
-					}
-				}
-			}
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-		return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
+	    String sql = "SELECT imagen_opcio FROM USERS WHERE USR = ?";
+	    try (PreparedStatement stmt = conexion.prepareStatement(sql)) {
+	        stmt.setString(1, correo);
+	        try (ResultSet rs = stmt.executeQuery()) {
+	            if (rs.next()) {
+	                byte[] bytes = rs.getBytes("imagen_opcio");
+	                if (bytes != null) {
+	                    // Leer imagen desde los bytes
+	                    BufferedImage img = ImageIO.read(new ByteArrayInputStream(bytes));
+	                    if (img != null) {
+	                        // Escalarla al tamaño deseado del botón
+	                        int width = 69;
+	                        int height = 60;
+	                        Image scaledImg = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+	                        return new ImageIcon(scaledImg);
+	                    }
+	                }
+	            }
+	        }
+	    } catch (SQLException | IOException e) {
+	        e.printStackTrace();
+	    }
+
+	    // Imagen por defecto (también la puedes escalar si hace falta)
+	    return new ImageIcon(getClass().getResource("/img/imgPerfilUsuGrande.png"));
 	}
 
 	public void cerrarSesion() {
@@ -1441,6 +1468,57 @@ public class Modelo {
 
 		}
 		return existe;
+	}
+	
+	public String[][] obtenerIncidenciasFiltradasAdmin(String campus, String edificio, String piso, String aula,
+			String fecha, String estado) {
+		List<String[]> resultados = new ArrayList<>();
+
+		StringBuilder sql = new StringBuilder(
+				"SELECT id_incidencia, USR, descripcion, fecha, me_gusta, estado FROM incidencias WHERE 1=1");
+
+		List<String> params = new ArrayList<>();
+
+		if (!"Campus".equals(campus)) {
+			sql.append(" AND campus = ?");
+			params.add(campus);
+		}
+		if (!"Edificio".equals(edificio)) {
+			sql.append(" AND edificio = ?");
+			params.add(edificio);
+		}
+		if (!"Piso".equals(piso)) {
+			sql.append(" AND piso = ?");
+			params.add(piso);
+		}
+		if (!"Aula".equals(aula)) {
+			sql.append(" AND aula = ?");
+			params.add(aula);
+		}
+		if (!"Fecha".equals(fecha)) {
+			sql.append(" AND fecha = ?");
+			params.add(fecha);
+		}
+		if (!"Estado".equals(estado)) {
+			sql.append(" AND estado = ?");
+			params.add(estado);
+		}
+
+		try (PreparedStatement stmt = conexion.prepareStatement(sql.toString())) {
+			for (int i = 0; i < params.size(); i++) {
+				stmt.setString(i + 1, params.get(i));
+			}
+
+			ResultSet rs = stmt.executeQuery();
+			while (rs.next()) {
+				resultados.add(new String[] { String.valueOf(rs.getInt("id_incidencia")), rs.getString("usr"),rs.getString("descripcion"),
+						rs.getString("fecha"), String.valueOf(rs.getInt("me_gusta")), rs.getString("estado") });
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return resultados.toArray(new String[0][0]);
 	}
 
 }

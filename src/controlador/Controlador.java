@@ -19,6 +19,7 @@ import vista._09_Notificaciones;
 import vista._10_PerfilUsuario;
 import vista._11_IncidenciaIndividual;
 import vista._12_PPSesionAdmin;
+import vista._13_Estadisticas;
 import vista._14_PanelModificacion;
 
 public class Controlador {
@@ -79,12 +80,18 @@ public class Controlador {
 		if (!rol.isEmpty()) {
 			actualizarTablas();
 			cargarPerfil(); // Cambiar
-			
 
+		}
 	}
-	}
+
 	public void actualizarTablas() {
 		((_06_PPSesionUsuario) misVistas[6]).mostrarUsuario();
+		((_07_MisIncidencias) misVistas[7]).mostrarUsuario();
+		((_08_CrearIncidencia) misVistas[8]).mostrarUsuario();
+		((_09_Notificaciones) misVistas[9]).mostrarUsuario();
+		((_12_PPSesionAdmin) misVistas[12]).mostrarUsuario();
+		((_13_Estadisticas) misVistas[13]).mostrarUsuario();
+		((_11_IncidenciaIndividual) misVistas[11]).mostrarUsuario();
 		((_06_PPSesionUsuario) misVistas[6]).cargarIncidenciasDesdeBD();
 		((_07_MisIncidencias) misVistas[7]).setUsrActual(getUsrActual());
 		((_07_MisIncidencias) misVistas[7]).cargarIncidenciasDesdeBD();
@@ -94,8 +101,6 @@ public class Controlador {
 		((_14_PanelModificacion) misVistas[14]).cargarUsuariosDesdeBD();
 		((_00_Ayuda) misVistas[0]).cargarAyuda();
 	}
-
-
 
 	/**
 	 * Aplica un filtro en la vista de notificaciones dependiendo de la opción
@@ -165,6 +170,8 @@ public class Controlador {
 		((_07_MisIncidencias) misVistas[7]).setFoto(foto);
 		((_08_CrearIncidencia) misVistas[8]).setFoto(foto);
 		((_09_Notificaciones) misVistas[9]).setFoto(foto);
+		((_12_PPSesionAdmin) misVistas[12]).setFoto(foto);
+		((_11_IncidenciaIndividual) misVistas[11]).setFoto(foto);
 	}
 
 	public String[] getPreguntasSeguridad(String usr) {
@@ -356,4 +363,12 @@ public class Controlador {
 		String regex = "^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
 		return correo.matches(regex);
 	}
+
+	public String[][] obtenerIncidenciasFiltradasAdmin(String campus, String edificio, String piso, String aula,
+			String fecha, String estado) {
+		
+		return miModelo.obtenerIncidenciasFiltradasAdmin(campus, edificio, piso, aula, fecha, estado);
+	}
+
+	
 }

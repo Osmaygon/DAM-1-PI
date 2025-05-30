@@ -2,6 +2,8 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
@@ -16,6 +18,7 @@ import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import controlador.Controlador;
@@ -55,66 +58,92 @@ public class _13_Estadisticas extends JFrame implements Vista {
 	        lblNewLabel_2.setIcon(new ImageIcon(getClass().getResource(ruta)));
 	    }
 	};
+	private JLabel lblNombreUsuario;
 
 	public _13_Estadisticas() {
 		setTitle("Estadisticas");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 800, 600);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		  setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		    setBounds(100, 100, 800, 600);
 
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
+		    // Carga la imagen de fondo
+		    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
+		    Image imagenFondo = fondoIcon.getImage();
 
-		btnInicio = new JButton("Inicio");
+		    // JPanel anónimo con imagen de fondo
+		    JPanel contentPane = new JPanel() {
+		        @Override
+		        protected void paintComponent(Graphics g) {
+		            super.paintComponent(g);
+		            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+		        }
+		    };
+
+		    contentPane.setLayout(null);
+		    contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		    setContentPane(contentPane);
+
+		btnInicio = new JButton("");
+		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
+		
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(13, 12, -1);
+				miControlador.cambiarVentana(13, 6, 12);
 			}
 		});
-		btnInicio.setBounds(10, 23, 120, 23);
+		btnInicio.setBounds(10, 19, 69, 21);
 		contentPane.add(btnInicio);
 
-		btnMisIncidencias = new JButton("Mis Incidencias");
+		JButton btnMisIncidencias = new JButton("");
+		btnMisIncidencias.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/MisIncidencia.png")));
 		btnMisIncidencias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(13, 7, -1);
+				miControlador.cambiarVentana(13, 7, 12);
 			}
 		});
-		btnMisIncidencias.setBounds(140, 23, 120, 23);
+		btnMisIncidencias.setBounds(99, 19, 153, 21);
 		contentPane.add(btnMisIncidencias);
 
-		btnReportarIncidencia = new JButton("Reportar");
+		JButton btnReportarIncidencia = new JButton("");
+		btnReportarIncidencia.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
 		btnReportarIncidencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(13, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(270, 23, 120, 23);
+		btnReportarIncidencia.setBounds(273, 19, 106, 21);
 		contentPane.add(btnReportarIncidencia);
 
-		btnNotificaciones = new JButton("Notificaciones");
+		JButton btnNotificaciones = new JButton("");
+		btnNotificaciones.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Notificaciones1.png")));
+		
 		btnNotificaciones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(13, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(400, 23, 120, 23);
+		btnNotificaciones.setBounds(397, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
 
-		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(569, 25, 104, 18);
-		contentPane.add(lblNewLabel);
+		lblNombreUsuario = new JLabel("");
+		lblNombreUsuario.setBounds(563, 25, 140, 18);
+		lblNombreUsuario.setHorizontalAlignment(SwingConstants.CENTER);
+		contentPane.add(lblNombreUsuario);
 
 		btnImagenUsuario = new JButton("");
 		btnImagenUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				miControlador.cambiarVentana(13, 10, -1);
+				miControlador.cambiarVentana(9, 10, -1);
+				String usr = miModelo.getUsrActual();
+		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
+
+		        btnImagenUsuario.setIcon(fotoPerfil);
+		        btnImagenUsuario.setText(""); // Oculta texto
+
+		        btnImagenUsuario.revalidate();
+		        btnImagenUsuario.repaint();
 			}
 		});
-		btnImagenUsuario
-				.setIcon(new ImageIcon(_13_Estadisticas.class.getResource("/img/istockphoto-1223671392-612x612.png")));
-		btnImagenUsuario.setBounds(697, 4, 54, 60);
+		btnImagenUsuario.setBounds(707, 4, 69, 60);
 		contentPane.add(btnImagenUsuario);
 
 		JPanel panel_1 = new JPanel();
@@ -187,7 +216,19 @@ public class _13_Estadisticas extends JFrame implements Vista {
 		
 		
 	}
+	public void mostrarUsuario() {
+	    // Es crucial ejecutar las actualizaciones de la UI en el EDT
+	   
+	        // Obtenemos el nombre de usuario del modelo
+	        String nombreUsuario = miModelo.getUsrActual();
 
+	        // Comprobamos si no es nulo y si no está vacío (esto es más robusto)
+	        if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
+	            lblNombreUsuario.setText( nombreUsuario); // Puedes añadir un prefijo
+	        } 
+	        
+	    
+	}
 	@Override
 	public void setModelo(Modelo miModelo) {
 		this.miModelo = miModelo;

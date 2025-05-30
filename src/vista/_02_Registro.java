@@ -26,6 +26,7 @@ import javax.swing.border.EmptyBorder;
 
 import controlador.Controlador;
 import modelo.Modelo;
+import java.awt.SystemColor;
 
 public class _02_Registro extends JFrame implements Vista {
 
@@ -42,7 +43,6 @@ public class _02_Registro extends JFrame implements Vista {
 	private JLabel lblContraseña;
 	private JButton btnRegistrarse;
 	private JLabel lblRepetirContrasea;
-	private JButton btnVer_2;
 	private JButton btnAyuda;
 	private JButton btnAyuda_2;
 	private JLabel lblPreguntaSeguridad;
@@ -65,6 +65,11 @@ public class _02_Registro extends JFrame implements Vista {
 	private JComboBox comboBoxPregunta1;
 	private JComboBox comboBoxPregunta2;
 	private String[] preguntas = new String[5];
+	private JButton btnVerCerrado1;
+	private JButton btnVerCerrado2;
+	private JButton btnVerAbierto1;
+	private JButton btnVerAbierto2;
+	
 
 	/**
 	 * metodo para actualizar el boton de registrarse para que salga en enabled
@@ -111,6 +116,8 @@ public class _02_Registro extends JFrame implements Vista {
 				miControlador.cambiarVentana(2, 1, -1);
 			}
 		});
+		
+		
 		btnInicio.setBounds(10, 11, 142, 23);
 		contentPane.add(btnInicio);
 
@@ -148,20 +155,22 @@ public class _02_Registro extends JFrame implements Vista {
 		lblContraseña.setBounds(35, 62, 129, 20);
 		panel.add(lblContraseña);
 
-		JButton btnVer = new JButton("");
-		btnVer.setBackground(new Color(255, 255, 255));
-		btnVer.setForeground(new Color(255, 255, 255));
-		btnVer.setOpaque(true);
-		btnVer.setBorderPainted(false);
-		btnVer.setForeground(new Color(0, 0, 0));
-		btnVer.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/Ver3.jpg")));
-		btnVer.addActionListener(new ActionListener() {
+		btnVerCerrado1 = new JButton("");
+		btnVerCerrado1.setBackground(new Color(255, 255, 255));
+		btnVerCerrado1.setForeground(new Color(0, 0, 0));
+		btnVerCerrado1.setOpaque(true);
+		btnVerCerrado1.setBorderPainted(false);
+		btnVerCerrado1.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/Ver3.jpg")));
+		btnVerCerrado1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				pwd_1.setEchoChar((char) 0);
+				btnVerCerrado1.setVisible(false);
+				btnVerAbierto1.setVisible(true);
 			}
 		});
-		btnVer.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnVer.setBounds(487, 61, 89, 23);
-		panel.add(btnVer);
+		btnVerCerrado1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnVerCerrado1.setBounds(487, 59, 89, 33);
+		panel.add(btnVerCerrado1);
 
 		btnRegistrarse = new JButton("Registrarse");
 		btnRegistrarse.setEnabled(false);
@@ -218,20 +227,23 @@ public class _02_Registro extends JFrame implements Vista {
 		lblRepetirContrasea.setBounds(35, 93, 129, 20);
 		panel.add(lblRepetirContrasea);
 
-		btnVer_2 = new JButton("");
-		btnVer_2.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/Ver3.jpg")));
-		btnVer_2.setBackground(new Color(255, 255, 255));
-		btnVer_2.setForeground(new Color(255, 255, 255));
-		btnVer_2.setOpaque(true);
-		btnVer_2.setBorderPainted(false);
-		btnVer_2.setForeground(new Color(0, 0, 0));
-		btnVer_2.addActionListener(new ActionListener() {
+		btnVerCerrado2 = new JButton("");
+		btnVerCerrado2.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/Ver3.jpg")));
+		btnVerCerrado2.setBackground(new Color(255, 255, 255));
+		btnVerCerrado2.setOpaque(true);
+		btnVerCerrado2.setBorderPainted(false);
+		btnVerCerrado2.setForeground(new Color(0, 0, 0));
+		btnVerCerrado2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				pwd_2.setEchoChar((char) 0);
+				btnVerCerrado2.setVisible(false);
+				btnVerAbierto2.setVisible(true);
 			}
 		});
-		btnVer_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		btnVer_2.setBounds(487, 92, 89, 23);
-		panel.add(btnVer_2);
+		btnVerCerrado2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnVerCerrado2.setBounds(487, 90, 89, 33);
+		panel.add(btnVerCerrado2);
+		
 
 		comboBoxPregunta2 = new JComboBox();
 		comboBoxPregunta2.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -399,11 +411,47 @@ public class _02_Registro extends JFrame implements Vista {
 		lblError.setBounds(174, 259, 245, 23);
 		lblError.setHorizontalAlignment(SwingConstants.CENTER);
 		panel.add(lblError);
+		
+		btnVerAbierto1 = new JButton("");
+		btnVerAbierto1.setBounds(487, 59, 89, 30);
+		panel.add(btnVerAbierto1);
+		btnVerAbierto1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				pwd_1.setEchoChar('●');
+				btnVerAbierto1.setVisible(false);
+				btnVerCerrado1.setVisible(true);
+			}
+		});
+		btnVerAbierto1.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/Ver2.jpg")));
+		btnVerAbierto1.setForeground(new Color(255, 255, 255));
+		btnVerAbierto1.setBackground(Color.WHITE);
+		btnVerAbierto1.setBorderPainted(false);
+		
+		btnVerAbierto2 = new JButton("");
+		btnVerAbierto2.setBounds(487, 93, 89, 30);
+		panel.add(btnVerAbierto2);
+		btnVerAbierto2.setForeground(new Color(255, 255, 255));
+		btnVerAbierto2.setBackground(new Color(255, 255, 255));
+		btnVerAbierto2.setBorderPainted(false);
+		btnVerAbierto2.setVisible(false);
+		btnVerAbierto2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				pwd_2.setEchoChar('●');
+				btnVerAbierto2.setVisible(false);
+				btnVerCerrado2.setVisible(true);
+			}
+		});
+		
+		
+		btnVerAbierto2.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/Ver2.jpg")));
+		btnVerAbierto1.setVisible(false);
 
 		lblFoto = new JLabel("");
 		lblFoto.setIcon(new ImageIcon(_02_Registro.class.getResource("/img/CampusUE.jpg")));
 		lblFoto.setBounds(0, 0, 800, 600);
 		contentPane.add(lblFoto);
+		
+		
 	}
 
 	@Override

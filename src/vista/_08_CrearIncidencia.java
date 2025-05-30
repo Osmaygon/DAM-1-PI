@@ -2,6 +2,7 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -18,6 +19,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import controlador.Controlador;
@@ -49,13 +51,25 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 
 	public _08_CrearIncidencia() {
 		setTitle("CrearIncidencia");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 800, 600);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		 setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		    setBounds(100, 100, 800, 600);
 
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
+		    // Carga la imagen de fondo
+		    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
+		    Image imagenFondo = fondoIcon.getImage();
+
+		    // JPanel anónimo con imagen de fondo
+		    JPanel contentPane = new JPanel() {
+		        @Override
+		        protected void paintComponent(Graphics g) {
+		            super.paintComponent(g);
+		            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+		        }
+		    };
+
+		    contentPane.setLayout(null);
+		    contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		    setContentPane(contentPane);
 
 		btnInicio = new JButton("");
 		btnInicio.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/Inicio1.png")));
@@ -85,7 +99,7 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 				miControlador.cambiarVentana(7, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(262, 19, 119, 21);
+		btnReportarIncidencia.setBounds(262, 19, 113, 21);
 		contentPane.add(btnReportarIncidencia);
 
 		JButton btnNotificaciones = new JButton("");
@@ -102,15 +116,23 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 		btnImagenUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				miControlador.cambiarVentana(8, 10, -1);
+				
 			}
 		});
-		btnImagenUsuario.setIcon(
-				new ImageIcon(_08_CrearIncidencia.class.getResource("/img/istockphoto-1223671392-612x612.png")));
-		btnImagenUsuario.setBounds(697, 4, 54, 60);
+		btnImagenUsuario = new JButton("");
+		btnImagenUsuario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				miControlador.cambiarVentana(8, 10, -1);
+			
+			}
+		});
+		btnImagenUsuario.setBounds(707, 0, 69, 60);
 		contentPane.add(btnImagenUsuario);
 
+
 		lblNombreUsuario = new JLabel("");
-		lblNombreUsuario.setBounds(569, 25, 104, 18);
+		lblNombreUsuario.setBounds(563, 25, 140, 18);
+		lblNombreUsuario.setHorizontalAlignment(SwingConstants.CENTER);
 		contentPane.add(lblNombreUsuario);
 
 		JPanel panel = new JPanel();
@@ -263,7 +285,7 @@ public class _08_CrearIncidencia extends JFrame implements Vista {
 
 	        // Comprobamos si no es nulo y si no está vacío (esto es más robusto)
 	        if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
-	            lblNombreUsuario.setText("Bienvenido: " + nombreUsuario.toUpperCase()); // Puedes añadir un prefijo
+	            lblNombreUsuario.setText(nombreUsuario); // Puedes añadir un prefijo
 	   
 	        }
 	    

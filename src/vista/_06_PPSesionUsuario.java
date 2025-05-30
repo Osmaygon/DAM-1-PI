@@ -26,6 +26,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.SwingConstants;
 
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 import controlador.Controlador;
@@ -70,7 +71,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 	    setBounds(100, 100, 800, 600);
 
 	    // Carga la imagen de fondo
-	    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo.png")); // cambia la ruta
+	    ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/img/fondo1.png")); // cambia la ruta
 	    Image imagenFondo = fondoIcon.getImage();
 
 	    // JPanel anónimo con imagen de fondo
@@ -113,7 +114,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(6, 8, -1);
 			}
 		});
-		btnReportarIncidencia.setBounds(262, 19, 119, 21);
+		btnReportarIncidencia.setBounds(270, 19, 113, 21);
 		contentPane.add(btnReportarIncidencia);
 
 		JButton btnNotificaciones = new JButton("");
@@ -123,22 +124,14 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 				miControlador.cambiarVentana(6, 9, -1);
 			}
 		});
-		btnNotificaciones.setBounds(391, 19, 162, 21);
+		btnNotificaciones.setBounds(401, 19, 162, 21);
 		contentPane.add(btnNotificaciones);
 
-		btnImagen = new JButton("Imagen");
+		btnImagen = new JButton("");
 		btnImagen.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
 		        miControlador.cambiarVentana(6, 10, -1);
 
-		        String usr = miModelo.getUsrActual();
-		        ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
-
-		        btnImagen.setIcon(fotoPerfil);
-		        btnImagen.setText(""); // Oculta texto
-
-		        btnImagen.revalidate();
-		        btnImagen.repaint();
 		    }
 		});
 
@@ -146,8 +139,8 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		contentPane.add(btnImagen);
 
 		lblNombreUsuario = new JLabel();
-		lblNombreUsuario.setBounds(599, 25, 104, 18);
-
+		lblNombreUsuario.setBounds(563, 25, 140, 18);
+		lblNombreUsuario.setHorizontalAlignment(SwingConstants.CENTER);
 		contentPane.add(lblNombreUsuario);
 
 		scrollPane = new JScrollPane();
@@ -178,6 +171,18 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 		};
 
 		tableIncidencias = new JTable(modeloTabla);
+		tableIncidencias.setOpaque(false);
+		tableIncidencias.setBackground(new Color(0, 0, 0, 0));
+		tableIncidencias.getTableHeader().setOpaque(false);
+		scrollPane.setOpaque(false);
+		scrollPane.getViewport().setOpaque(false);
+		DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
+		renderer.setOpaque(true); 
+		renderer.setBackground(Color.WHITE);
+
+		for (int i = 0; i < tableIncidencias.getColumnCount(); i++) {
+		    tableIncidencias.getColumnModel().getColumn(i).setCellRenderer(renderer);
+		}
 
 		// Oculta la columna ID (columna 0)
 		tableIncidencias.getColumnModel().getColumn(0).setMinWidth(0);
@@ -409,6 +414,7 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 
 		JPanel panel = new JPanel();
 		panel.setBounds(649, 134, 135, 427);
+		panel.setOpaque(false);
 		contentPane.add(panel);
 		panel.setLayout(null);
 		btnLike = new JButton("");
@@ -524,10 +530,19 @@ public class _06_PPSesionUsuario extends JFrame implements Vista {
 
 		// Comprobamos si no es nulo y si no está vacío (esto es más robusto)
 		if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
-			lblNombreUsuario.setText("Bienvenido: " + nombreUsuario.toUpperCase()); // Puedes añadir un prefijo
+			lblNombreUsuario.setText(nombreUsuario); // Puedes añadir un prefijo
 		}
- 
+  
 	}
+//	public void actualizarFotoPerfil() {
+//		btnImagen.setIcon(null);
+//	    String usr = miModelo.getUsrActual();
+//	    ImageIcon fotoPerfil = miModelo.getFotoPerfil(usr);
+//	    btnImagen.setIcon(fotoPerfil);
+//	    btnImagen.setText("");
+//	    btnImagen.revalidate();
+//	    btnImagen.repaint();
+//	}
 
 	// Método que carga las incidencias desde la base de datos
 	public void cargarIncidenciasDesdeBD() {
