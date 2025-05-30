@@ -55,6 +55,7 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 	private JSeparator separator;
 	private JSeparator separator_1;
 	private JSeparator separator_2;
+	private JLabel lblNombreUsuario;
 
 	public _12_PPSesionAdmin() {
 		setTitle("PaginaPrincipalSesionAdmin");
@@ -119,9 +120,9 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		btnImagen.setBounds(707, 4, 69, 60);
 		contentPane.add(btnImagen);
 
-		JLabel lblNewLabel = new JLabel("Nombre de Usuario");
-		lblNewLabel.setBounds(599, 25, 104, 18);
-		contentPane.add(lblNewLabel);
+		lblNombreUsuario = new JLabel("Nombre de Usuario");
+		lblNombreUsuario.setBounds(599, 25, 104, 18);
+		contentPane.add(lblNombreUsuario);
 
 		scrollPane = new JScrollPane();
 		scrollPane.setBounds(0, 134, 650, 427);
@@ -163,46 +164,46 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		comboCampus = new JComboBox();
 		comboCampus.setModel(new DefaultComboBoxModel(new String[] { "Campus" }));
 		comboCampus.setToolTipText("Campus");
-		comboCampus.setBounds(165, 60, 87, 21);
+		comboCampus.setBounds(140, 70, 87, 21);
 		contentPane.add(comboCampus);
 
 		comboEdificio = new JComboBox();
 		comboEdificio.setModel(new DefaultComboBoxModel(new String[] { "Edificio" }));
 		comboEdificio.setToolTipText("Campus");
-		comboEdificio.setBounds(165, 91, 87, 21);
+		comboEdificio.setBounds(140, 102, 87, 21);
 		contentPane.add(comboEdificio);
 
 		comboPiso = new JComboBox();
 		comboPiso.setModel(new DefaultComboBoxModel(new String[] { "Piso" }));
 		comboPiso.setToolTipText("Campus");
-		comboPiso.setBounds(262, 60, 87, 21);
+		comboPiso.setBounds(270, 70, 87, 21);
 		contentPane.add(comboPiso);
 
 		comboAula = new JComboBox();
 		comboAula.setModel(new DefaultComboBoxModel(new String[] { "Aula" }));
 		comboAula.setToolTipText("Campus");
-		comboAula.setBounds(262, 91, 87, 21);
+		comboAula.setBounds(270, 102, 87, 21);
 		contentPane.add(comboAula);
 
 		comboFecha = new JComboBox();
 		comboFecha.setModel(new DefaultComboBoxModel(new String[] { "Fecha" }));
 		comboFecha.setToolTipText("Campus");
-		comboFecha.setBounds(359, 60, 87, 21);
+		comboFecha.setBounds(400, 70, 87, 21);
 		contentPane.add(comboFecha);
 
 		comboEstado = new JComboBox();
 		comboEstado.setModel(new DefaultComboBoxModel(new String[] { "Estado" }));
 		comboEstado.setToolTipText("Campus");
-		comboEstado.setBounds(359, 91, 87, 21);
+		comboEstado.setBounds(400, 102, 87, 21);
 		contentPane.add(comboEstado);
 
 		btnAplicar = new JButton("Aplicar");
-		btnAplicar.setBounds(456, 91, 85, 21);
+		btnAplicar.setBounds(518, 76, 104, 41);
 		contentPane.add(btnAplicar);
 
 		lblFiltros = new JLabel("Filtros");
 		lblFiltros.setFont(new Font("Tahoma", Font.PLAIN, 40));
-		lblFiltros.setBounds(44, 43, 106, 48);
+		lblFiltros.setBounds(10, 70, 106, 48);
 		contentPane.add(lblFiltros);
 		
 		separator = new JSeparator();
@@ -336,6 +337,18 @@ public class _12_PPSesionAdmin extends JFrame implements Vista {
 		contentPane.add(btnPanelUsr);
 	}
 
+	public void mostrarUsuario() { 
+		// Es crucial ejecutar las actualizaciones de la UI en el EDT
+
+		// Obtenemos el nombre de usuario del modelo
+		String nombreUsuario = miControlador.getUsrActual();
+
+		// Comprobamos si no es nulo y si no está vacío (esto es más robusto)
+		if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
+			lblNombreUsuario.setText("Bienvenido: " + nombreUsuario.toUpperCase()); // Puedes añadir un prefijo
+		}
+  
+	}
 	public void cargarIncidenciasDesdeBD() {
 		DefaultTableModel modelo = (DefaultTableModel) tableIncidencias.getModel();
 		modelo.setRowCount(0);

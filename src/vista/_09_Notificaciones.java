@@ -16,7 +16,9 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JSeparator;
 import javax.swing.JTable;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
@@ -51,6 +53,9 @@ public class _09_Notificaciones extends JFrame implements Vista {
 	private JButton btnEstado;
 	private JButton btnImagen;
 	private JLabel lblNombreUsuario;
+	private JSeparator separator;
+	private JSeparator separator_1;
+	private JSeparator separator_2;
 
 	public _09_Notificaciones() {
 		setTitle("Notificaciones");
@@ -81,7 +86,14 @@ public class _09_Notificaciones extends JFrame implements Vista {
 		});
 		btnMisIncidencias.setBounds(99, 19, 153, 21);
 		contentPane.add(btnMisIncidencias);
-
+		separator = new JSeparator();
+		separator.setBounds(0, 62, 784, 2);
+		contentPane.add(separator);
+		
+		separator_1 = new JSeparator();
+		separator_1.setOrientation(SwingConstants.VERTICAL);
+		separator_1.setBounds(649, 134, 10, 427);
+		contentPane.add(separator_1);
 
 		JButton btnReportarIncidencia = new JButton("");
 		btnReportarIncidencia.setIcon(new ImageIcon(_06_PPSesionUsuario.class.getResource("/img/reportar1.png")));
